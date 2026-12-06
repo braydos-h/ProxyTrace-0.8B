@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-113031-reality-api-chrome-wan30-04",
+  "session_id": "20261206-chrome-wan30",
+  "class": "reality",
+  "protocol": "vless_reality_xtls_vision",
+  "workload": "api",
+  "mode": "proxy",
+  "url": "https://api.github.com/repos/XTLS/Xray-core",
+  "fingerprint": "chrome",
+  "netem": "wan30",
+  "network": {
+    "profile": "wan30"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": {
+    "host": "pc1",
+    "xray_version": "26.11.9",
+    "listen": "192.168.1.116:443",
+    "target": "www.cloudflare.com:443",
+    "server_name": "www.cloudflare.com"
+  },
+  "workload_exit": 0,
+  "workload_output": "code=200 ver=2 size=6979",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": "server.pcap",
+    "client_pcap_sha256": "2decf7ee9fb73b065d68cf7caa872afaa5d080e876e844f7de368fdeb2fd0317",
+    "server_pcap_sha256": "bca19e54309a2f748e54ba234cbde65ac6ed140bb2168a80ca12b38fd7350226",
+    "client_bytes": 27780,
+    "server_bytes": 27944
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-112814-reality-download1m-safari-lan-05",
+  "session_id": "20261206-safari-lan",
+  "class": "reality",
+  "protocol": "vless_reality_xtls_vision",
+  "workload": "download1m",
+  "mode": "proxy",
+  "url": "https://speed.cloudflare.com/__down?bytes=1000000",
+  "fingerprint": "safari",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": {
+    "host": "pc1",
+    "xray_version": "26.11.9",
+    "listen": "192.168.1.116:443",
+    "target": "www.cloudflare.com:443",
+    "server_name": "www.cloudflare.com"
+  },
+  "workload_exit": 0,
+  "workload_output": "code=200 size=1000000 speed=2473820",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": "server.pcap",
+    "client_pcap_sha256": "70445d012260283e2bbb4a3c3cafdc67ddf3c9e6fcbc90f19094c6f1227e49e2",
+    "server_pcap_sha256": "26acb9d4dce7978aef3c8b2679b89d112469b9beee3444e20ce0d5366e9c6857",
+    "client_bytes": 1107721,
+    "server_bytes": 1108213
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

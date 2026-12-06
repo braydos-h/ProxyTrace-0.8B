@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-113123-reality-html-chrome-lossy-03",
+  "session_id": "20261206-chrome-lossy",
+  "class": "reality",
+  "protocol": "vless_reality_xtls_vision",
+  "workload": "html",
+  "mode": "proxy",
+  "url": "https://www.wikipedia.org/",
+  "fingerprint": "chrome",
+  "netem": "lossy",
+  "network": {
+    "profile": "lossy"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": {
+    "host": "pc1",
+    "xray_version": "26.11.9",
+    "listen": "192.168.1.116:443",
+    "target": "www.cloudflare.com:443",
+    "server_name": "www.cloudflare.com"
+  },
+  "workload_exit": 0,
+  "workload_output": "code=200 ver=2 size=122259",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": "server.pcap",
+    "client_pcap_sha256": "94df14211b915dee4d6a92c883c400e49d339c6e578af5d75df4cb663c083f31",
+    "server_pcap_sha256": "ce3fce845899a04786048e029a7b405fd9141a4686cac8eca85c23e8775afb75",
+    "client_bytes": 157505,
+    "server_bytes": 157669
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

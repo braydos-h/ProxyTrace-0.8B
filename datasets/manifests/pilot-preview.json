@@ -1,0 +1,70 @@
+{
+  "schema_version": "features-v1",
+  "dataset": "proxytrace-pilot",
+  "version": "pilot-preview",
+  "created_utc": "2026-12-06T11:28:30.246835+00:00",
+  "feature_file": "flows.parquet",
+  "feature_sha256": "60e149e049501b89c28674fc21d621b59d667be3c1177d550775921dc72bedd3",
+  "jsonl_file": "flows.jsonl",
+  "jsonl_sha256": "7a9a71e90716adf956d89f2b228e653ba7bcf641fa7d26ac3903ae3bde3d7cde",
+  "counts": {
+    "flows": 78,
+    "experiments": 72,
+    "by_class": {
+      "api": 7,
+      "download": 5,
+      "http2": 3,
+      "https": 9,
+      "quic": 2,
+      "reality": 39,
+      "ssh": 2,
+      "upload": 2,
+      "utls": 6,
+      "websocket": 3
+    },
+    "by_session": {
+      "20261206-chrome-lan": 46,
+      "20261206-chrome-utls": 12,
+      "20261206-firefox-lan": 15,
+      "20261206-safari-lan": 5
+    },
+    "by_fingerprint": {
+      "chrome": 58,
+      "firefox": 15,
+      "safari": 5
+    },
+    "by_netem": {
+      "lan": 78
+    },
+    "by_workload": {
+      "api": 8,
+      "concurrent": 8,
+      "download10m": 2,
+      "download1m": 9,
+      "html": 9,
+      "http1": 2,
+      "http2": 3,
+      "longlived": 1,
+      "quic": 2,
+      "slowstream": 2,
+      "smallget": 13,
+      "ssh": 2,
+      "upload1m": 4,
+      "utls": 4,
+      "utls_api": 1,
+      "utls_download1m": 1,
+      "websocket": 7
+    },
+    "proxy_flows": 39,
+    "benign_flows": 39,
+    "missing_client_hello": 4,
+    "sessions": [
+      "20261206-chrome-lan",
+      "20261206-chrome-utls",
+      "20261206-firefox-lan",
+      "20261206-safari-lan"
+    ]
+  },
+  "skipped": [],
+  "notes": "Client-side vantage. Identity fields (IP/port/raw SNI) excluded."
+}

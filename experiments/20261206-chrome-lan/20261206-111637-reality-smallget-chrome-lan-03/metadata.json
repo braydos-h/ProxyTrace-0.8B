@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-111637-reality-smallget-chrome-lan-03",
+  "session_id": "20261206-chrome-lan",
+  "class": "reality",
+  "protocol": "vless_reality_xtls_vision",
+  "workload": "smallget",
+  "mode": "proxy",
+  "url": "https://www.cloudflare.com/cdn-cgi/trace",
+  "fingerprint": "chrome",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": {
+    "host": "pc1",
+    "xray_version": "26.11.9",
+    "listen": "192.168.1.116:443",
+    "target": "www.cloudflare.com:443",
+    "server_name": "www.cloudflare.com"
+  },
+  "workload_exit": 0,
+  "workload_output": "code=200 ver=2 size=221",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": "server.pcap",
+    "client_pcap_sha256": "21557227dd83493fc43c2d6d39607d71442e93d907d64a1547320fc9fabe892d",
+    "server_pcap_sha256": "f58aca80f2dfd841f75749520dd21fc0ac5237cbe0ce093542912e11ced40c6c",
+    "client_bytes": 19899,
+    "server_bytes": 20309
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

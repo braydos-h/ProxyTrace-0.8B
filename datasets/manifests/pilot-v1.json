@@ -1,0 +1,83 @@
+{
+  "schema_version": "features-v1",
+  "dataset": "proxytrace-pilot",
+  "version": "pilot-v1",
+  "created_utc": "2026-12-06T11:35:23.682918+00:00",
+  "feature_file": "flows.parquet",
+  "feature_sha256": "b3621e38ed27a5bba4df1ad573ea85a0bb4932e7f9a7a7106294d8ba80803f9b",
+  "jsonl_file": "flows.jsonl",
+  "jsonl_sha256": "21b13bb34acc4a7b5d08fe0cf29948c138a6864631ba104de6cea1dc8b286101",
+  "counts": {
+    "flows": 130,
+    "experiments": 124,
+    "by_class": {
+      "api": 10,
+      "download": 8,
+      "http2": 3,
+      "https": 19,
+      "quic": 2,
+      "reality": 66,
+      "ssh": 2,
+      "upload": 2,
+      "utls": 15,
+      "websocket": 3
+    },
+    "by_session": {
+      "20261206-chrome-lan": 46,
+      "20261206-chrome-lossy": 7,
+      "20261206-chrome-utls": 12,
+      "20261206-chrome-wan10": 10,
+      "20261206-chrome-wan30": 9,
+      "20261206-firefox-lan": 15,
+      "20261206-matched-chrome": 11,
+      "20261206-matched-firefox": 9,
+      "20261206-safari-lan": 11
+    },
+    "by_fingerprint": {
+      "chrome": 95,
+      "firefox": 24,
+      "safari": 11
+    },
+    "by_netem": {
+      "lan": 104,
+      "lossy": 7,
+      "wan10": 10,
+      "wan30": 9
+    },
+    "by_workload": {
+      "api": 15,
+      "concurrent": 8,
+      "download10m": 2,
+      "download1m": 17,
+      "html": 18,
+      "http1": 2,
+      "http2": 3,
+      "longlived": 1,
+      "quic": 2,
+      "slowstream": 2,
+      "smallget": 29,
+      "ssh": 2,
+      "upload1m": 4,
+      "utls": 10,
+      "utls_api": 3,
+      "utls_download1m": 2,
+      "websocket": 10
+    },
+    "proxy_flows": 66,
+    "benign_flows": 64,
+    "missing_client_hello": 4,
+    "sessions": [
+      "20261206-chrome-lan",
+      "20261206-chrome-lossy",
+      "20261206-chrome-utls",
+      "20261206-chrome-wan10",
+      "20261206-chrome-wan30",
+      "20261206-firefox-lan",
+      "20261206-matched-chrome",
+      "20261206-matched-firefox",
+      "20261206-safari-lan"
+    ]
+  },
+  "skipped": [],
+  "notes": "Client-side vantage. Identity fields (IP/port/raw SNI) excluded."
+}

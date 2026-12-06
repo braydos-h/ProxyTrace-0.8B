@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-112653-reality-websocket-firefox-lan-08",
+  "session_id": "20261206-firefox-lan",
+  "class": "reality",
+  "protocol": "vless_reality_xtls_vision",
+  "workload": "websocket",
+  "mode": "proxy",
+  "url": "wss://echo.websocket.org",
+  "fingerprint": "firefox",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": {
+    "host": "pc1",
+    "xray_version": "26.11.9",
+    "listen": "192.168.1.116:443",
+    "target": "www.cloudflare.com:443",
+    "server_name": "www.cloudflare.com"
+  },
+  "workload_exit": 0,
+  "workload_output": "code=101 ver=1.1\ncurl: (28) Operation timed out after 5001 milliseconds with 34 bytes received",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": "server.pcap",
+    "client_pcap_sha256": "688f6ecb38979236c13afd0b3802b3c4e8d94f1eab9d2e5a19def27cedd549a4",
+    "server_pcap_sha256": "3b013b2f4c3409e933898a431020c19bfe2c59d1125cddaf8a21174fb5679c30",
+    "client_bytes": 18324,
+    "server_bytes": 18618
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

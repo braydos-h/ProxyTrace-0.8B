@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-112014-upload-upload1m-chrome-lan-32",
+  "session_id": "20261206-chrome-lan",
+  "class": "upload",
+  "protocol": "upload",
+  "workload": "upload1m",
+  "mode": "direct",
+  "url": "https://speed.cloudflare.com/__up",
+  "fingerprint": "chrome",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "code=200 size=1000000",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "f8b20b4f9526889318c5d7709c21bcd7e3b780725375a8dfc49c248d26978872",
+    "server_pcap_sha256": null,
+    "client_bytes": 1036472,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

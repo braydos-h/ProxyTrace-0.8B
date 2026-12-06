@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-112927-reality-download1m-chrome-wan10-05",
+  "session_id": "20261206-chrome-wan10",
+  "class": "reality",
+  "protocol": "vless_reality_xtls_vision",
+  "workload": "download1m",
+  "mode": "proxy",
+  "url": "https://speed.cloudflare.com/__down?bytes=1000000",
+  "fingerprint": "chrome",
+  "netem": "wan10",
+  "network": {
+    "profile": "wan10"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": {
+    "host": "pc1",
+    "xray_version": "26.11.9",
+    "listen": "192.168.1.116:443",
+    "target": "www.cloudflare.com:443",
+    "server_name": "www.cloudflare.com"
+  },
+  "workload_exit": 0,
+  "workload_output": "code=200 size=1000000 speed=2253663",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": "server.pcap",
+    "client_pcap_sha256": "8aef4a8bbe9991a5751af4dcad89671763271a39183da6963020c356f546db2a",
+    "server_pcap_sha256": "5c87e60b6c3bae26fd13aa357c2ab62cfb4c9562cbcedf316eca474d55919934",
+    "client_bytes": 1182361,
+    "server_bytes": 1197613
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

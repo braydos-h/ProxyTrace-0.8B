@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-113415-utls-utls_api-firefox-lan-08",
+  "session_id": "20261206-matched-firefox",
+  "class": "utls",
+  "protocol": "utls",
+  "workload": "utls_api",
+  "mode": "direct",
+  "url": "https://api.github.com/repos/XTLS/Xray-core",
+  "fingerprint": "firefox",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "code=200 proto=HTTP/2.0 bytes=6259 elapsed_ms=455 fp=firefox",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "cea41858861b6e36830fda0773593dd8ac4b8f3d24f680ed945b27807b200868",
+    "server_pcap_sha256": null,
+    "client_bytes": 10517,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-112459-reality-html-chrome-lan-03",
+  "session_id": "20261206-chrome-utls",
+  "class": "reality",
+  "protocol": "vless_reality_xtls_vision",
+  "workload": "html",
+  "mode": "proxy",
+  "url": "https://www.wikipedia.org/",
+  "fingerprint": "chrome",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": {
+    "host": "pc1",
+    "xray_version": "26.11.9",
+    "listen": "192.168.1.116:443",
+    "target": "www.cloudflare.com:443",
+    "server_name": "www.cloudflare.com"
+  },
+  "workload_exit": 0,
+  "workload_output": "code=200 ver=2 size=122259",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": "server.pcap",
+    "client_pcap_sha256": "a9a0abf56811872999077bdc50f866f239f3fa89f7bea18ef0ddd98d72415a07",
+    "server_pcap_sha256": "0c25ab092166752acc0b779f572683b53ffbb91dc65e181b537fc4a82947001b",
+    "client_bytes": 153992,
+    "server_bytes": 154238
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

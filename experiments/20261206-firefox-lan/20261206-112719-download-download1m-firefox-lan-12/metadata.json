@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-112719-download-download1m-firefox-lan-12",
+  "session_id": "20261206-firefox-lan",
+  "class": "download",
+  "protocol": "download",
+  "workload": "download1m",
+  "mode": "direct",
+  "url": "https://speed.cloudflare.com/__down?bytes=1000000",
+  "fingerprint": "firefox",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "code=200 size=1000000 speed=1204296",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "b034087dc4113532a15499a4e56a2b66ef45647267533a063974ae1ca7903024",
+    "server_pcap_sha256": null,
+    "client_bytes": 1025018,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "dataset": "proxytrace-pilot",
+  "session_id": "20261206-smoke",
+  "created_utc": "2026-12-06T11:16:12.815478+00:00",
+  "fingerprint": "chrome",
+  "netem": "lan",
+  "experiments": [
+    "20261206-111600-reality-smallget-chrome-lan-01",
+    "20261206-111607-https-smallget-chrome-lan-02"
+  ],
+  "counts": {
+    "experiments": 2,
+    "by_class": {
+      "https": 1,
+      "reality": 1
+    }
+  },
+  "notes": "Pilot capture. Raw pcaps are stored under experiments/ and are not committed."
+}

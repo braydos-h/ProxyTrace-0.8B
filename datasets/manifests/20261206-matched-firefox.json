@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "dataset": "proxytrace-pilot",
+  "session_id": "20261206-matched-firefox",
+  "created_utc": "2026-12-06T11:34:25.778649+00:00",
+  "fingerprint": "firefox",
+  "netem": "lan",
+  "experiments": [
+    "20261206-113334-reality-smallget-firefox-lan-01",
+    "20261206-113340-reality-smallget-firefox-lan-02",
+    "20261206-113345-reality-html-firefox-lan-03",
+    "20261206-113352-reality-api-firefox-lan-04",
+    "20261206-113358-reality-download1m-firefox-lan-05",
+    "20261206-113405-utls-utls-firefox-lan-06",
+    "20261206-113410-utls-utls-firefox-lan-07",
+    "20261206-113415-utls-utls_api-firefox-lan-08",
+    "20261206-113420-https-smallget-firefox-lan-09"
+  ],
+  "counts": {
+    "experiments": 9,
+    "by_class": {
+      "https": 1,
+      "reality": 5,
+      "utls": 3
+    }
+  },
+  "notes": "Pilot capture. Raw pcaps are stored under experiments/ and are not committed."
+}

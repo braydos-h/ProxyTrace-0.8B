@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-111925-http2-http2-chrome-lan-23",
+  "session_id": "20261206-chrome-lan",
+  "class": "http2",
+  "protocol": "http2",
+  "workload": "http2",
+  "mode": "direct",
+  "url": "https://www.cloudflare.com/",
+  "fingerprint": "chrome",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "code=200 ver=2",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "f93a36c3f4add0a73141508a1e2830c9bb261d305523c414322152a2b5a250be",
+    "server_pcap_sha256": null,
+    "client_bytes": 1390976,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

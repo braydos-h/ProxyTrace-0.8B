@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-112546-utls-utls_download1m-chrome-lan-10",
+  "session_id": "20261206-chrome-utls",
+  "class": "utls",
+  "protocol": "utls",
+  "workload": "utls_download1m",
+  "mode": "direct",
+  "url": "https://speed.cloudflare.com/__down?bytes=1000000",
+  "fingerprint": "chrome",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": null,
+  "workload_exit": 1,
+  "workload_output": "request failed: Get \"https://speed.cloudflare.com/__down?bytes=1000000\": http2: failed reading the frame payload: %!w(<nil>), note that the frame header looked like an HTTP/1.1 header",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "6f4c9b98e3b9c4d1c49b8c5829e5c419f7e345a63d3a3539a33abe763fe5d9e8",
+    "server_pcap_sha256": null,
+    "client_bytes": 7635,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": "workload returned non-zero"
+}

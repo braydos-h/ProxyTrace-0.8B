@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "dataset": "proxytrace-pilot",
+  "session_id": "20261206-chrome-wan30",
+  "created_utc": "2026-12-06T11:31:06.666751+00:00",
+  "fingerprint": "chrome",
+  "netem": "wan30",
+  "experiments": [
+    "20261206-113012-reality-smallget-chrome-wan30-01",
+    "20261206-113018-reality-smallget-chrome-wan30-02",
+    "20261206-113024-reality-html-chrome-wan30-03",
+    "20261206-113031-reality-api-chrome-wan30-04",
+    "20261206-113037-reality-download1m-chrome-wan30-05",
+    "20261206-113045-https-smallget-chrome-wan30-06",
+    "20261206-113050-https-html-chrome-wan30-07",
+    "20261206-113055-api-api-chrome-wan30-08",
+    "20261206-113100-download-download1m-chrome-wan30-09"
+  ],
+  "counts": {
+    "experiments": 9,
+    "by_class": {
+      "api": 1,
+      "download": 1,
+      "https": 2,
+      "reality": 5
+    }
+  },
+  "notes": "Pilot capture. Raw pcaps are stored under experiments/ and are not committed."
+}

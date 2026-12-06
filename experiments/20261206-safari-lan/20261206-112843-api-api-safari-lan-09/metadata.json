@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-112843-api-api-safari-lan-09",
+  "session_id": "20261206-safari-lan",
+  "class": "api",
+  "protocol": "api",
+  "workload": "api",
+  "mode": "direct",
+  "url": "https://api.github.com/repos/XTLS/Xray-core",
+  "fingerprint": "safari",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "code=200 ver=2 size=6979",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "b7c652f207e9d4bf94e9ef75f23223d5cd6f56e30d10c7916f94a3f5de000f08",
+    "server_pcap_sha256": null,
+    "client_bytes": 15855,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

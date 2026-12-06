@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-113148-download-download1m-chrome-lossy-07",
+  "session_id": "20261206-chrome-lossy",
+  "class": "download",
+  "protocol": "download",
+  "workload": "download1m",
+  "mode": "direct",
+  "url": "https://speed.cloudflare.com/__down?bytes=1000000",
+  "fingerprint": "chrome",
+  "netem": "lossy",
+  "network": {
+    "profile": "lossy"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "code=200 size=1000000 speed=2585616",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "64d5740d90615d2edac6b4b33e980579c23406e4ef0c522955145f103a7a4ad2",
+    "server_pcap_sha256": null,
+    "client_bytes": 1045450,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-112541-utls-utls_api-chrome-lan-09",
+  "session_id": "20261206-chrome-utls",
+  "class": "utls",
+  "protocol": "utls",
+  "workload": "utls_api",
+  "mode": "direct",
+  "url": "https://api.github.com/repos/XTLS/Xray-core",
+  "fingerprint": "chrome",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "code=200 proto=HTTP/2.0 bytes=6259 elapsed_ms=455 fp=chrome",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "93b5c65a463df84a69a1be86de2542084badae1dee59ed8a0312b86e43670c9e",
+    "server_pcap_sha256": null,
+    "client_bytes": 10390,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

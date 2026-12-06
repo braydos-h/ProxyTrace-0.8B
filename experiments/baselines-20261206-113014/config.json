@@ -1,0 +1,8 @@
+{
+  "features": "datasets/features/pilot-preview/flows.parquet",
+  "test_session": "20261206-safari-lan",
+  "cal_session": "20261206-firefox-lan",
+  "exclude_fingerprint": true,
+  "label": "is_proxy",
+  "out": null
+}

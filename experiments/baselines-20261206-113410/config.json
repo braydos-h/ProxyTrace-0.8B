@@ -1,0 +1,9 @@
+{
+  "features": "datasets/features/pilot-v0/flows.parquet",
+  "test_session": "20261206-chrome-wan10",
+  "cal_session": "20261206-chrome-wan30",
+  "exclude_fingerprint": false,
+  "feature_group": "full",
+  "label": "is_proxy",
+  "out": null
+}

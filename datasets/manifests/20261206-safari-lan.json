@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "dataset": "proxytrace-pilot",
+  "session_id": "20261206-safari-lan",
+  "created_utc": "2026-12-06T11:28:57.785995+00:00",
+  "fingerprint": "safari",
+  "netem": "lan",
+  "experiments": [
+    "20261206-112749-reality-smallget-safari-lan-01",
+    "20261206-112755-reality-smallget-safari-lan-02",
+    "20261206-112801-reality-html-safari-lan-03",
+    "20261206-112808-reality-api-safari-lan-04",
+    "20261206-112814-reality-download1m-safari-lan-05",
+    "20261206-112821-reality-websocket-safari-lan-06",
+    "20261206-112832-https-smallget-safari-lan-07",
+    "20261206-112837-https-html-safari-lan-08",
+    "20261206-112843-api-api-safari-lan-09",
+    "20261206-112847-utls-utls-safari-lan-10",
+    "20261206-112852-utls-utls-safari-lan-11"
+  ],
+  "counts": {
+    "experiments": 11,
+    "by_class": {
+      "api": 1,
+      "https": 2,
+      "reality": 6,
+      "utls": 2
+    }
+  },
+  "notes": "Pilot capture. Raw pcaps are stored under experiments/ and are not committed."
+}

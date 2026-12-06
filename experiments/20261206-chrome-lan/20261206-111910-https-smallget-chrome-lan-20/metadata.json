@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-111910-https-smallget-chrome-lan-20",
+  "session_id": "20261206-chrome-lan",
+  "class": "https",
+  "protocol": "https",
+  "workload": "smallget",
+  "mode": "direct",
+  "url": "https://www.cloudflare.com/cdn-cgi/trace",
+  "fingerprint": "chrome",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "code=200 ver=2 size=222",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "ca526df11b295cee8935b9ea5412dcaf94c3b92ae97beb9c4476d9734e86d1cd",
+    "server_pcap_sha256": null,
+    "client_bytes": 9203,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

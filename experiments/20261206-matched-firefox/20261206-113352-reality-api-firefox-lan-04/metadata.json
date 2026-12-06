@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-113352-reality-api-firefox-lan-04",
+  "session_id": "20261206-matched-firefox",
+  "class": "reality",
+  "protocol": "vless_reality_xtls_vision",
+  "workload": "api",
+  "mode": "proxy",
+  "url": "https://api.github.com/repos/XTLS/Xray-core",
+  "fingerprint": "firefox",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": {
+    "host": "pc1",
+    "xray_version": "26.11.9",
+    "listen": "192.168.1.116:443",
+    "target": "www.cloudflare.com:443",
+    "server_name": "www.cloudflare.com"
+  },
+  "workload_exit": 0,
+  "workload_output": "code=200 ver=2 size=6979",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": "server.pcap",
+    "client_pcap_sha256": "5a8b0b5e8db47b45b73dd8f0cd93ecb703265118dc80289697055d7553aeed84",
+    "server_pcap_sha256": "bab760c739c54953924da86a822adfa01b619b7302ed6cf1e241c4d1fb2688bc",
+    "client_bytes": 27645,
+    "server_bytes": 27809
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

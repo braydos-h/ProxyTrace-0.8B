@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-112020-download-slowstream-chrome-lan-33",
+  "session_id": "20261206-chrome-lan",
+  "class": "download",
+  "protocol": "download",
+  "workload": "slowstream",
+  "mode": "direct",
+  "url": "https://speed.cloudflare.com/__down?bytes=1000000",
+  "fingerprint": "chrome",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "code=200 size=1000000",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "ad87308267261ea796fb68dceffb0969305bc9c33ae0cd6bccd16a4ebb33b1f4",
+    "server_pcap_sha256": null,
+    "client_bytes": 1049523,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

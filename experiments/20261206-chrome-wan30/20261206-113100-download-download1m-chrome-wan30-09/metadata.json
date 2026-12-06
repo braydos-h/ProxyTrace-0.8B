@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-113100-download-download1m-chrome-wan30-09",
+  "session_id": "20261206-chrome-wan30",
+  "class": "download",
+  "protocol": "download",
+  "workload": "download1m",
+  "mode": "direct",
+  "url": "https://speed.cloudflare.com/__down?bytes=1000000",
+  "fingerprint": "chrome",
+  "netem": "wan30",
+  "network": {
+    "profile": "wan30"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "code=200 size=1000000 speed=2076778",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "3d3d65617b4e3a38d5a344e1f172deb693a61a10bf3022340ffae45c8bd439ed",
+    "server_pcap_sha256": null,
+    "client_bytes": 1053082,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

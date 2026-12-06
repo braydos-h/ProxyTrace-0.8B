@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "dataset": "proxytrace-pilot",
+  "session_id": "20261206-chrome-lossy",
+  "created_utc": "2026-12-06T11:31:54.118851+00:00",
+  "fingerprint": "chrome",
+  "netem": "lossy",
+  "experiments": [
+    "20261206-113111-reality-smallget-chrome-lossy-01",
+    "20261206-113117-reality-smallget-chrome-lossy-02",
+    "20261206-113123-reality-html-chrome-lossy-03",
+    "20261206-113130-reality-download1m-chrome-lossy-04",
+    "20261206-113137-https-smallget-chrome-lossy-05",
+    "20261206-113142-https-html-chrome-lossy-06",
+    "20261206-113148-download-download1m-chrome-lossy-07"
+  ],
+  "counts": {
+    "experiments": 7,
+    "by_class": {
+      "download": 1,
+      "https": 2,
+      "reality": 4
+    }
+  },
+  "notes": "Pilot capture. Raw pcaps are stored under experiments/ and are not committed."
+}

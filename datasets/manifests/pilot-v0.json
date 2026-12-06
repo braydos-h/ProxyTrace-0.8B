@@ -1,0 +1,79 @@
+{
+  "schema_version": "features-v1",
+  "dataset": "proxytrace-pilot",
+  "version": "pilot-v0",
+  "created_utc": "2026-12-06T11:33:11.321427+00:00",
+  "feature_file": "flows.parquet",
+  "feature_sha256": "4656547aa6c21a7aaa4f44d00cbfaddc78585ea2f105a1bb59db4d61570c9980",
+  "jsonl_file": "flows.jsonl",
+  "jsonl_sha256": "1089abb3f686e9e3b1d50e200c7e450d2f1de2e5d63b0fa99344a028a1c4bd87",
+  "counts": {
+    "flows": 110,
+    "experiments": 104,
+    "by_class": {
+      "api": 10,
+      "download": 8,
+      "http2": 3,
+      "https": 17,
+      "quic": 2,
+      "reality": 55,
+      "ssh": 2,
+      "upload": 2,
+      "utls": 8,
+      "websocket": 3
+    },
+    "by_session": {
+      "20261206-chrome-lan": 46,
+      "20261206-chrome-lossy": 7,
+      "20261206-chrome-utls": 12,
+      "20261206-chrome-wan10": 10,
+      "20261206-chrome-wan30": 9,
+      "20261206-firefox-lan": 15,
+      "20261206-safari-lan": 11
+    },
+    "by_fingerprint": {
+      "chrome": 84,
+      "firefox": 15,
+      "safari": 11
+    },
+    "by_netem": {
+      "lan": 84,
+      "lossy": 7,
+      "wan10": 10,
+      "wan30": 9
+    },
+    "by_workload": {
+      "api": 13,
+      "concurrent": 8,
+      "download10m": 2,
+      "download1m": 15,
+      "html": 16,
+      "http1": 2,
+      "http2": 3,
+      "longlived": 1,
+      "quic": 2,
+      "slowstream": 2,
+      "smallget": 23,
+      "ssh": 2,
+      "upload1m": 4,
+      "utls": 6,
+      "utls_api": 1,
+      "utls_download1m": 1,
+      "websocket": 9
+    },
+    "proxy_flows": 55,
+    "benign_flows": 55,
+    "missing_client_hello": 4,
+    "sessions": [
+      "20261206-chrome-lan",
+      "20261206-chrome-lossy",
+      "20261206-chrome-utls",
+      "20261206-chrome-wan10",
+      "20261206-chrome-wan30",
+      "20261206-firefox-lan",
+      "20261206-safari-lan"
+    ]
+  },
+  "skipped": [],
+  "notes": "Client-side vantage. Identity fields (IP/port/raw SNI) excluded."
+}

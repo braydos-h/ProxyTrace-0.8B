@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-113055-api-api-chrome-wan30-08",
+  "session_id": "20261206-chrome-wan30",
+  "class": "api",
+  "protocol": "api",
+  "workload": "api",
+  "mode": "direct",
+  "url": "https://api.github.com/repos/XTLS/Xray-core",
+  "fingerprint": "chrome",
+  "netem": "wan30",
+  "network": {
+    "profile": "wan30"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "code=200 ver=2 size=6979",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "32a29b3b2d7267c644523a6f19300634f04d6e57a7a52776a492ee09857b3a3a",
+    "server_pcap_sha256": null,
+    "client_bytes": 16033,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

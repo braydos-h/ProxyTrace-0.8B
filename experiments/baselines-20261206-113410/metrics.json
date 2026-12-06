@@ -1,0 +1,482 @@
+{
+  "created_utc": "2026-12-06T11:34:10.252908+00:00",
+  "features": "datasets/features/pilot-v0/flows.parquet",
+  "split": {
+    "train": [
+      "20261206-chrome-lan",
+      "20261206-chrome-lossy",
+      "20261206-chrome-utls",
+      "20261206-firefox-lan",
+      "20261206-safari-lan"
+    ],
+    "calibration": "20261206-chrome-wan30",
+    "test": "20261206-chrome-wan10"
+  },
+  "counts": {
+    "train": 91,
+    "calibration": 9,
+    "test": 10,
+    "train_pos": 44,
+    "test_pos": 6
+  },
+  "feature_count": 416,
+  "feature_group": "full",
+  "models": {
+    "logreg": {
+      "raw_test": {
+        "n": 10,
+        "positives": 6,
+        "negatives": 4,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 0.000138966594879518,
+        "ece": 0.008078917521783137,
+        "tpr_at_fpr_0.01": 1.0,
+        "threshold_at_fpr_0.01": 0.0003033363221323492,
+        "tpr_at_fpr_0.05": 1.0,
+        "threshold_at_fpr_0.05": 0.0003033363221323492,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 0.0003033363221323492,
+        "best_f1": 1.0,
+        "best_threshold": 0.05,
+        "predicted_positive_rate": 0.6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "confusion": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "calibrated_test": {
+        "n": 10,
+        "positives": 6,
+        "negatives": 4,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 5.48755879647217e-05,
+        "ece": 0.0034792815898573083,
+        "tpr_at_fpr_0.01": 1.0,
+        "threshold_at_fpr_0.01": 0.0,
+        "tpr_at_fpr_0.05": 1.0,
+        "threshold_at_fpr_0.05": 0.0,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 0.0,
+        "best_f1": 1.0,
+        "best_threshold": 0.05,
+        "predicted_positive_rate": 0.6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "confusion": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "test_predictions": [
+        0.9966372407918961,
+        0.9854272611567246,
+        0.9940205165473661,
+        0.9846700545306905,
+        0.9952193293972407,
+        0.9708475713743718,
+        0.0037269331220573694,
+        0.0028198407276488675,
+        0.000761038844282466,
+        0.0003033363221323492
+      ]
+    },
+    "random_forest": {
+      "raw_test": {
+        "n": 10,
+        "positives": 6,
+        "negatives": 4,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 0.0030783216219817254,
+        "ece": 0.04535044736705611,
+        "tpr_at_fpr_0.01": 1.0,
+        "threshold_at_fpr_0.01": 0.004087912087912087,
+        "tpr_at_fpr_0.05": 1.0,
+        "threshold_at_fpr_0.05": 0.004087912087912087,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 0.004087912087912087,
+        "best_f1": 1.0,
+        "best_threshold": 0.05,
+        "predicted_positive_rate": 0.6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "confusion": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "calibrated_test": {
+        "n": 10,
+        "positives": 6,
+        "negatives": 4,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 5.2130173562920245e-06,
+        "ece": 0.000722012282187201,
+        "tpr_at_fpr_0.01": 1.0,
+        "threshold_at_fpr_0.01": 0.0,
+        "tpr_at_fpr_0.05": 1.0,
+        "threshold_at_fpr_0.05": 0.0,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 0.0,
+        "best_f1": 1.0,
+        "best_threshold": 0.05,
+        "predicted_positive_rate": 0.6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "confusion": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "test_predictions": [
+        0.9502797664839937,
+        0.9465932356105936,
+        0.9468640495424245,
+        0.8880159963789271,
+        0.9163802168229264,
+        0.9535552214592035,
+        0.004087912087912087,
+        0.02131063302894289,
+        0.010967032967032967,
+        0.018827381884742245
+      ]
+    },
+    "hist_gbdt": {
+      "raw_test": {
+        "n": 10,
+        "positives": 6,
+        "negatives": 4,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 5.4470677637576795e-09,
+        "ece": 4.8762894195850765e-05,
+        "tpr_at_fpr_0.01": 1.0,
+        "threshold_at_fpr_0.01": 7.421696620304438e-06,
+        "tpr_at_fpr_0.05": 1.0,
+        "threshold_at_fpr_0.05": 7.421696620304438e-06,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 7.421696620304438e-06,
+        "best_f1": 1.0,
+        "best_threshold": 0.05,
+        "predicted_positive_rate": 0.6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "confusion": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "calibrated_test": {
+        "n": 10,
+        "positives": 6,
+        "negatives": 4,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 0.0,
+        "ece": 0.0,
+        "tpr_at_fpr_0.01": 1.0,
+        "threshold_at_fpr_0.01": 0.0,
+        "tpr_at_fpr_0.05": 1.0,
+        "threshold_at_fpr_0.05": 0.0,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 0.0,
+        "best_f1": 1.0,
+        "best_threshold": 0.05,
+        "predicted_positive_rate": 0.6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "confusion": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "test_predictions": [
+        0.9999727292171151,
+        0.9999813101182798,
+        0.9998836673017804,
+        0.999962500502987,
+        0.9999766871662202,
+        0.9999864570160436,
+        7.421696620304438e-06,
+        4.551395725378679e-05,
+        0.0001883918330971921,
+        9.652777413221429e-06
+      ]
+    },
+    "mlp": {
+      "raw_test": {
+        "n": 10,
+        "positives": 6,
+        "negatives": 4,
+        "roc_auc": 0.875,
+        "pr_auc": 0.9444444444444443,
+        "brier": 0.18988578742278275,
+        "ece": 0.36131567259102515,
+        "tpr_at_fpr_0.01": 0.8333333333333334,
+        "threshold_at_fpr_0.01": 0.34497319434026397,
+        "tpr_at_fpr_0.05": 0.8333333333333334,
+        "threshold_at_fpr_0.05": 0.34497319434026397,
+        "tpr_at_fpr_0.10": 0.8333333333333334,
+        "threshold_at_fpr_0.10": 0.34497319434026397,
+        "best_f1": 0.8333333333333334,
+        "best_threshold": 0.39999999999999997,
+        "predicted_positive_rate": 0.6,
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1": 0.8333333333333334,
+        "confusion": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      "calibrated_test": {
+        "n": 10,
+        "positives": 6,
+        "negatives": 4,
+        "roc_auc": 0.7708333333333334,
+        "pr_auc": 0.7944444444444445,
+        "brier": 0.1802995484198624,
+        "ece": 0.15898462655357917,
+        "tpr_at_fpr_0.01": 0.8333333333333334,
+        "threshold_at_fpr_0.01": 1.0,
+        "tpr_at_fpr_0.05": 0.8333333333333334,
+        "threshold_at_fpr_0.05": 1.0,
+        "tpr_at_fpr_0.10": 0.8333333333333334,
+        "threshold_at_fpr_0.10": 1.0,
+        "best_f1": 0.8333333333333334,
+        "best_threshold": 0.35,
+        "predicted_positive_rate": 0.6,
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1": 0.8333333333333334,
+        "confusion": [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      "test_predictions": [
+        0.6340148119940774,
+        0.6085010010912891,
+        0.6525307420444159,
+        0.542561774958791,
+        0.30865296242228174,
+        0.6054545698518876,
+        0.5278457696756115,
+        0.3968581221787546,
+        0.34497319434026397,
+        0.304804497921636
+      ]
+    },
+    "xgboost": {
+      "raw_test": {
+        "n": 10,
+        "positives": 6,
+        "negatives": 4,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 0.0006473945104517043,
+        "ece": 0.024222498387098314,
+        "tpr_at_fpr_0.01": 1.0,
+        "threshold_at_fpr_0.01": 0.024785950779914856,
+        "tpr_at_fpr_0.05": 1.0,
+        "threshold_at_fpr_0.05": 0.024785950779914856,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 0.024785950779914856,
+        "best_f1": 1.0,
+        "best_threshold": 0.05,
+        "predicted_positive_rate": 0.6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "confusion": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "calibrated_test": {
+        "n": 10,
+        "positives": 6,
+        "negatives": 4,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 0.0,
+        "ece": 0.0,
+        "tpr_at_fpr_0.01": 1.0,
+        "threshold_at_fpr_0.01": 0.0,
+        "tpr_at_fpr_0.05": 1.0,
+        "threshold_at_fpr_0.05": 0.0,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 0.0,
+        "best_f1": 1.0,
+        "best_threshold": 0.05,
+        "predicted_positive_rate": 0.6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "confusion": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "test_predictions": [
+        0.9674724340438843,
+        0.9702367782592773,
+        0.9728444218635559,
+        0.9651501178741455,
+        0.9741169214248657,
+        0.9789230823516846,
+        0.01058718841522932,
+        0.025008469820022583,
+        0.024785950779914856,
+        0.01058718841522932
+      ]
+    },
+    "lightgbm": {
+      "raw_test": {
+        "n": 10,
+        "positives": 6,
+        "negatives": 4,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 2.391686326889603e-09,
+        "ece": 3.6193944623974484e-05,
+        "tpr_at_fpr_0.01": 1.0,
+        "threshold_at_fpr_0.01": 2.5962900600192543e-06,
+        "tpr_at_fpr_0.05": 1.0,
+        "threshold_at_fpr_0.05": 2.5962900600192543e-06,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 2.5962900600192543e-06,
+        "best_f1": 1.0,
+        "best_threshold": 0.05,
+        "predicted_positive_rate": 0.6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "confusion": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "calibrated_test": {
+        "n": 10,
+        "positives": 6,
+        "negatives": 4,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 0.0,
+        "ece": 0.0,
+        "tpr_at_fpr_0.01": 1.0,
+        "threshold_at_fpr_0.01": 0.0,
+        "tpr_at_fpr_0.05": 1.0,
+        "threshold_at_fpr_0.05": 0.0,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 0.0,
+        "best_f1": 1.0,
+        "best_threshold": 0.05,
+        "predicted_positive_rate": 0.6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "confusion": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "test_predictions": [
+        0.9999457994526071,
+        0.9999670839758171,
+        0.9998785309941008,
+        0.9999648620689566,
+        0.9999486634337579,
+        0.9999857379756883,
+        4.443775095349932e-06,
+        2.1710414893297402e-05,
+        2.3866867118438516e-05,
+        2.5962900600192543e-06
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-111930-https-html-chrome-lan-24",
+  "session_id": "20261206-chrome-lan",
+  "class": "https",
+  "protocol": "https",
+  "workload": "html",
+  "mode": "direct",
+  "url": "https://www.wikipedia.org/",
+  "fingerprint": "chrome",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "code=200 ver=2 size=122259",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "c1e4615126b09793390241b2225d18e31ecac421c45ad6396d6464a434434e07",
+    "server_pcap_sha256": null,
+    "client_bytes": 140741,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

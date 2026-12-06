@@ -13,10 +13,15 @@ Keep a Changelog; the project uses semantic versioning for research releases.
 - Capture orchestrator and workload runner for labelled proxy/direct traffic
   (small GET, HTML, API, 1 MiB/10 MiB download, upload, slow stream, concurrent
   requests, WebSocket, SSH and QUIC).
-- Chrome/LAN pilot session with 40 labelled captures, per-capture SHA-256
-  hashes and a dataset manifest. Classes: reality 17, https 6, download 4,
-  api 3, http2 2, quic 2, ssh 2, upload 2, websocket 2.
+- Nine matched pilot sessions with 124 labelled captures (130 reconstructed
+  flows), per-capture SHA-256 hashes and dataset manifests: chrome-lan,
+  chrome-utls, firefox-lan, safari-lan, matched-chrome, matched-firefox,
+  wan10, wan30 and lossy. Classes: reality 66, https 19, utls 15, api 10,
+  download 8, http2 3, websocket 3, quic 2, ssh 2, upload 2.
 - Two-capture smoke session and manifest confirming the capture path.
+- Session-split tabular baseline harness with calibration metrics and preview
+  runs.
+- Qwen flow-card prompt and embedding harness (no results yet).
 - Initial pcap flow reconstruction, cleartext TLS ClientHello/ServerHello
   parsing (JA3/JA4) and metadata-only feature extraction.
 - `scripts/build_dataset.py` builds a flow-level table and feature manifest
@@ -26,7 +31,8 @@ Keep a Changelog; the project uses semantic versioning for research releases.
 
 - The pilot used owned laboratory hosts and public test endpoints only.
 - Raw pcaps remain untracked; metadata, manifests and hashes are committed.
-- Training, baselines and evaluation are not implemented yet.
+- Baseline and Qwen harnesses are early; preview metrics use a very small
+  test split and are not reported as results.
 - Vendored AnyJev v0.3.0 as an optional reference (Apache-2.0, upstream
   commit `35311c5`).
 

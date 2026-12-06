@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-112110-quic-quic-chrome-lan-39",
+  "session_id": "20261206-chrome-lan",
+  "class": "quic",
+  "protocol": "quic",
+  "workload": "quic",
+  "mode": "direct",
+  "url": "https://www.cloudflare.com/",
+  "fingerprint": "chrome",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "code=200 ver=3",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "050a7b7f3097ffe991832ba88f37b4be5426f51a5ea1fac949c90b67c087ab54",
+    "server_pcap_sha256": null,
+    "client_bytes": 1530208,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

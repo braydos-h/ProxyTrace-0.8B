@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-112808-reality-api-safari-lan-04",
+  "session_id": "20261206-safari-lan",
+  "class": "reality",
+  "protocol": "vless_reality_xtls_vision",
+  "workload": "api",
+  "mode": "proxy",
+  "url": "https://api.github.com/repos/XTLS/Xray-core",
+  "fingerprint": "safari",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": {
+    "host": "pc1",
+    "xray_version": "26.11.9",
+    "listen": "192.168.1.116:443",
+    "target": "www.cloudflare.com:443",
+    "server_name": "www.cloudflare.com"
+  },
+  "workload_exit": 0,
+  "workload_output": "code=200 ver=2 size=6979",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": "server.pcap",
+    "client_pcap_sha256": "34076d5c2f279244e968cc8dbf6414c8b1671741b9d8dc6b5c1260ac30a4353d",
+    "server_pcap_sha256": "31269b4b0cc381b026086c78cd1758310dd5f93392e21e4a204acfbb4969029f",
+    "client_bytes": 28311,
+    "server_bytes": 28393
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

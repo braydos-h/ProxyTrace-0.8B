@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-112725-websocket-websocket-firefox-lan-13",
+  "session_id": "20261206-firefox-lan",
+  "class": "websocket",
+  "protocol": "websocket",
+  "workload": "websocket",
+  "mode": "direct",
+  "url": "wss://echo.websocket.org",
+  "fingerprint": "firefox",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "code=101 ver=1.1\ncurl: (28) Operation timed out after 5002 milliseconds with 34 bytes received",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "ce9e09b0dc697201f7c569339aca4fe9b421a4a08b1ca98dc92cafb78d8f5c10",
+    "server_pcap_sha256": null,
+    "client_bytes": 8457,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}
