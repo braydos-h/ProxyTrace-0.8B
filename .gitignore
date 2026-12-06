@@ -1,0 +1,66 @@
+# Secrets and large artefacts
+.env
+.env.*
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*private*
+*shortid*
+*uuid*
+
+# Captures and datasets
+*.pcap
+*.pcapng
+*.cap
+evidence/pcaps/
+datasets/raw/
+datasets/features/**/*.parquet
+datasets/features/**/*.jsonl
+
+# Models and checkpoints
+models/**/*.safetensors
+models/**/*.bin
+models/**/*.pt
+models/**/*.pth
+models/**/*.gguf
+models/**/checkpoint-*/
+models/**/adapter_model.*
+models/**/optimizer.*
+models/**/training_args.bin
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Experiment outputs that are reproducible
+experiments/**/client.pcap
+experiments/**/server.pcap
+experiments/**/train.log
+experiments/**/checkpoints/
+reports/**/*.png
+reports/**/*.pdf
+
+# Editor/OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Node (docs tooling)
+node_modules/
+
+# Local scratch
+/tmp/
+scratch/

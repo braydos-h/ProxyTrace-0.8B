@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proxytrace"
+version = "0.1.0"
+description = "Passive encrypted-proxy traffic research and calibrated System 1 classification"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "ProxyTrace project" }]
+keywords = ["network-security", "tls", "reality", "traffic-analysis", "calibration"]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "pyarrow>=16",
+  "scikit-learn>=1.5",
+  "dpkt>=1.9.8",
+  "matplotlib>=3.8",
+  "PyYAML>=6.0",
+  "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+ml = [
+  "torch>=2.4",
+  "transformers>=5.0",
+  "accelerate>=1.0",
+  "peft>=0.13",
+  "safetensors>=0.4",
+  "huggingface_hub>=0.24",
+  "xgboost>=2.1",
+  "lightgbm>=4.5",
+]
+dev = [
+  "pytest>=8",
+  "pytest-cov>=5",
+  "ruff>=0.6",
+  "mypy>=1.10",
+  "scapy>=2.5",
+]
+serve = [
+  "fastapi>=0.111",
+  "uvicorn>=0.30",
+]
+
+[project.scripts]
+proxytrace = "proxytrace.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
