@@ -1,0 +1,968 @@
+{
+  "run": "experiments/lora-fold1-matched-chrome-fixed",
+  "threshold_from_calibration": 0.9999991564813225,
+  "splits": {
+    "calibration": {
+      "n": 46,
+      "by_class": [
+        {
+          "class": "api",
+          "n": 6,
+          "pos": 0,
+          "neg": 6,
+          "mean_p": 8.272477468721375e-06,
+          "min_p": 9.801539594745226e-07,
+          "max_p": 1.7319394012891973e-05,
+          "mean_margin": -12.265826704322174,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "class": "download",
+          "n": 4,
+          "pos": 0,
+          "neg": 4,
+          "mean_p": 1.616864311229957e-07,
+          "min_p": 5.311604823626542e-10,
+          "max_p": 3.7936096800717145e-07,
+          "mean_margin": -17.53607904997,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "class": "http2",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 0.48350021866275217,
+          "min_p": 2.7705932648259826e-05,
+          "max_p": 0.9669727313928561,
+          "mean_margin": -3.5584997660815816,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "class": "https",
+          "n": 6,
+          "pos": 0,
+          "neg": 6,
+          "mean_p": 0.00021692338769658355,
+          "min_p": 2.490194806129045e-10,
+          "max_p": 0.0013014907135045245,
+          "mean_margin": -17.280401205341736,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "class": "quic",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 0.9399018349291326,
+          "min_p": 0.9252137201842912,
+          "max_p": 0.9545899496739741,
+          "mean_margin": 2.780469369638695,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "class": "reality",
+          "n": 20,
+          "pos": 20,
+          "neg": 0,
+          "mean_p": 0.9999999990261962,
+          "min_p": 0.9999999984346681,
+          "max_p": 0.9999999993494935,
+          "mean_margin": 20.7758488063825,
+          "flagged": 20,
+          "flag_rate": 1.0
+        },
+        {
+          "class": "ssh",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 0.9999991207397962,
+          "min_p": 0.99999908599827,
+          "max_p": 0.9999991554813226,
+          "mean_margin": 13.944965299216847,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "class": "upload",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 1.3770034961373385e-09,
+          "min_p": 4.897870817854331e-10,
+          "max_p": 2.264219910489244e-09,
+          "mean_margin": -20.671542945593444,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "class": "websocket",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 8.926090809576378e-10,
+          "min_p": 7.646301979111902e-11,
+          "max_p": 1.7087551421241565e-09,
+          "mean_margin": -21.740857305107625,
+          "flagged": 0,
+          "flag_rate": 0.0
+        }
+      ],
+      "by_workload": [
+        {
+          "workload": "api",
+          "n": 4,
+          "pos": 2,
+          "neg": 2,
+          "mean_p": 0.5000045744314464,
+          "min_p": 9.801539594745226e-07,
+          "max_p": 0.9999999991071773,
+          "mean_margin": 4.20848308809164,
+          "flagged": 2,
+          "flag_rate": 0.5
+        },
+        {
+          "workload": "concurrent",
+          "n": 8,
+          "pos": 4,
+          "neg": 4,
+          "mean_p": 0.5000039164734092,
+          "min_p": 1.1058988331869147e-06,
+          "max_p": 0.9999999992390267,
+          "mean_margin": 4.329302614818346,
+          "flagged": 4,
+          "flag_rate": 0.5
+        },
+        {
+          "workload": "download10m",
+          "n": 2,
+          "pos": 1,
+          "neg": 1,
+          "mean_p": 0.5000000027112087,
+          "min_p": 6.561000040557289e-09,
+          "max_p": 0.9999999988614174,
+          "mean_margin": 0.8756794281764542,
+          "flagged": 1,
+          "flag_rate": 0.5
+        },
+        {
+          "workload": "download1m",
+          "n": 4,
+          "pos": 2,
+          "neg": 2,
+          "mean_p": 0.5000001595385806,
+          "min_p": 2.602925959618914e-07,
+          "max_p": 0.9999999992983548,
+          "mean_margin": 3.02019367659193,
+          "flagged": 2,
+          "flag_rate": 0.5
+        },
+        {
+          "workload": "html",
+          "n": 4,
+          "pos": 2,
+          "neg": 2,
+          "mean_p": 0.5000000012391319,
+          "min_p": 2.916053455554308e-09,
+          "max_p": 0.9999999993494935,
+          "mean_margin": 0.7042280522781823,
+          "flagged": 2,
+          "flag_rate": 0.5
+        },
+        {
+          "workload": "http1",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 0.0006507454812620026,
+          "min_p": 2.490194806129045e-10,
+          "max_p": 0.0013014907135045245,
+          "mean_margin": -14.37821630863698,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "http2",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 0.48350021866275217,
+          "min_p": 2.7705932648259826e-05,
+          "max_p": 0.9669727313928561,
+          "mean_margin": -3.5584997660815816,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "longlived",
+          "n": 1,
+          "pos": 1,
+          "neg": 0,
+          "mean_p": 0.999999998808744,
+          "min_p": 0.999999998808744,
+          "max_p": 0.999999998808744,
+          "mean_margin": 20.54825766589647,
+          "flagged": 1,
+          "flag_rate": 1.0
+        },
+        {
+          "workload": "quic",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 0.9399018349291326,
+          "min_p": 0.9252137201842912,
+          "max_p": 0.9545899496739741,
+          "mean_margin": 2.780469369638695,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "slowstream",
+          "n": 2,
+          "pos": 1,
+          "neg": 1,
+          "mean_p": 0.4999999998453619,
+          "min_p": 5.311604823626542e-10,
+          "max_p": 0.9999999991595634,
+          "mean_margin": -0.22942865298830384,
+          "flagged": 1,
+          "flag_rate": 0.5
+        },
+        {
+          "workload": "smallget",
+          "n": 5,
+          "pos": 3,
+          "neg": 2,
+          "mean_p": 0.6000000079293886,
+          "min_p": 7.664012563679837e-09,
+          "max_p": 0.99999999921458,
+          "mean_margin": 5.249622259025818,
+          "flagged": 3,
+          "flag_rate": 0.6
+        },
+        {
+          "workload": "ssh",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 0.9999991207397962,
+          "min_p": 0.99999908599827,
+          "max_p": 0.9999991554813226,
+          "mean_margin": 13.944965299216847,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "upload1m",
+          "n": 4,
+          "pos": 2,
+          "neg": 2,
+          "mean_p": 0.4999999999657027,
+          "min_p": 4.897870817854331e-10,
+          "max_p": 0.9999999986741357,
+          "mean_margin": -0.15667915982598402,
+          "flagged": 2,
+          "flag_rate": 0.5
+        },
+        {
+          "workload": "websocket",
+          "n": 4,
+          "pos": 2,
+          "neg": 2,
+          "mean_p": 0.49999999999544853,
+          "min_p": 7.646301979111902e-11,
+          "max_p": 0.9999999992454423,
+          "mean_margin": -0.45031736820834567,
+          "flagged": 2,
+          "flag_rate": 0.5
+        }
+      ],
+      "saturation": {
+        "frac_p_below_0.01": 0.45652173913043476,
+        "frac_p_above_0.99": 0.4782608695652174,
+        "median_abs_margin": 20.358184625941476
+      },
+      "length_normalised": {
+        "roc_auc": 1.0,
+        "raw_roc_auc": 1.0,
+        "note": "mean per-token log-likelihood; removes the 2-token vs 3-token label-length asymmetry"
+      },
+      "benign_without_client_hello": {
+        "n": 4,
+        "classes": [
+          "quic",
+          "ssh"
+        ],
+        "mean_p": 0.9699504778344644,
+        "flagged_at_threshold": 0,
+        "flag_rate": 0.0,
+        "flag_rate_by_threshold": {
+          "0.5": 1.0,
+          "0.9": 1.0,
+          "0.99": 0.5,
+          "0.999": 0.5
+        },
+        "interpretation": "benign flows with no TLS ClientHello; a model that uses 'no ClientHello' as a proxy indicator fails here"
+      },
+      "benign_with_client_hello": {
+        "n": 22,
+        "mean_p": 0.04401601199097482,
+        "flag_rate": 0.0,
+        "flag_rate_by_threshold": {
+          "0.5": 0.045454545454545456,
+          "0.9": 0.045454545454545456,
+          "0.99": 0.0,
+          "0.999": 0.0
+        }
+      }
+    },
+    "test": {
+      "n": 11,
+      "by_class": [
+        {
+          "class": "https",
+          "n": 1,
+          "pos": 0,
+          "neg": 1,
+          "mean_p": 3.453071329521508e-08,
+          "min_p": 3.453071329521508e-08,
+          "max_p": 3.453071329521508e-08,
+          "mean_margin": -17.181416633966364,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "class": "reality",
+          "n": 6,
+          "pos": 6,
+          "neg": 0,
+          "mean_p": 0.9999999990966985,
+          "min_p": 0.9999999989839548,
+          "max_p": 0.9999999991726416,
+          "mean_margin": 20.82777203682711,
+          "flagged": 6,
+          "flag_rate": 1.0
+        },
+        {
+          "class": "utls",
+          "n": 4,
+          "pos": 0,
+          "neg": 4,
+          "mean_p": 5.711231853854636e-05,
+          "min_p": 1.5239555911091127e-08,
+          "max_p": 0.00022658497476089534,
+          "mean_margin": -14.322193692538661,
+          "flagged": 0,
+          "flag_rate": 0.0
+        }
+      ],
+      "by_workload": [
+        {
+          "workload": "api",
+          "n": 1,
+          "pos": 1,
+          "neg": 0,
+          "mean_p": 0.9999999990295714,
+          "min_p": 0.9999999990295714,
+          "max_p": 0.9999999990295714,
+          "mean_margin": 20.75328324405291,
+          "flagged": 1,
+          "flag_rate": 1.0
+        },
+        {
+          "workload": "download1m",
+          "n": 1,
+          "pos": 1,
+          "neg": 0,
+          "mean_p": 0.9999999991071837,
+          "min_p": 0.9999999991071837,
+          "max_p": 0.9999999991071837,
+          "mean_margin": 20.836640315624663,
+          "flagged": 1,
+          "flag_rate": 1.0
+        },
+        {
+          "workload": "html",
+          "n": 1,
+          "pos": 1,
+          "neg": 0,
+          "mean_p": 0.9999999989839548,
+          "min_p": 0.9999999989839548,
+          "max_p": 0.9999999989839548,
+          "mean_margin": 20.707347862665983,
+          "flagged": 1,
+          "flag_rate": 1.0
+        },
+        {
+          "workload": "smallget",
+          "n": 3,
+          "pos": 2,
+          "neg": 1,
+          "mean_p": 0.6666666776215261,
+          "min_p": 3.453071329521508e-08,
+          "max_p": 0.9999999991726416,
+          "mean_margin": 8.210147681687772,
+          "flagged": 2,
+          "flag_rate": 0.6666666666666666
+        },
+        {
+          "workload": "utls",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 9.245299186895114e-07,
+          "min_p": 2.0867805776493638e-08,
+          "max_p": 1.8281920316025292e-06,
+          "mean_margin": -15.448619725174012,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "utls_api",
+          "n": 1,
+          "pos": 0,
+          "neg": 1,
+          "mean_p": 1.5239555911091127e-08,
+          "min_p": 1.5239555911091127e-08,
+          "max_p": 1.5239555911091127e-08,
+          "mean_margin": -17.999371411565107,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "utls_download1m",
+          "n": 1,
+          "pos": 0,
+          "neg": 1,
+          "mean_p": 0.00022658497476089534,
+          "min_p": 0.00022658497476089534,
+          "max_p": 0.00022658497476089534,
+          "mean_margin": -8.392163908241514,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "websocket",
+          "n": 1,
+          "pos": 1,
+          "neg": 0,
+          "mean_p": 0.9999999991256157,
+          "min_p": 0.9999999991256157,
+          "max_p": 0.9999999991256157,
+          "mean_margin": 20.857501119589415,
+          "flagged": 1,
+          "flag_rate": 1.0
+        }
+      ],
+      "saturation": {
+        "frac_p_below_0.01": 0.45454545454545453,
+        "frac_p_above_0.99": 0.5454545454545454,
+        "median_abs_margin": 20.707347862665983
+      },
+      "length_normalised": {
+        "roc_auc": 1.0,
+        "raw_roc_auc": 1.0,
+        "note": "mean per-token log-likelihood; removes the 2-token vs 3-token label-length asymmetry"
+      },
+      "benign_with_client_hello": {
+        "n": 5,
+        "mean_p": 4.5696760973496135e-05,
+        "flag_rate": 0.0,
+        "flag_rate_by_threshold": {
+          "0.5": 0.0,
+          "0.9": 0.0,
+          "0.99": 0.0,
+          "0.999": 0.0
+        }
+      }
+    },
+    "base_test": {
+      "n": 11,
+      "by_class": [
+        {
+          "class": "https",
+          "n": 1,
+          "pos": 0,
+          "neg": 1,
+          "mean_p": 0.7825196611071796,
+          "min_p": 0.7825196611071796,
+          "max_p": 0.7825196611071796,
+          "mean_margin": 1.2804105975665152,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "class": "reality",
+          "n": 6,
+          "pos": 6,
+          "neg": 0,
+          "mean_p": 0.8049825413831324,
+          "min_p": 0.7885028294267481,
+          "max_p": 0.8247018899024813,
+          "mean_margin": 1.4202663551550359,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "class": "utls",
+          "n": 4,
+          "pos": 0,
+          "neg": 4,
+          "mean_p": 0.7853506402486511,
+          "min_p": 0.7788734950336876,
+          "max_p": 0.8022715976563233,
+          "mean_margin": 1.2981256098573795,
+          "flagged": 0,
+          "flag_rate": 0.0
+        }
+      ],
+      "by_workload": [
+        {
+          "workload": "api",
+          "n": 1,
+          "pos": 1,
+          "neg": 0,
+          "mean_p": 0.7928953622616078,
+          "min_p": 0.7928953622616078,
+          "max_p": 0.7928953622616078,
+          "mean_margin": 1.3424670993117616,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "download1m",
+          "n": 1,
+          "pos": 1,
+          "neg": 0,
+          "mean_p": 0.7939309022457016,
+          "min_p": 0.7939309022457016,
+          "max_p": 0.7939309022457016,
+          "mean_margin": 1.3487848940421827,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "html",
+          "n": 1,
+          "pos": 1,
+          "neg": 0,
+          "mean_p": 0.8085648991004181,
+          "min_p": 0.8085648991004181,
+          "max_p": 0.8085648991004181,
+          "mean_margin": 1.4407120943069458,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "smallget",
+          "n": 3,
+          "pos": 2,
+          "neg": 1,
+          "mean_p": 0.8095069721238328,
+          "min_p": 0.7825196611071796,
+          "max_p": 0.8247018899024813,
+          "mean_margin": 1.451373422188529,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "utls",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 0.7793206030825045,
+          "min_p": 0.7788734950336876,
+          "max_p": 0.7797677111313214,
+          "mean_margin": 1.2617134507454466,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "utls_api",
+          "n": 1,
+          "pos": 0,
+          "neg": 1,
+          "mean_p": 0.780489757173272,
+          "min_p": 0.780489757173272,
+          "max_p": 0.780489757173272,
+          "mean_margin": 1.2685227206675336,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "utls_download1m",
+          "n": 1,
+          "pos": 0,
+          "neg": 1,
+          "mean_p": 0.8022715976563233,
+          "min_p": 0.8022715976563233,
+          "max_p": 0.8022715976563233,
+          "mean_margin": 1.400552817271091,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "websocket",
+          "n": 1,
+          "pos": 1,
+          "neg": 0,
+          "mean_p": 0.7885028294267481,
+          "min_p": 0.7885028294267481,
+          "max_p": 0.7885028294267481,
+          "mean_margin": 1.3159243742702529,
+          "flagged": 0,
+          "flag_rate": 0.0
+        }
+      ],
+      "saturation": {
+        "frac_p_below_0.01": 0.0,
+        "frac_p_above_0.99": 0.0,
+        "median_abs_margin": 1.3424670993117616
+      },
+      "length_normalised": {
+        "roc_auc": 0.9,
+        "raw_roc_auc": 0.9,
+        "note": "mean per-token log-likelihood; removes the 2-token vs 3-token label-length asymmetry"
+      },
+      "benign_with_client_hello": {
+        "n": 5,
+        "mean_p": 0.7847844444203569,
+        "flag_rate": 0.0,
+        "flag_rate_by_threshold": {
+          "0.5": 1.0,
+          "0.9": 0.0,
+          "0.99": 0.0,
+          "0.999": 0.0
+        }
+      }
+    },
+    "base_cal": {
+      "n": 46,
+      "by_class": [
+        {
+          "class": "api",
+          "n": 6,
+          "pos": 0,
+          "neg": 6,
+          "mean_p": 0.8037241285087244,
+          "min_p": 0.7825066282621587,
+          "max_p": 0.8225808700142911,
+          "mean_margin": 1.4117455256152123,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "class": "download",
+          "n": 4,
+          "pos": 0,
+          "neg": 4,
+          "mean_p": 0.8035681552041647,
+          "min_p": 0.780351838227893,
+          "max_p": 0.8168386969920429,
+          "mean_margin": 1.4111062432057224,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "class": "http2",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 0.8024922732619719,
+          "min_p": 0.790155866042959,
+          "max_p": 0.814828680480985,
+          "mean_margin": 1.4037808120192494,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "class": "https",
+          "n": 6,
+          "pos": 0,
+          "neg": 6,
+          "mean_p": 0.7979411555416026,
+          "min_p": 0.7795546793294097,
+          "max_p": 0.8174601885801092,
+          "mean_margin": 1.3763354847130056,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "class": "quic",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 0.7746493177316937,
+          "min_p": 0.771062347309389,
+          "max_p": 0.7782362881539983,
+          "mean_margin": 1.2348686323384754,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "class": "reality",
+          "n": 20,
+          "pos": 20,
+          "neg": 0,
+          "mean_p": 0.8055476574724187,
+          "min_p": 0.7668279683097342,
+          "max_p": 0.8372980131376975,
+          "mean_margin": 1.4257235208409837,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "class": "ssh",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 0.790103289790563,
+          "min_p": 0.7896144838649279,
+          "max_p": 0.790592095716198,
+          "mean_margin": 1.3255506501882337,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "class": "upload",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 0.7719024357417333,
+          "min_p": 0.7639759874413821,
+          "max_p": 0.7798288840420846,
+          "mean_margin": 1.2196361414971761,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "class": "websocket",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 0.8218181548839578,
+          "min_p": 0.820943158562003,
+          "max_p": 0.8226931512059127,
+          "mean_margin": 1.528726008022204,
+          "flagged": 0,
+          "flag_rate": 0.0
+        }
+      ],
+      "by_workload": [
+        {
+          "workload": "api",
+          "n": 4,
+          "pos": 2,
+          "neg": 2,
+          "mean_p": 0.8191082285747768,
+          "min_p": 0.815027707888557,
+          "max_p": 0.8225808700142911,
+          "mean_margin": 1.5104220035718754,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "concurrent",
+          "n": 8,
+          "pos": 4,
+          "neg": 4,
+          "mean_p": 0.8000383586487472,
+          "min_p": 0.7825066282621587,
+          "max_p": 0.8249748701262724,
+          "mean_margin": 1.388182808579586,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "download10m",
+          "n": 2,
+          "pos": 1,
+          "neg": 1,
+          "mean_p": 0.785445135471107,
+          "min_p": 0.7668279683097342,
+          "max_p": 0.8040623026324796,
+          "mean_margin": 1.301182994444389,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "download1m",
+          "n": 4,
+          "pos": 2,
+          "neg": 2,
+          "mean_p": 0.8121171669821792,
+          "min_p": 0.780351838227893,
+          "max_p": 0.83249627224643,
+          "mean_margin": 1.4687404861761024,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "html",
+          "n": 4,
+          "pos": 2,
+          "neg": 2,
+          "mean_p": 0.8217598823715089,
+          "min_p": 0.8097168458014671,
+          "max_p": 0.8372980131376975,
+          "mean_margin": 1.5301779275469016,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "http1",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 0.7985074339547594,
+          "min_p": 0.7795546793294097,
+          "max_p": 0.8174601885801092,
+          "mean_margin": 1.3811535279965028,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "http2",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 0.8024922732619719,
+          "min_p": 0.790155866042959,
+          "max_p": 0.814828680480985,
+          "mean_margin": 1.4037808120192494,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "longlived",
+          "n": 1,
+          "pos": 1,
+          "neg": 0,
+          "mean_p": 0.8036423981548257,
+          "min_p": 0.8036423981548257,
+          "max_p": 0.8036423981548257,
+          "mean_margin": 1.4092168957577087,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "quic",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 0.7746493177316937,
+          "min_p": 0.771062347309389,
+          "max_p": 0.7782362881539983,
+          "mean_margin": 1.2348686323384754,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "slowstream",
+          "n": 2,
+          "pos": 1,
+          "neg": 1,
+          "mean_p": 0.8134119731246312,
+          "min_p": 0.8099852492572196,
+          "max_p": 0.8168386969920429,
+          "mean_margin": 1.4724943861656357,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "smallget",
+          "n": 5,
+          "pos": 3,
+          "neg": 2,
+          "mean_p": 0.7885773151077173,
+          "min_p": 0.7750320437854107,
+          "max_p": 0.805673823485366,
+          "mean_margin": 1.317559963534586,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "ssh",
+          "n": 2,
+          "pos": 0,
+          "neg": 2,
+          "mean_p": 0.790103289790563,
+          "min_p": 0.7896144838649279,
+          "max_p": 0.790592095716198,
+          "mean_margin": 1.3255506501882337,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "upload1m",
+          "n": 4,
+          "pos": 2,
+          "neg": 2,
+          "mean_p": 0.7890601690273095,
+          "min_p": 0.7639759874413821,
+          "max_p": 0.8114125550493686,
+          "mean_margin": 1.322797273795004,
+          "flagged": 0,
+          "flag_rate": 0.0
+        },
+        {
+          "workload": "websocket",
+          "n": 4,
+          "pos": 2,
+          "neg": 2,
+          "mean_p": 0.8032279850027233,
+          "min_p": 0.7818059307262477,
+          "max_p": 0.8226931512059127,
+          "mean_margin": 1.4108534967526793,
+          "flagged": 0,
+          "flag_rate": 0.0
+        }
+      ],
+      "saturation": {
+        "frac_p_below_0.01": 0.0,
+        "frac_p_above_0.99": 0.0,
+        "median_abs_margin": 1.4064387040270958
+      },
+      "length_normalised": {
+        "roc_auc": 0.6134615384615385,
+        "raw_roc_auc": 0.6153846153846154,
+        "note": "mean per-token log-likelihood; removes the 2-token vs 3-token label-length asymmetry"
+      },
+      "benign_without_client_hello": {
+        "n": 4,
+        "classes": [
+          "quic",
+          "ssh"
+        ],
+        "mean_p": 0.7823763037611283,
+        "flagged_at_threshold": 0,
+        "flag_rate": 0.0,
+        "flag_rate_by_threshold": {
+          "0.5": 1.0,
+          "0.9": 0.0,
+          "0.99": 0.0,
+          "0.999": 0.0
+        },
+        "interpretation": "benign flows with no TLS ClientHello; a model that uses 'no ClientHello' as a proxy indicator fails here"
+      },
+      "benign_with_client_hello": {
+        "n": 22,
+        "mean_p": 0.8007586387679066,
+        "flag_rate": 0.0,
+        "flag_rate_by_threshold": {
+          "0.5": 1.0,
+          "0.9": 0.0,
+          "0.99": 0.0,
+          "0.999": 0.0
+        }
+      }
+    }
+  }
+}

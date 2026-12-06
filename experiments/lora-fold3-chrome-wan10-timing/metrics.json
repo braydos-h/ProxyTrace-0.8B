@@ -1,0 +1,912 @@
+{
+  "created_utc": "2026-12-06T14:31:03.879488+00:00",
+  "config": {
+    "features": "datasets/features/pilot-v1/flows.parquet",
+    "model": "models/Qwen3.5-0.8B",
+    "test_session": "chrome-wan10",
+    "cal_session": "chrome-lan",
+    "max_steps": 80,
+    "epochs": 4,
+    "max_train": 0,
+    "lr": 0.0001,
+    "r": 8,
+    "seed": 0,
+    "out": "experiments/lora-fold3-chrome-wan10-timing",
+    "alpha": 16,
+    "dropout": 0.05,
+    "micro_bs": 1,
+    "grad_accum": 4,
+    "max_len": 768,
+    "max_seq": 24,
+    "prompt_variant": "full",
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.0,
+    "clip": 1.0,
+    "threads": 6,
+    "device": "auto",
+    "eval_batch": 4,
+    "target_fpr": 0.01,
+    "calibration": "auto",
+    "bootstrap": 2000,
+    "eval_train": false,
+    "no_eval_base": false,
+    "skip_train": false,
+    "adapter": null,
+    "self_test": false,
+    "smoke": false,
+    "max_eval": 0
+  },
+  "environment": {
+    "created_utc": "2026-12-06T13:57:23.344447+00:00",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpu_count": 6,
+    "torch": "2.15.0+cpu",
+    "torch_threads": 6,
+    "cuda_available": false,
+    "cuda_device": null,
+    "mps_available": false,
+    "transformers": "5.26.0",
+    "peft": "0.22.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.9.1",
+    "accelerate": "1.16.0",
+    "safetensors": "0.8.0",
+    "mem_total_mb": 15770,
+    "cpu_model": "Intel(R) Core(TM) i5-9500T CPU @ 2.20GHz",
+    "device_selection": {
+      "requested": "auto",
+      "cuda_available": false,
+      "mps_available": false,
+      "dtype_reason": "fp32 on CPU (no bf16/AMX hardware acceleration detected)",
+      "device": "cpu",
+      "dtype": "torch.float32"
+    }
+  },
+  "split": {
+    "train": {
+      "n": 82,
+      "positives": 43,
+      "negatives": 39,
+      "sessions": [
+        "20261206-chrome-lossy",
+        "20261206-chrome-utls",
+        "20261206-chrome-wan30",
+        "20261206-firefox-lan",
+        "20261206-matched-chrome",
+        "20261206-matched-download",
+        "20261206-matched-firefox",
+        "20261206-safari-lan"
+      ],
+      "experiments": 82,
+      "by_class": {
+        "api": 3,
+        "download": 5,
+        "http2": 1,
+        "https": 11,
+        "reality": 43,
+        "utls": 18,
+        "websocket": 1
+      },
+      "by_workload": {
+        "api": 9,
+        "download1m": 11,
+        "download1m_ovh": 4,
+        "html": 12,
+        "http2": 1,
+        "smallget": 22,
+        "utls": 11,
+        "utls_api": 3,
+        "utls_download1m": 4,
+        "websocket": 5
+      }
+    },
+    "calibration": {
+      "n": 46,
+      "positives": 20,
+      "negatives": 26,
+      "sessions": [
+        "20261206-chrome-lan"
+      ],
+      "experiments": 40,
+      "by_class": {
+        "api": 6,
+        "download": 4,
+        "http2": 2,
+        "https": 6,
+        "quic": 2,
+        "reality": 20,
+        "ssh": 2,
+        "upload": 2,
+        "websocket": 2
+      },
+      "by_workload": {
+        "api": 4,
+        "concurrent": 8,
+        "download10m": 2,
+        "download1m": 4,
+        "html": 4,
+        "http1": 2,
+        "http2": 2,
+        "longlived": 1,
+        "quic": 2,
+        "slowstream": 2,
+        "smallget": 5,
+        "ssh": 2,
+        "upload1m": 4,
+        "websocket": 4
+      }
+    },
+    "test": {
+      "n": 10,
+      "positives": 6,
+      "negatives": 4,
+      "sessions": [
+        "20261206-chrome-wan10"
+      ],
+      "experiments": 10,
+      "by_class": {
+        "api": 1,
+        "download": 1,
+        "https": 2,
+        "reality": 6
+      },
+      "by_workload": {
+        "api": 2,
+        "download1m": 2,
+        "html": 2,
+        "smallget": 3,
+        "websocket": 1
+      }
+    }
+  },
+  "leakage_check": {
+    "session_overlap": [],
+    "experiment_overlap_train_test": [],
+    "experiment_overlap_train_cal": [],
+    "exact_flow_duplicates_train_test": 0,
+    "exact_flow_duplicates_train_cal": 0,
+    "cal_test_workload_overlap": [
+      "api",
+      "download1m",
+      "html",
+      "smallget",
+      "websocket"
+    ],
+    "test_workloads_absent_from_train": []
+  },
+  "prompt": {
+    "system_prompt": "binary (benign, proxy)",
+    "prompt_variant": "full",
+    "max_seq_packets": 24,
+    "max_len": 768,
+    "truncated_examples": 0,
+    "answer_token_ids": {
+      "benign": [
+        7713,
+        607,
+        248046
+      ],
+      "proxy": [
+        22093,
+        248046
+      ]
+    },
+    "answer_tokens": {
+      "benign": [
+        "ben",
+        "ign",
+        "<|im_end|>"
+      ],
+      "proxy": [
+        "proxy",
+        "<|im_end|>"
+      ]
+    },
+    "prompt_token_stats": {
+      "cal": [
+        400,
+        434,
+        454
+      ],
+      "test": [
+        422,
+        430,
+        443
+      ]
+    }
+  },
+  "model": {
+    "base_model": "models/Qwen3.5-0.8B",
+    "base_parameters": 852985920,
+    "total_parameters_after_lora": 858397248,
+    "trainable_parameters": 5411328,
+    "trainable_percent": 0.6303990387443553,
+    "lora_modules": 186,
+    "lora_target_regex": "model\\.language_model\\.layers\\.\\d+\\.(self_attn\\.(q_proj|k_proj|v_proj|o_proj)|linear_attn\\.(in_proj_qkv|in_proj_z|in_proj_b|in_proj_a|out_proj)|mlp\\.(gate_proj|up_proj|down_proj))"
+  },
+  "training": {
+    "optimiser_steps": 80,
+    "seconds": 2016.5712060928345,
+    "micro_batches": 314,
+    "final_loss": 6.726490209985059e-05,
+    "first_loss": 0.6271958947181702,
+    "loss_history_file": "loss_history.csv"
+  },
+  "calibration_fit": {
+    "method": "isotonic",
+    "n_cal": 46,
+    "n_pos": 20,
+    "n_neg": 26
+  },
+  "threshold_selection": {
+    "raw": {
+      "threshold": 0.9994096316388449,
+      "target_fpr": 0.01,
+      "achieved_cal_fpr": 0.0,
+      "n_negatives": 26,
+      "resolution_floor": 0.038461538461538464,
+      "note": "the smallest non-zero FPR resolvable on this calibration set is 1/26 = 0.0385"
+    },
+    "calibrated": {
+      "threshold": 1e-09,
+      "target_fpr": 0.01,
+      "achieved_cal_fpr": 0.0,
+      "n_negatives": 26,
+      "resolution_floor": 0.038461538461538464,
+      "note": "the smallest non-zero FPR resolvable on this calibration set is 1/26 = 0.0385"
+    }
+  },
+  "calibration_split": {
+    "split": "calibration",
+    "uncalibrated": {
+      "scores": {
+        "n": 46,
+        "positives": 20,
+        "negatives": 26,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0000000000000002,
+        "brier": 0.1491949103364721,
+        "ece": 0.15481181002316163,
+        "ece_note": null,
+        "mean_score": 0.5895944187188138,
+        "score_std": 0.4861623597596413
+      },
+      "at_threshold": {
+        "threshold": 0.9994096316388449,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "specificity": 1.0,
+        "confusion_matrix": {
+          "tn": 26,
+          "fp": 0,
+          "fn": 0,
+          "tp": 20
+        },
+        "predicted_positive_rate": 0.43478260869565216
+      },
+      "threshold_selection": {
+        "threshold": 0.9994096316388449,
+        "target_fpr": 0.01,
+        "achieved_cal_fpr": 0.0,
+        "n_negatives": 26,
+        "resolution_floor": 0.038461538461538464,
+        "note": "the smallest non-zero FPR resolvable on this calibration set is 1/26 = 0.0385"
+      },
+      "bootstrap_ci": {
+        "n_clusters": 40,
+        "n_boot": 2000,
+        "ci_level": 0.95,
+        "roc_auc": {
+          "lo": 0.9999999999999999,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        },
+        "pr_auc": {
+          "lo": 0.9999999999999998,
+          "hi": 1.0000000000000002,
+          "boot_mean": 1.0
+        },
+        "f1": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        },
+        "tpr": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        },
+        "fpr": {
+          "lo": 0.0,
+          "hi": 0.0,
+          "boot_mean": 0.0
+        },
+        "precision": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        },
+        "accuracy": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        }
+      }
+    },
+    "calibrated": {
+      "scores": {
+        "n": 46,
+        "positives": 20,
+        "negatives": 26,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 0.0,
+        "ece": 0.0,
+        "ece_note": null,
+        "mean_score": 0.43478260869565216,
+        "score_std": 0.4957284456952773
+      },
+      "at_threshold": {
+        "threshold": 1e-09,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "specificity": 1.0,
+        "confusion_matrix": {
+          "tn": 26,
+          "fp": 0,
+          "fn": 0,
+          "tp": 20
+        },
+        "predicted_positive_rate": 0.43478260869565216
+      },
+      "threshold_selection": {
+        "threshold": 1e-09,
+        "target_fpr": 0.01,
+        "achieved_cal_fpr": 0.0,
+        "n_negatives": 26,
+        "resolution_floor": 0.038461538461538464,
+        "note": "the smallest non-zero FPR resolvable on this calibration set is 1/26 = 0.0385"
+      },
+      "bootstrap_ci": {
+        "n_clusters": 40,
+        "n_boot": 2000,
+        "ci_level": 0.95,
+        "roc_auc": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        },
+        "pr_auc": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        },
+        "f1": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        },
+        "tpr": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        },
+        "fpr": {
+          "lo": 0.0,
+          "hi": 0.0,
+          "boot_mean": 0.0
+        },
+        "precision": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        },
+        "accuracy": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        }
+      }
+    }
+  },
+  "test": {
+    "split": "test",
+    "uncalibrated": {
+      "scores": {
+        "n": 10,
+        "positives": 6,
+        "negatives": 4,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 0.002466531298207398,
+        "ece": null,
+        "ece_note": "not computed: fewer than 20 samples, a 10-bin estimate is not meaningful",
+        "mean_score": 0.6159744681905971,
+        "score_std": 0.47225961930743815
+      },
+      "at_threshold": {
+        "threshold": 0.9994096316388449,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "specificity": 1.0,
+        "confusion_matrix": {
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "tp": 6
+        },
+        "predicted_positive_rate": 0.6
+      },
+      "threshold_selection": {
+        "threshold": 0.9994096316388449,
+        "target_fpr": 0.01,
+        "achieved_cal_fpr": 0.0,
+        "n_negatives": 26,
+        "resolution_floor": 0.038461538461538464,
+        "note": "the smallest non-zero FPR resolvable on this calibration set is 1/26 = 0.0385"
+      },
+      "bootstrap_ci": {
+        "n_clusters": 10,
+        "n_boot": 2000,
+        "ci_level": 0.95,
+        "roc_auc": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        },
+        "pr_auc": {
+          "lo": 0.9999999999999999,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        },
+        "f1": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        },
+        "tpr": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        },
+        "fpr": {
+          "lo": 0.0,
+          "hi": 0.0,
+          "boot_mean": 0.0
+        },
+        "precision": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        },
+        "accuracy": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        }
+      }
+    },
+    "calibrated": {
+      "scores": {
+        "n": 10,
+        "positives": 6,
+        "negatives": 4,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 0.00010609441536930197,
+        "ece": null,
+        "ece_note": "not computed: fewer than 20 samples, a 10-bin estimate is not meaningful",
+        "mean_score": 0.5955656876950222,
+        "score_std": 0.48635273356461034
+      },
+      "at_threshold": {
+        "threshold": 1e-09,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "specificity": 1.0,
+        "confusion_matrix": {
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "tp": 6
+        },
+        "predicted_positive_rate": 0.6
+      },
+      "threshold_selection": {
+        "threshold": 1e-09,
+        "target_fpr": 0.01,
+        "achieved_cal_fpr": 0.0,
+        "n_negatives": 26,
+        "resolution_floor": 0.038461538461538464,
+        "note": "the smallest non-zero FPR resolvable on this calibration set is 1/26 = 0.0385"
+      },
+      "bootstrap_ci": {
+        "n_clusters": 10,
+        "n_boot": 2000,
+        "ci_level": 0.95,
+        "roc_auc": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        },
+        "pr_auc": {
+          "lo": 0.9999999999999999,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        },
+        "f1": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        },
+        "tpr": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        },
+        "fpr": {
+          "lo": 0.0,
+          "hi": 0.0,
+          "boot_mean": 0.0
+        },
+        "precision": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        },
+        "accuracy": {
+          "lo": 1.0,
+          "hi": 1.0,
+          "boot_mean": 1.0
+        }
+      }
+    }
+  },
+  "inference": {
+    "test_elapsed_s": 41.74877429008484,
+    "test_flows_per_s": 0.2395279724409062,
+    "test_ms_per_flow": 4174.877738952637,
+    "cal_elapsed_s": 200.24294900894165,
+    "batch_examples": 4,
+    "note": "one forward pass per example scoring both label continuations; no autoregressive generation"
+  },
+  "peak_rss_mb": 11023.18359375,
+  "base_model_reference": {
+    "calibration_fit": {
+      "method": "isotonic",
+      "n_cal": 46,
+      "n_pos": 20,
+      "n_neg": 26
+    },
+    "calibration": {
+      "split": "calibration",
+      "uncalibrated": {
+        "scores": {
+          "n": 46,
+          "positives": 20,
+          "negatives": 26,
+          "roc_auc": 0.7711538461538461,
+          "pr_auc": 0.6662141207818185,
+          "brier": 0.3891855330427434,
+          "ece": 0.3887348248099388,
+          "ece_note": null,
+          "mean_score": 0.823517433505591,
+          "score_std": 0.02191949567009995
+        },
+        "at_threshold": {
+          "threshold": 0.8776950492166865,
+          "accuracy": 0.5652173913043478,
+          "balanced_accuracy": 0.5,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "fnr": 1.0,
+          "specificity": 1.0,
+          "confusion_matrix": {
+            "tn": 26,
+            "fp": 0,
+            "fn": 20,
+            "tp": 0
+          },
+          "predicted_positive_rate": 0.0
+        },
+        "threshold_selection": {
+          "threshold": 0.8776950492166865,
+          "target_fpr": 0.01,
+          "achieved_cal_fpr": 0.0,
+          "n_negatives": 26,
+          "resolution_floor": 0.038461538461538464,
+          "note": "the smallest non-zero FPR resolvable on this calibration set is 1/26 = 0.0385"
+        },
+        "bootstrap_ci": {
+          "n_clusters": 40,
+          "n_boot": 2000,
+          "ci_level": 0.95,
+          "roc_auc": {
+            "lo": 0.6138058035714287,
+            "hi": 0.9040010101010101,
+            "boot_mean": 0.7711855213171349
+          },
+          "pr_auc": {
+            "lo": 0.4585401513798579,
+            "hi": 0.9138317605792461,
+            "boot_mean": 0.6917360113452458
+          },
+          "f1": null,
+          "tpr": {
+            "lo": 0.0,
+            "hi": 0.0,
+            "boot_mean": 0.0
+          },
+          "fpr": {
+            "lo": 0.0,
+            "hi": 0.0,
+            "boot_mean": 0.0
+          },
+          "precision": null,
+          "accuracy": {
+            "lo": 0.391304347826087,
+            "hi": 0.7391304347826086,
+            "boot_mean": 0.5667749660212852
+          }
+        }
+      },
+      "calibrated": {
+        "scores": {
+          "n": 46,
+          "positives": 20,
+          "negatives": 26,
+          "roc_auc": 0.8442307692307692,
+          "pr_auc": 0.7542256542256542,
+          "brier": 0.14825106243870545,
+          "ece": 6.75787928032704e-17,
+          "ece_note": null,
+          "mean_score": 0.43478260869565216,
+          "score_std": 0.3122429013328407
+        },
+        "at_threshold": {
+          "threshold": 0.8571428581428571,
+          "accuracy": 0.5652173913043478,
+          "balanced_accuracy": 0.5,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "fnr": 1.0,
+          "specificity": 1.0,
+          "confusion_matrix": {
+            "tn": 26,
+            "fp": 0,
+            "fn": 20,
+            "tp": 0
+          },
+          "predicted_positive_rate": 0.0
+        },
+        "threshold_selection": {
+          "threshold": 0.8571428581428571,
+          "target_fpr": 0.01,
+          "achieved_cal_fpr": 0.0,
+          "n_negatives": 26,
+          "resolution_floor": 0.038461538461538464,
+          "note": "the smallest non-zero FPR resolvable on this calibration set is 1/26 = 0.0385"
+        },
+        "bootstrap_ci": {
+          "n_clusters": 40,
+          "n_boot": 2000,
+          "ci_level": 0.95,
+          "roc_auc": {
+            "lo": 0.7345299993936454,
+            "hi": 0.9344066937119675,
+            "boot_mean": 0.843900431821212
+          },
+          "pr_auc": {
+            "lo": 0.5317934078608819,
+            "hi": 0.9096298894818631,
+            "boot_mean": 0.7535606962944391
+          },
+          "f1": null,
+          "tpr": {
+            "lo": 0.0,
+            "hi": 0.0,
+            "boot_mean": 0.0
+          },
+          "fpr": {
+            "lo": 0.0,
+            "hi": 0.0,
+            "boot_mean": 0.0
+          },
+          "precision": null,
+          "accuracy": {
+            "lo": 0.391304347826087,
+            "hi": 0.7391304347826086,
+            "boot_mean": 0.5667749660212852
+          }
+        }
+      }
+    },
+    "test": {
+      "split": "test",
+      "uncalibrated": {
+        "scores": {
+          "n": 10,
+          "positives": 6,
+          "negatives": 4,
+          "roc_auc": 0.33333333333333337,
+          "pr_auc": 0.6160714285714286,
+          "brier": 0.2885957519453407,
+          "ece": null,
+          "ece_note": "not computed: fewer than 20 samples, a 10-bin estimate is not meaningful",
+          "mean_score": 0.8117002394842527,
+          "score_std": 0.019579787130705663
+        },
+        "at_threshold": {
+          "threshold": 0.8776950492166865,
+          "accuracy": 0.4,
+          "balanced_accuracy": 0.5,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "fnr": 1.0,
+          "specificity": 1.0,
+          "confusion_matrix": {
+            "tn": 4,
+            "fp": 0,
+            "fn": 6,
+            "tp": 0
+          },
+          "predicted_positive_rate": 0.0
+        },
+        "threshold_selection": {
+          "threshold": 0.8776950492166865,
+          "target_fpr": 0.01,
+          "achieved_cal_fpr": 0.0,
+          "n_negatives": 26,
+          "resolution_floor": 0.038461538461538464,
+          "note": "the smallest non-zero FPR resolvable on this calibration set is 1/26 = 0.0385"
+        },
+        "bootstrap_ci": {
+          "n_clusters": 10,
+          "n_boot": 2000,
+          "ci_level": 0.95,
+          "roc_auc": {
+            "lo": 0.0,
+            "hi": 0.76,
+            "boot_mean": 0.33137614807347676
+          },
+          "pr_auc": {
+            "lo": 0.3055555555555556,
+            "hi": 0.927771577380952,
+            "boot_mean": 0.6394645710500074
+          },
+          "f1": null,
+          "tpr": {
+            "lo": 0.0,
+            "hi": 0.0,
+            "boot_mean": 0.0
+          },
+          "fpr": {
+            "lo": 0.0,
+            "hi": 0.0,
+            "boot_mean": 0.0
+          },
+          "precision": null,
+          "accuracy": {
+            "lo": 0.1,
+            "hi": 0.7,
+            "boot_mean": 0.40131048387096774
+          }
+        }
+      },
+      "calibrated": {
+        "scores": {
+          "n": 10,
+          "positives": 6,
+          "negatives": 4,
+          "roc_auc": 0.35416666666666663,
+          "pr_auc": 0.6166666666666666,
+          "brier": 0.45454440377527927,
+          "ece": null,
+          "ece_note": "not computed: fewer than 20 samples, a 10-bin estimate is not meaningful",
+          "mean_score": 0.23064669034914087,
+          "score_std": 0.25498082716683707
+        },
+        "at_threshold": {
+          "threshold": 0.8571428581428571,
+          "accuracy": 0.4,
+          "balanced_accuracy": 0.5,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "fnr": 1.0,
+          "specificity": 1.0,
+          "confusion_matrix": {
+            "tn": 4,
+            "fp": 0,
+            "fn": 6,
+            "tp": 0
+          },
+          "predicted_positive_rate": 0.0
+        },
+        "threshold_selection": {
+          "threshold": 0.8571428581428571,
+          "target_fpr": 0.01,
+          "achieved_cal_fpr": 0.0,
+          "n_negatives": 26,
+          "resolution_floor": 0.038461538461538464,
+          "note": "the smallest non-zero FPR resolvable on this calibration set is 1/26 = 0.0385"
+        },
+        "bootstrap_ci": {
+          "n_clusters": 10,
+          "n_boot": 2000,
+          "ci_level": 0.95,
+          "roc_auc": {
+            "lo": 0.0,
+            "hi": 0.75,
+            "boot_mean": 0.35310555875576044
+          },
+          "pr_auc": {
+            "lo": 0.3,
+            "hi": 0.9,
+            "boot_mean": 0.6347122930153243
+          },
+          "f1": null,
+          "tpr": {
+            "lo": 0.0,
+            "hi": 0.0,
+            "boot_mean": 0.0
+          },
+          "fpr": {
+            "lo": 0.0,
+            "hi": 0.0,
+            "boot_mean": 0.0
+          },
+          "precision": null,
+          "accuracy": {
+            "lo": 0.1,
+            "hi": 0.7,
+            "boot_mean": 0.40131048387096774
+          }
+        }
+      }
+    }
+  },
+  "plots": [
+    "plots/loss.png",
+    "plots/scores_test.png",
+    "plots/scores_calibration.png"
+  ]
+}

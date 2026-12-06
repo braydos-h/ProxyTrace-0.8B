@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-12-06T12:15:19.076791+00:00",
+  "created_utc": "2026-12-06T15:29:00.490549+00:00",
   "config": {
     "features": "datasets/features/pilot-v1/flows.parquet",
     "test_session": "matched-chrome",
@@ -459,13 +459,13 @@
     "test_workloads_absent_from_train": []
   },
   "environment": {
-    "created_utc": "2026-12-06T12:15:21.029078+00:00",
+    "created_utc": "2026-12-06T15:29:01.595959+00:00",
     "python": "3.12.3",
     "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
     "processor": "x86_64",
     "cpu_count": 6,
     "torch": "2.15.0+cpu",
-    "torch_threads": 2,
+    "torch_threads": 6,
     "cuda_available": false,
     "cuda_device": null,
     "mps_available": false,
@@ -481,9 +481,9 @@
   },
   "models": {
     "logreg": {
-      "fit_seconds": 0.10005426406860352,
-      "infer_seconds": 0.023450374603271484,
-      "infer_ms_per_flow": 2.131852236661044,
+      "fit_seconds": 0.035514116287231445,
+      "infer_seconds": 0.011855602264404297,
+      "infer_ms_per_flow": 1.0777820240367542,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -653,12 +653,49 @@
             "score_std": 0.4920308447771131
           }
         }
+      },
+      "test_client_matched": {
+        "n": 7,
+        "positives": 6,
+        "negatives": 1,
+        "scores": {
+          "n": 7,
+          "positives": 6,
+          "negatives": 1,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 8.15765512255803e-06,
+          "ece": null,
+          "ece_note": "not computed: fewer than 20 samples, a 10-bin estimate is not meaningful",
+          "mean_score": 0.85539478239532,
+          "score_std": 0.3487370375765823
+        },
+        "at_threshold": {
+          "threshold": 1.000000001,
+          "accuracy": 0.14285714285714285,
+          "balanced_accuracy": 0.5,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "fnr": 1.0,
+          "specificity": 1.0,
+          "confusion_matrix": {
+            "tn": 1,
+            "fp": 0,
+            "fn": 6,
+            "tp": 0
+          },
+          "predicted_positive_rate": 0.0
+        },
+        "note": "test flows excluding the uTLS client class"
       }
     },
     "random_forest": {
-      "fit_seconds": 2.2957422733306885,
-      "infer_seconds": 0.29132866859436035,
-      "infer_ms_per_flow": 26.48442441766912,
+      "fit_seconds": 2.6753485202789307,
+      "infer_seconds": 0.46172380447387695,
+      "infer_ms_per_flow": 41.97489131580699,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -844,12 +881,49 @@
             "score_std": 0.4540700826543367
           }
         }
+      },
+      "test_client_matched": {
+        "n": 7,
+        "positives": 6,
+        "negatives": 1,
+        "scores": {
+          "n": 7,
+          "positives": 6,
+          "negatives": 1,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 0.0002710880590451722,
+          "ece": null,
+          "ece_note": "not computed: fewer than 20 samples, a 10-bin estimate is not meaningful",
+          "mean_score": 0.8458794687455473,
+          "score_std": 0.3446790741988912
+        },
+        "at_threshold": {
+          "threshold": 0.8871634930592737,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tpr": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0,
+          "specificity": 1.0,
+          "confusion_matrix": {
+            "tn": 1,
+            "fp": 0,
+            "fn": 0,
+            "tp": 6
+          },
+          "predicted_positive_rate": 0.8571428571428571
+        },
+        "note": "test flows excluding the uTLS client class"
       }
     },
     "hist_gbdt": {
-      "fit_seconds": 0.5248386859893799,
-      "infer_seconds": 0.0196230411529541,
-      "infer_ms_per_flow": 1.7839128320867366,
+      "fit_seconds": 0.2411341667175293,
+      "infer_seconds": 0.018649816513061523,
+      "infer_ms_per_flow": 1.695437864823775,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -1019,12 +1093,49 @@
             "score_std": 0.49950256409225496
           }
         }
+      },
+      "test_client_matched": {
+        "n": 7,
+        "positives": 6,
+        "negatives": 1,
+        "scores": {
+          "n": 7,
+          "positives": 6,
+          "negatives": 1,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 5.574229129540754e-10,
+          "ece": null,
+          "ece_note": "not computed: fewer than 20 samples, a 10-bin estimate is not meaningful",
+          "mean_score": 0.8571267353676827,
+          "score_std": 0.3499098575966369
+        },
+        "at_threshold": {
+          "threshold": 0.9999768375479635,
+          "accuracy": 0.14285714285714285,
+          "balanced_accuracy": 0.5,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "fnr": 1.0,
+          "specificity": 1.0,
+          "confusion_matrix": {
+            "tn": 1,
+            "fp": 0,
+            "fn": 6,
+            "tp": 0
+          },
+          "predicted_positive_rate": 0.0
+        },
+        "note": "test flows excluding the uTLS client class"
       }
     },
     "mlp": {
-      "fit_seconds": 0.07652807235717773,
-      "infer_seconds": 0.012346744537353516,
-      "infer_ms_per_flow": 1.1224313215775923,
+      "fit_seconds": 0.04767274856567383,
+      "infer_seconds": 0.011623620986938477,
+      "infer_ms_per_flow": 1.056692816994407,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -1039,7 +1150,7 @@
             "negatives": 5,
             "roc_auc": 1.0,
             "pr_auc": 1.0,
-            "brier": 0.041736626016580076,
+            "brier": 0.04173662601658007,
             "ece": null,
             "ece_note": "not computed: fewer than 20 samples, a 10-bin estimate is not meaningful",
             "mean_score": 0.5603008003655378,
@@ -1194,12 +1305,49 @@
             "score_std": 0.3864704719171007
           }
         }
+      },
+      "test_client_matched": {
+        "n": 7,
+        "positives": 6,
+        "negatives": 1,
+        "scores": {
+          "n": 7,
+          "positives": 6,
+          "negatives": 1,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 0.029478279886113533,
+          "ece": null,
+          "ece_note": "not computed: fewer than 20 samples, a 10-bin estimate is not meaningful",
+          "mean_score": 0.7405820892049645,
+          "score_std": 0.24583720094258082
+        },
+        "at_threshold": {
+          "threshold": 1.000000001,
+          "accuracy": 0.14285714285714285,
+          "balanced_accuracy": 0.5,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "fnr": 1.0,
+          "specificity": 1.0,
+          "confusion_matrix": {
+            "tn": 1,
+            "fp": 0,
+            "fn": 6,
+            "tp": 0
+          },
+          "predicted_positive_rate": 0.0
+        },
+        "note": "test flows excluding the uTLS client class"
       }
     },
     "xgboost": {
-      "fit_seconds": 0.2077639102935791,
-      "infer_seconds": 0.03425931930541992,
-      "infer_ms_per_flow": 3.1144835732199927,
+      "fit_seconds": 0.08273077011108398,
+      "infer_seconds": 0.011846303939819336,
+      "infer_ms_per_flow": 1.0769367218017578,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -1377,12 +1525,49 @@
             "score_std": 0.47393685579299927
           }
         }
+      },
+      "test_client_matched": {
+        "n": 7,
+        "positives": 6,
+        "negatives": 1,
+        "scores": {
+          "n": 7,
+          "positives": 6,
+          "negatives": 1,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 0.0005630474770441651,
+          "ece": null,
+          "ece_note": "not computed: fewer than 20 samples, a 10-bin estimate is not meaningful",
+          "mean_score": 0.8411120772361755,
+          "score_std": 0.33243247866630554
+        },
+        "at_threshold": {
+          "threshold": 0.9768270860181579,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tpr": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0,
+          "specificity": 1.0,
+          "confusion_matrix": {
+            "tn": 1,
+            "fp": 0,
+            "fn": 0,
+            "tp": 6
+          },
+          "predicted_positive_rate": 0.8571428571428571
+        },
+        "note": "test flows excluding the uTLS client class"
       }
     },
     "lightgbm": {
-      "fit_seconds": 0.3174448013305664,
-      "infer_seconds": 0.02954268455505371,
-      "infer_ms_per_flow": 2.6856985959139736,
+      "fit_seconds": 0.05255126953125,
+      "infer_seconds": 0.011937141418457031,
+      "infer_ms_per_flow": 1.0851946744051846,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -1552,15 +1737,49 @@
             "score_std": 0.49950256409225496
           }
         }
+      },
+      "test_client_matched": {
+        "n": 7,
+        "positives": 6,
+        "negatives": 1,
+        "scores": {
+          "n": 7,
+          "positives": 6,
+          "negatives": 1,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 5.574229129540754e-10,
+          "ece": null,
+          "ece_note": "not computed: fewer than 20 samples, a 10-bin estimate is not meaningful",
+          "mean_score": 0.8571267353676827,
+          "score_std": 0.3499098575966369
+        },
+        "at_threshold": {
+          "threshold": 0.9999768375479635,
+          "accuracy": 0.14285714285714285,
+          "balanced_accuracy": 0.5,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "fnr": 1.0,
+          "specificity": 1.0,
+          "confusion_matrix": {
+            "tn": 1,
+            "fp": 0,
+            "fn": 6,
+            "tp": 0
+          },
+          "predicted_positive_rate": 0.0
+        },
+        "note": "test flows excluding the uTLS client class"
       }
     },
-    "stump_syn_rtt": {
-      "error": "KeyError('tcp_syn_rtt_ms')"
-    },
     "stump_all": {
-      "fit_seconds": 0.018296480178833008,
-      "infer_seconds": 0.01119089126586914,
-      "infer_ms_per_flow": 1.0173537514426492,
+      "fit_seconds": 0.01572442054748535,
+      "infer_seconds": 0.010080814361572266,
+      "infer_ms_per_flow": 0.9164376692338423,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -1730,12 +1949,49 @@
             "score_std": 0.4995271866554808
           }
         }
+      },
+      "test_client_matched": {
+        "n": 7,
+        "positives": 6,
+        "negatives": 1,
+        "scores": {
+          "n": 7,
+          "positives": 6,
+          "negatives": 1,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 0.0,
+          "ece": null,
+          "ece_note": "not computed: fewer than 20 samples, a 10-bin estimate is not meaningful",
+          "mean_score": 0.8571428571428571,
+          "score_std": 0.3499271061118826
+        },
+        "at_threshold": {
+          "threshold": 1.000000001,
+          "accuracy": 0.14285714285714285,
+          "balanced_accuracy": 0.5,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "fnr": 1.0,
+          "specificity": 1.0,
+          "confusion_matrix": {
+            "tn": 1,
+            "fp": 0,
+            "fn": 6,
+            "tp": 0
+          },
+          "predicted_positive_rate": 0.0
+        },
+        "note": "test flows excluding the uTLS client class"
       }
     },
     "tree_depth3": {
-      "fit_seconds": 0.019643306732177734,
-      "infer_seconds": 0.011781930923461914,
-      "infer_ms_per_flow": 1.0710846294056287,
+      "fit_seconds": 0.01587533950805664,
+      "infer_seconds": 0.010107755661010742,
+      "infer_ms_per_flow": 0.9188868782737039,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -1905,6 +2161,43 @@
             "score_std": 0.4995271866554808
           }
         }
+      },
+      "test_client_matched": {
+        "n": 7,
+        "positives": 6,
+        "negatives": 1,
+        "scores": {
+          "n": 7,
+          "positives": 6,
+          "negatives": 1,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 0.0,
+          "ece": null,
+          "ece_note": "not computed: fewer than 20 samples, a 10-bin estimate is not meaningful",
+          "mean_score": 0.8571428571428571,
+          "score_std": 0.3499271061118826
+        },
+        "at_threshold": {
+          "threshold": 1.000000001,
+          "accuracy": 0.14285714285714285,
+          "balanced_accuracy": 0.5,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "fnr": 1.0,
+          "specificity": 1.0,
+          "confusion_matrix": {
+            "tn": 1,
+            "fp": 0,
+            "fn": 6,
+            "tp": 0
+          },
+          "predicted_positive_rate": 0.0
+        },
+        "note": "test flows excluding the uTLS client class"
       }
     }
   }

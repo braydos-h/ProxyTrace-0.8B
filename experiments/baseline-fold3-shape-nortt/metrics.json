@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-12-06T12:57:15.776881+00:00",
+  "created_utc": "2026-12-06T15:34:30.047298+00:00",
   "config": {
     "features": "datasets/features/pilot-v1/flows.parquet",
     "test_session": "chrome-wan10",
@@ -457,13 +457,13 @@
     "test_workloads_absent_from_train": []
   },
   "environment": {
-    "created_utc": "2026-12-06T12:57:16.923287+00:00",
+    "created_utc": "2026-12-06T15:34:31.158809+00:00",
     "python": "3.12.3",
     "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
     "processor": "x86_64",
     "cpu_count": 6,
     "torch": "2.15.0+cpu",
-    "torch_threads": 1,
+    "torch_threads": 6,
     "cuda_available": false,
     "cuda_device": null,
     "mps_available": false,
@@ -479,9 +479,9 @@
   },
   "models": {
     "logreg": {
-      "fit_seconds": 0.03567218780517578,
-      "infer_seconds": 0.01137542724609375,
-      "infer_ms_per_flow": 1.137542724609375,
+      "fit_seconds": 0.03496742248535156,
+      "infer_seconds": 0.011879682540893555,
+      "infer_ms_per_flow": 1.1879682540893555,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -691,9 +691,9 @@
       }
     },
     "random_forest": {
-      "fit_seconds": 31.483930826187134,
-      "infer_seconds": 1.991492748260498,
-      "infer_ms_per_flow": 199.1492748260498,
+      "fit_seconds": 2.7904579639434814,
+      "infer_seconds": 0.4222686290740967,
+      "infer_ms_per_flow": 42.22686290740967,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -919,9 +919,9 @@
       }
     },
     "hist_gbdt": {
-      "fit_seconds": 0.26061367988586426,
-      "infer_seconds": 0.017575740814208984,
-      "infer_ms_per_flow": 1.7575740814208984,
+      "fit_seconds": 0.24982213973999023,
+      "infer_seconds": 0.019072294235229492,
+      "infer_ms_per_flow": 1.9072294235229492,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -1131,9 +1131,9 @@
       }
     },
     "mlp": {
-      "fit_seconds": 0.03882789611816406,
-      "infer_seconds": 0.010917901992797852,
-      "infer_ms_per_flow": 1.0917901992797852,
+      "fit_seconds": 0.04389476776123047,
+      "infer_seconds": 0.012030601501464844,
+      "infer_ms_per_flow": 1.2030601501464844,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -1148,10 +1148,10 @@
             "negatives": 4,
             "roc_auc": 1.0,
             "pr_auc": 1.0,
-            "brier": 0.10275955215462654,
+            "brier": 0.10275955215462655,
             "ece": null,
             "ece_note": "not computed: fewer than 20 samples, a 10-bin estimate is not meaningful",
-            "mean_score": 0.5439154882349575,
+            "mean_score": 0.5439154882349574,
             "score_std": 0.20173406581477313
           },
           "at_threshold": {
@@ -1221,11 +1221,11 @@
             "negatives": 4,
             "roc_auc": 1.0,
             "pr_auc": 1.0,
-            "brier": 0.027068547842742412,
+            "brier": 0.027068547842742596,
             "ece": null,
             "ece_note": "not computed: fewer than 20 samples, a 10-bin estimate is not meaningful",
-            "mean_score": 0.478480963166035,
-            "score_std": 0.39381015992799867
+            "mean_score": 0.4784809631660347,
+            "score_std": 0.39381015992799845
           },
           "at_threshold": {
             "threshold": 0.8260869575217391,
@@ -1300,7 +1300,7 @@
             "ece": 0.2967325051277583,
             "ece_note": null,
             "mean_score": 0.5584515688321111,
-            "score_std": 0.30210201214753407
+            "score_std": 0.3021020121475341
           }
         }
       },
@@ -1314,10 +1314,10 @@
           "negatives": 4,
           "roc_auc": 1.0,
           "pr_auc": 1.0,
-          "brier": 0.10275955215462654,
+          "brier": 0.10275955215462655,
           "ece": null,
           "ece_note": "not computed: fewer than 20 samples, a 10-bin estimate is not meaningful",
-          "mean_score": 0.5439154882349575,
+          "mean_score": 0.5439154882349574,
           "score_std": 0.20173406581477313
         },
         "at_threshold": {
@@ -1343,9 +1343,9 @@
       }
     },
     "xgboost": {
-      "fit_seconds": 0.11087298393249512,
-      "infer_seconds": 0.012016773223876953,
-      "infer_ms_per_flow": 1.2016773223876953,
+      "fit_seconds": 0.08310341835021973,
+      "infer_seconds": 0.01185464859008789,
+      "infer_ms_per_flow": 1.185464859008789,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -1563,9 +1563,9 @@
       }
     },
     "lightgbm": {
-      "fit_seconds": 0.05478405952453613,
-      "infer_seconds": 0.012431144714355469,
-      "infer_ms_per_flow": 1.2431144714355469,
+      "fit_seconds": 0.05204606056213379,
+      "infer_seconds": 0.011794805526733398,
+      "infer_ms_per_flow": 1.1794805526733398,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -1791,9 +1791,9 @@
       }
     },
     "stump_all": {
-      "fit_seconds": 0.016254425048828125,
-      "infer_seconds": 0.010600805282592773,
-      "infer_ms_per_flow": 1.0600805282592773,
+      "fit_seconds": 0.015817642211914062,
+      "infer_seconds": 0.010061264038085938,
+      "infer_ms_per_flow": 1.0061264038085938,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -2003,9 +2003,9 @@
       }
     },
     "tree_depth3": {
-      "fit_seconds": 1.6612064838409424,
-      "infer_seconds": 1.0427477359771729,
-      "infer_ms_per_flow": 104.27477359771729,
+      "fit_seconds": 0.0157468318939209,
+      "infer_seconds": 0.01003265380859375,
+      "infer_ms_per_flow": 1.003265380859375,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,

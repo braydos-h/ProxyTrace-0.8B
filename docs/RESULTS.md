@@ -6,7 +6,7 @@ held-out test session contains 8–11 flows, so the numbers below are
 *observations about this laboratory*, not deployment performance.
 
 All numbers in this file were produced by the commands in
-[Reproduction](#reproduction) and are stored as JSON/CSV under `experiments/`.
+[Reproduction](#10-reproduction) and are stored as JSON/CSV under `experiments/`.
 Nothing here is projected or estimated.
 
 ---
@@ -90,25 +90,28 @@ baselines are denied the same topology artefact the prompt is denied.
 
 | Model | Fold 1 AUC | Fold 2 AUC | Fold 3 AUC | ms/flow (fold 1) |
 |---|---|---|---|---|
-| Logistic regression | 1.000 | 1.000 | 1.000 | 2.1 |
-| Random forest | 1.000 | 1.000 | 1.000 | 26.5 |
-| HistGradientBoosting | 1.000 | 0.800 | 1.000 | 1.8 |
+| Logistic regression | 1.000 | 1.000 | 1.000 | 1.1 |
+| Random forest | 1.000 | 1.000 | 1.000 | 42.0 |
+| HistGradientBoosting | 1.000 | 0.800 | 1.000 | 1.7 |
 | MLP (64,32) | 1.000 | 0.933 | 1.000 | 1.1 |
-| XGBoost | 1.000 | 1.000 | 1.000 | 3.1 |
-| LightGBM | 1.000 | 1.000 | 1.000 | 2.7 |
-| Decision stump (depth 1) | 1.000 | 1.000 | 1.000 | 1.0 |
-| Tree (depth 3) | 1.000 | 1.000 | 1.000 | 1.1 |
+| XGBoost | 1.000 | 1.000 | 1.000 | 1.1 |
+| LightGBM | 1.000 | 1.000 | 1.000 | 1.1 |
+| Decision stump (depth 1) | 1.000 | 1.000 | 1.000 | 0.9 |
+| Tree (depth 3) | 1.000 | 1.000 | 1.000 | 0.9 |
 | **Qwen3.5-0.8B + LoRA** | **1.000** | **1.000** | **1.000** | **3 200** |
 | Qwen3.5-0.8B (untuned) | 0.900 | 0.600 | 0.875 | 3 200 |
 
 **The language model provides no measurable accuracy advantage over the
 conventional classifiers on this dataset.** Every model, including a depth-1
 decision stump, saturates the test sessions. The only clear difference is cost:
-the adapter is roughly 1 000–3 000× slower per flow than the tabular models.
+the adapter is roughly 2 000–3 000× slower per flow than the fast tabular
+models. (Baseline latency was measured on an idle machine; an earlier
+measurement taken while a LoRA run occupied all six cores was 10–100× higher and
+has been discarded.)
 
 ---
 
-## 4. Why every model saturates — three confounds
+## 4. Why every model saturates — confounds and ablation
 
 ### 4.1 The test sessions are too small for the metric to mean anything
 
@@ -144,6 +147,24 @@ same LAN) and 20–300 ms for direct flows. It is excluded from the prompt
 (`--prompt-variant no_timing`) and from the baseline features (`--drop-rtt`).
 See `docs/FINDINGS.md` L004.
 
+### 4.4 Ablation: does restoring the timing fields help?
+
+Fold 3 was retrained from scratch with `--prompt-variant full`, which restores
+SYN RTT, inter-arrival statistics, the 1 000 ms window count and the per-packet
+inter-arrival times.
+
+| Variant | Test ROC-AUC | Base test ROC-AUC | Cal-session Brier | Cal-session ECE | Cal-session TLS-benign flag rate @0.5 | Train time |
+|---|---|---|---|---|---|---|
+| `no_timing` | 1.000 | 0.875 | 0.089 | 0.098 | 0.000 | 1386 s |
+| `full` | 1.000 | 0.333 | 0.149 | 0.155 | 0.136 | 2017 s |
+
+Restoring the timing fields does **not** improve the adapter — it leaves the
+test result unchanged and *increases* the false-positive rate on held-out TLS
+benign traffic in the calibration session from 0 % to 13.6 %. The non-TLS
+shortcut is unchanged (mean P(proxy) 0.999, 100 % flagged). The timing artefact
+is therefore not what the adapter is relying on; the prompt is also 48 % longer,
+which costs 46 % more training time. `no_timing` is kept as the default.
+
 ---
 
 ## 5. What the adapter actually learned
@@ -155,17 +176,19 @@ SSH and QUIC traffic lives in `chrome-lan`, which is the calibration session in
 every fold. The model therefore never sees non-TLS benign traffic during
 training. Held-out result on those four flows:
 
-| Fold | Mean P(proxy) on held-out SSH+QUIC | Flag rate @0.5 | @0.9 | @0.99 | Mean P(proxy) on held-out TLS benign |
+| Run | Mean P(proxy) on held-out SSH+QUIC | Flag rate @0.5 | @0.9 | @0.99 | Mean P(proxy) on held-out TLS benign |
 |---|---|---|---|---|---|
-| 1 matched-chrome | 0.877 | 1.00 | 0.50 | 0.50 | 0.046 |
-| 2 matched-download | 0.00002 | 0.00 | 0.00 | 0.00 | 0.000 |
-| 3 chrome-wan10 | 0.996 | 1.00 | 1.00 | 1.00 | 0.0006 |
+| fold 1 matched-chrome | 0.877 | 1.00 | 0.50 | 0.50 | 0.046 |
+| fold 1 (corrected accumulation) | 0.970 | 1.00 | 1.00 | 0.50 | 0.044 |
+| fold 2 matched-download | 0.00002 | 0.00 | 0.00 | 0.00 | 0.000 |
+| fold 3 chrome-wan10 | 0.996 | 1.00 | 1.00 | 1.00 | 0.0006 |
+| fold 3 + timing fields | 0.999 | 1.00 | 1.00 | 1.00 | 0.142 |
 
-In folds 1 and 3 the adapter has learned *absence of a TLS ClientHello ⇒ proxy*
-and flags every SSH and QUIC flow. Fold 2, trained with identical
-hyperparameters and seed on a slightly different training set, does not. **The
-learned rule is therefore not stable across folds, and in two of three folds it
-would generate false positives on any non-TLS traffic in a real network.**
+In four of the five adapters the model has learned *absence of a TLS
+ClientHello ⇒ proxy* and flags every SSH and QUIC flow. Fold 2, trained with
+identical hyperparameters and seed on a slightly different training set, does
+not. **The learned rule is therefore not stable across folds, and in most runs
+it would generate false positives on any non-TLS traffic in a real network.**
 
 ### 5.2 The scores are saturated, so the threshold is degenerate
 
@@ -196,24 +219,42 @@ mean the raw base-model probabilities are meaningless without calibration.
 
 ---
 
-## 6. Conclusions supported by the evidence
+## 6. Reproducibility checks
+
+* **Adapter reload.** The fold-3 adapter was reloaded into a fresh process with
+  `--skip-train --adapter` and re-scored. All 10 test scores and all 46
+  calibration scores are bit-identical to the original run
+  (`experiments/reload-check-fold3/`).
+* **Gradient-accumulation fix.** An earlier version scaled the final, short
+  accumulation group of each epoch by `grad_accum` instead of its actual size.
+  Fold 1 was retrained after the fix: test ROC-AUC 1.000, FPR 0.000, TPR 1.000
+  and base ROC-AUC 0.900 are unchanged, so the defect did not affect the
+  conclusions (`experiments/lora-fold1-matched-chrome-fixed/`).
+* **Loss path.** `--self-test` verifies that the `logits_to_keep` fast path
+  matches the full-logits path to 5.4e-7 and that batched scoring matches
+  single-example scoring to 2.9e-6.
+* **Base model identity.** Revision
+  `2fc06364715b967f1860aea9cf38778875588b17`, recorded in
+  `model_provenance.json` in every run directory.
+
+## 7. Conclusions supported by the evidence
 
 1. **The LoRA pipeline works.** Loss falls from ~0.5 to ~1e-4, adapter weights
-   update, and the adapter is saved and reloadable. 80 optimiser steps take
-   ~24 minutes on 6 CPU threads.
+   update, the adapter saves, reloads and reproduces identical scores. 80
+   optimiser steps take ~24 minutes on 6 CPU threads.
 2. **Fine-tuning teaches the task.** Base model ROC-AUC on the calibration
    session is 0.615 (chance); the adapter is 1.000.
 3. **The language model gives no measurable benefit over conventional
    classifiers here.** A depth-1 decision stump matches it on all three folds at
-   ~1 000–3 000× lower latency.
-4. **The adapter learns a shortcut in two of three folds** and flags all
+   ~2 000–3 000× lower latency.
+4. **The adapter learns a shortcut in four of five runs** and flags all
    non-TLS benign traffic. This is a genuine generalisation failure, not a
    metric artefact.
 5. **The evaluation cannot currently support strong claims.** Test sessions have
    8–11 flows, the `matched-*` sessions are client-confounded, and the
    adapter's probabilities are saturated.
 
-## 7. Known limitations
+## 8. Known limitations
 
 * 138 flows in 10 sessions; no fold has more than 11 test flows.
 * All proxy traffic comes from one implementation (Xray REALITY + Vision) on one
@@ -225,7 +266,7 @@ mean the raw base-model probabilities are meaningless without calibration.
 * Test-session ECE is not computed (fewer than 20 samples); Brier score is
   reported but is dominated by saturation.
 
-## 8. Recommended next experiments
+## 9. Recommended next experiments
 
 1. **Collect more data.** Nothing else fixes the sample-size problem. Target
    ≥100 flows per held-out session and ≥5 sessions per class.
@@ -246,7 +287,7 @@ mean the raw base-model probabilities are meaningless without calibration.
 
 ---
 
-## Reproduction
+## 10. Reproduction
 
 ```bash
 # LoRA fold (test = matched-chrome, calibration = chrome-lan)

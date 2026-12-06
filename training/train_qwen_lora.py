@@ -692,6 +692,7 @@ def main() -> None:
                 "no autoregressive generation",
     }
     results["peak_rss_mb"] = common.peak_rss_mb()
+    results["base_model_provenance"] = common.model_provenance(args.model)
     if base_eval is not None:
         results["base_model_reference"] = base_eval
 

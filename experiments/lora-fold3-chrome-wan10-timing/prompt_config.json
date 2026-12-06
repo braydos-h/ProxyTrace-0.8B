@@ -1,0 +1,19 @@
+{
+  "system_prompt": "binary (benign, proxy)",
+  "prompt_variant": "full",
+  "chat_template": "tokenizer.apply_chat_template(add_generation_prompt=True, enable_thinking=False)",
+  "max_seq_packets": 24,
+  "max_len": 768,
+  "answer_token_ids": {
+    "benign": [
+      7713,
+      607,
+      248046
+    ],
+    "proxy": [
+      22093,
+      248046
+    ]
+  },
+  "prompt_function": "proxytrace.features.prompt.prompt_text_binary"
+}

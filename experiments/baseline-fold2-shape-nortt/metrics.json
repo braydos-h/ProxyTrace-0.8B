@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-12-06T12:22:42.126062+00:00",
+  "created_utc": "2026-12-06T15:31:46.040653+00:00",
   "config": {
     "features": "datasets/features/pilot-v1/flows.parquet",
     "test_session": "matched-download",
@@ -452,13 +452,13 @@
     ]
   },
   "environment": {
-    "created_utc": "2026-12-06T12:24:06.480933+00:00",
+    "created_utc": "2026-12-06T15:31:47.150786+00:00",
     "python": "3.12.3",
     "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
     "processor": "x86_64",
     "cpu_count": 6,
     "torch": "2.15.0+cpu",
-    "torch_threads": 1,
+    "torch_threads": 6,
     "cuda_available": false,
     "cuda_device": null,
     "mps_available": false,
@@ -474,9 +474,9 @@
   },
   "models": {
     "logreg": {
-      "fit_seconds": 1.08951735496521,
-      "infer_seconds": 0.8178410530090332,
-      "infer_ms_per_flow": 102.23013162612915,
+      "fit_seconds": 0.0356903076171875,
+      "infer_seconds": 0.011745214462280273,
+      "infer_ms_per_flow": 1.4681518077850342,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -686,9 +686,9 @@
       }
     },
     "random_forest": {
-      "fit_seconds": 22.661754369735718,
-      "infer_seconds": 6.981935262680054,
-      "infer_ms_per_flow": 872.7419078350067,
+      "fit_seconds": 2.720691204071045,
+      "infer_seconds": 0.4320244789123535,
+      "infer_ms_per_flow": 54.00305986404419,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -914,9 +914,9 @@
       }
     },
     "hist_gbdt": {
-      "fit_seconds": 9.261030435562134,
-      "infer_seconds": 0.026958942413330078,
-      "infer_ms_per_flow": 3.3698678016662598,
+      "fit_seconds": 0.24533963203430176,
+      "infer_seconds": 0.01877570152282715,
+      "infer_ms_per_flow": 2.3469626903533936,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -1126,9 +1126,9 @@
       }
     },
     "mlp": {
-      "fit_seconds": 0.04473114013671875,
-      "infer_seconds": 0.011753082275390625,
-      "infer_ms_per_flow": 1.4691352844238281,
+      "fit_seconds": 0.0444488525390625,
+      "infer_seconds": 0.011765241622924805,
+      "infer_ms_per_flow": 1.4706552028656006,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -1292,7 +1292,7 @@
             "roc_auc": 0.8461538461538461,
             "pr_auc": 0.6614750311159653,
             "brier": 0.12861927091600675,
-            "ece": 0.2297951436692396,
+            "ece": 0.22979514366923953,
             "ece_note": null,
             "mean_score": 0.5688605270946973,
             "score_std": 0.3551390011483048
@@ -1338,9 +1338,9 @@
       }
     },
     "xgboost": {
-      "fit_seconds": 0.1122426986694336,
-      "infer_seconds": 0.01176905632019043,
-      "infer_ms_per_flow": 1.4711320400238037,
+      "fit_seconds": 0.0934898853302002,
+      "infer_seconds": 0.011655330657958984,
+      "infer_ms_per_flow": 1.456916332244873,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -1558,9 +1558,9 @@
       }
     },
     "lightgbm": {
-      "fit_seconds": 3.9729537963867188,
-      "infer_seconds": 1.3636972904205322,
-      "infer_ms_per_flow": 170.46216130256653,
+      "fit_seconds": 0.04608798027038574,
+      "infer_seconds": 0.01202535629272461,
+      "infer_ms_per_flow": 1.5031695365905762,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -1770,9 +1770,9 @@
       }
     },
     "stump_all": {
-      "fit_seconds": 0.0163118839263916,
-      "infer_seconds": 0.010683059692382812,
-      "infer_ms_per_flow": 1.3353824615478516,
+      "fit_seconds": 0.01578664779663086,
+      "infer_seconds": 0.00995779037475586,
+      "infer_ms_per_flow": 1.2447237968444824,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,
@@ -1982,9 +1982,9 @@
       }
     },
     "tree_depth3": {
-      "fit_seconds": 0.016255855560302734,
-      "infer_seconds": 0.010379552841186523,
-      "infer_ms_per_flow": 1.2974441051483154,
+      "fit_seconds": 0.015721559524536133,
+      "infer_seconds": 0.009920597076416016,
+      "infer_ms_per_flow": 1.240074634552002,
       "calibration_fit": {
         "method": "isotonic",
         "n_cal": 46,

@@ -357,6 +357,42 @@ def peak_rss_mb() -> float:
     return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
 
 
+def model_provenance(model_path: str) -> dict:
+    """Identify the exact base-model revision and weight files that were used.
+
+    The revision is read from the Hugging Face download cache when the model was
+    fetched with `huggingface_hub`; otherwise it is reported as unknown rather
+    than guessed.
+    """
+    p = Path(model_path)
+    info: dict = {"path": str(model_path), "exists": p.exists()}
+    if not p.exists():
+        return info
+    cfg = p / "config.json"
+    if cfg.exists():
+        try:
+            c = json.loads(cfg.read_text())
+            info["architectures"] = c.get("architectures")
+            info["model_type"] = c.get("model_type")
+            info["config_transformers_version"] = c.get("transformers_version")
+        except Exception:
+            pass
+    revs = set()
+    trees = p / ".cache" / "huggingface" / "trees"
+    if trees.is_dir():
+        for f in trees.glob("*.json"):
+            revs.add(f.stem)
+    info["hf_revisions_in_cache"] = sorted(revs)
+    info["revision"] = sorted(revs)[-1] if len(revs) == 1 else (
+        sorted(revs)[-1] if revs else None)
+    if len(revs) > 1:
+        info["revision_note"] = "multiple revisions present in the download cache"
+    weights = sorted(f.name for f in p.glob("*.safetensors"))
+    info["weight_files"] = weights
+    info["weight_bytes"] = sum((p / w).stat().st_size for w in weights)
+    return info
+
+
 def write_json(path: Path, obj) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, indent=2, default=str) + "\n")
