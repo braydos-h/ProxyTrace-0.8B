@@ -61,8 +61,8 @@ Dependencies use task IDs. Completion criteria are testable.
 | P3.8 | Add netem variation | P3.3 | todo | ≥3 profiles |
 | P3.9 | Add VPN/QUIC if feasible | P3.3 | todo | class or documented blocker |
 | P3.10 | Build manifest, hashes, integrity report | P3.4–P3.9 | todo | validator passes |
-| P3.11 | Leakage audit (IP/port/SNI/timestamp) | P3.10 | todo | test + report |
-| P3.12 | Session/holdout split definition | P3.10 | todo | manifest split field |
+| P3.11 | Leakage audit (IP/port/SNI/timestamp) | P3.10 | done | `common.check_leakage` + FINDINGS L004/L005/L006; three confounds found |
+| P3.12 | Session/holdout split definition | P3.10 | todo | manifest split field — split manifests are written per run but not yet in the dataset manifest |
 
 ## P4 — Features
 
@@ -81,15 +81,15 @@ Dependencies use task IDs. Completion criteria are testable.
 
 | ID | Task | Depends | Status | Completion criteria |
 |---|---|---|---|---|
-| P5.1 | Logistic/RF/XGB/LGBM baselines | P4.6 | todo | metrics + seeds |
-| P5.2 | MLP baseline | P4.6 | todo | metrics |
+| P5.1 | Logistic/RF/XGB/LGBM baselines | P4.6 | done | `training/baseline_fold.py` on identical folds |
+| P5.2 | MLP baseline | P4.6 | done | included in `training/baseline_fold.py` |
 | P5.3 | 1D CNN | P4.3 | todo | metrics + latency |
 | P5.4 | Tiny Transformer | P4.3 | todo | metrics + latency |
-| P5.5 | Qwen load + text forward smoke test | P0.4 | todo | tokens/s + RAM |
-| P5.6 | Flow-card serialisation + label logits | P5.5 | todo | deterministic prompt |
-| P5.7 | Head-only classifier | P5.6 | todo | metrics |
-| P5.8 | LoRA fine-tune (time-boxed) | P5.6 | todo | metrics or documented failure |
-| P5.9 | Calibration (temperature/isotonic) | P5.1–P5.8 | todo | ECE/Brier/reliability |
+| P5.5 | Qwen load + text forward smoke test | P0.4 | done | tokens/s + RAM — 2.0 s per 437-token forward, 3.4 GB fp32 |
+| P5.6 | Flow-card serialisation + label logits | P5.5 | done | deterministic prompt; full label-sequence scoring (benign is 2 tokens) |
+| P5.7 | Head-only classifier | P5.6 | done | metrics — frozen-embedding probe in `experiments/qwen-20261206-115120` |
+| P5.8 | LoRA fine-tune (time-boxed) | P5.6 | done | 3 folds trained and evaluated; see `docs/RESULTS.md` |
+| P5.9 | Calibration (temperature/isotonic) | P5.1–P5.8 | done | isotonic/Platt on the calibration session; scores are saturated, see RESULTS §5.2 |
 | P5.10 | OOD + abstention | P5.9 | todo | risk–coverage |
 | P5.11 | Fusion/screening comparison | P5.1–P5.10 | todo | latency/accuracy table |
 
@@ -97,7 +97,7 @@ Dependencies use task IDs. Completion criteria are testable.
 
 | ID | Task | Depends | Status | Completion criteria |
 |---|---|---|---|---|
-| P6.1 | Session-level test evaluation | P5.9 | todo | metrics + CIs |
+| P6.1 | Session-level test evaluation | P5.9 | done | 3 folds, cluster bootstrap CIs; CIs are degenerate, see RESULTS §4.1 |
 | P6.2 | Cross-workload holdout | P6.1 | todo | table |
 | P6.3 | Cross-fingerprint holdout | P6.1 | todo | table |
 | P6.4 | Cross-version (if build available) | P6.1 | todo | table or limitation |
@@ -137,7 +137,8 @@ Dependencies use task IDs. Completion criteria are testable.
   (documented). No action needed unless local capture becomes essential.
 - Public VPS for realistic SNI-IP/ASN context is unavailable; primary model
   excludes context features. A future phase could add one with authorisation.
-- Qwen CPU fine-tuning may exceed the time budget; fall back to head-only and
-  document.
+- Qwen CPU fine-tuning is feasible: 80 optimiser steps take ~24 min on 6 CPU
+  threads. It is no longer a blocker, but it is ~1000x slower per flow than the
+  tabular baselines and gives no accuracy benefit on the current data.
 - A second Xray/uTLS version for cross-version testing may require downloading a
   second release; do not upgrade the lab blindly.

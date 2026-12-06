@@ -1,0 +1,17 @@
+{
+  "path": "models/Qwen3.5-0.8B",
+  "exists": true,
+  "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+  ],
+  "model_type": "qwen3_5",
+  "config_transformers_version": "4.57.0.dev0",
+  "hf_revisions_in_cache": [
+    "2fc06364715b967f1860aea9cf38778875588b17"
+  ],
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "weight_files": [
+    "model.safetensors-00001-of-00001.safetensors"
+  ],
+  "weight_bytes": 1746942600
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-113709-utls-utls_download1m-chrome-lan-05",
+  "session_id": "20261206-matched-download",
+  "class": "utls",
+  "protocol": "utls",
+  "workload": "utls_download1m",
+  "mode": "direct",
+  "url": "https://proof.ovh.net/files/1Mb.dat",
+  "fingerprint": "chrome",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "code=200 proto=HTTP/2.0 bytes=1048576 elapsed_ms=2749 fp=chrome",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "b04b82358ac4a779d3a1741b52032b609c25eec4feff05b46f66cbbc20be889f",
+    "server_pcap_sha256": null,
+    "client_bytes": 1143743,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

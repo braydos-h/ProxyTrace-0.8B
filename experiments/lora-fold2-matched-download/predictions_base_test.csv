@@ -1,0 +1,9 @@
+experiment_id,flow_id,session_id,class,workload,fingerprint,netem,is_proxy,ll_proxy,ll_benign,p_proxy,n_prompt_tokens
+20261206-113634-reality-download1m_ovh-chrome-lan-01,1,20261206-matched-download,reality,download1m_ovh,chrome,lan,1,-0.3550202609039843,-1.8348899816628546,0.8145529019909535,295
+20261206-113645-reality-download1m_ovh-chrome-lan-02,0,20261206-matched-download,reality,download1m_ovh,chrome,lan,1,-0.3700941565912217,-1.8191264434717596,0.8098494573162051,297
+20261206-113655-reality-smallget-chrome-lan-03,0,20261206-matched-download,reality,smallget,chrome,lan,1,-0.3779242988675833,-1.773298379033804,0.8014487986885088,292
+20261206-113701-utls-utls_download1m-chrome-lan-04,0,20261206-matched-download,utls,utls_download1m,chrome,lan,0,-0.34248796897009015,-1.8996638453681953,0.8259477360597995,293
+20261206-113709-utls-utls_download1m-chrome-lan-05,0,20261206-matched-download,utls,utls_download1m,chrome,lan,0,-0.3655420478899032,-1.7937290573026985,0.8066186736472943,295
+20261206-113718-utls-utls-chrome-lan-06,0,20261206-matched-download,utls,utls,chrome,lan,0,-0.3951474765781313,-1.6788632097886875,0.7830816125776113,270
+20261206-113722-download-download1m_ovh-chrome-lan-07,0,20261206-matched-download,download,download1m_ovh,chrome,lan,0,-0.37743447232060134,-1.769729892257601,0.8009584410360922,296
+20261206-113731-download-download1m_ovh-chrome-lan-08,0,20261206-matched-download,download,download1m_ovh,chrome,lan,0,-0.357544272672385,-1.8303349410998635,0.8134811833623806,296

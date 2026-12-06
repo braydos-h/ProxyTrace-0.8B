@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-113634-reality-download1m_ovh-chrome-lan-01",
+  "session_id": "20261206-matched-download",
+  "class": "reality",
+  "protocol": "vless_reality_xtls_vision",
+  "workload": "download1m_ovh",
+  "mode": "proxy",
+  "url": "https://proof.ovh.net/files/1Mb.dat",
+  "fingerprint": "chrome",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": {
+    "host": "pc1",
+    "xray_version": "26.11.9",
+    "listen": "192.168.1.116:443",
+    "target": "www.cloudflare.com:443",
+    "server_name": "www.cloudflare.com"
+  },
+  "workload_exit": 0,
+  "workload_output": "code=200 size=1048576 speed=377120",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": "server.pcap",
+    "client_pcap_sha256": "1f18eebbcf6ea2b17913d723ecd812667e86a19a81fb2ce39dbe829bf934f79e",
+    "server_pcap_sha256": "c956e252a6aac8a15ed814576f412b81502317ee0e8382e58aaa35d18131683c",
+    "client_bytes": 1164223,
+    "server_bytes": 1164435
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}

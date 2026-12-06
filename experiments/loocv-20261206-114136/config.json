@@ -1,0 +1,7 @@
+{
+  "features": "datasets/features/pilot-v1/flows.parquet",
+  "feature_group": "tls",
+  "drop_rtt": false,
+  "models": "logreg,random_forest,hist_gbdt,xgboost,lightgbm",
+  "out": null
+}

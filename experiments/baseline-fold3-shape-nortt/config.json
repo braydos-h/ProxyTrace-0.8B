@@ -1,0 +1,13 @@
+{
+  "features": "datasets/features/pilot-v1/flows.parquet",
+  "test_session": "chrome-wan10",
+  "cal_session": "chrome-lan",
+  "feature_group": "shape",
+  "drop_rtt": true,
+  "max_train": 0,
+  "seed": 0,
+  "target_fpr": 0.01,
+  "calibration": "auto",
+  "bootstrap": 2000,
+  "out": "experiments/baseline-fold3-shape-nortt"
+}

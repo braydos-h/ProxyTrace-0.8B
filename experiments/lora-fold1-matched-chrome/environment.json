@@ -1,0 +1,29 @@
+{
+  "created_utc": "2026-12-06T12:14:51.456897+00:00",
+  "python": "3.12.3",
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "cpu_count": 6,
+  "torch": "2.15.0+cpu",
+  "torch_threads": 6,
+  "cuda_available": false,
+  "cuda_device": null,
+  "mps_available": false,
+  "transformers": "5.26.0",
+  "peft": "0.22.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "sklearn": "1.9.1",
+  "accelerate": "1.16.0",
+  "safetensors": "0.8.0",
+  "mem_total_mb": 15770,
+  "cpu_model": "Intel(R) Core(TM) i5-9500T CPU @ 2.20GHz",
+  "device_selection": {
+    "requested": "auto",
+    "cuda_available": false,
+    "mps_available": false,
+    "dtype_reason": "fp32 on CPU (no bf16/AMX hardware acceleration detected)",
+    "device": "cpu",
+    "dtype": "torch.float32"
+  }
+}

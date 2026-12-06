@@ -133,9 +133,49 @@ These are recorded for follow-up, not used as evidence:
 - L001: Xray server/client deployment and verification. **PENDING.**
 - L002: netns isolation and Pi-hole non-interference. **PENDING.**
 - L003: capture completeness and clock behaviour. **PENDING.**
-- L004: dataset leakage audit. **PENDING.**
-- L005: baseline results. **PENDING.**
-- L006: Qwen loading/training feasibility on CPU. **PENDING.**
+
+### L004 — The TCP SYN RTT is a laboratory artefact, not a proxy characteristic
+**Status:** CONFIRMED (measurement on `datasets/features/pilot-v1`).
+**Evidence:** median `tcp_syn_rtt_ms` is 0.63 ms for `reality` flows and
+20–300 ms for every benign class, in every session. The proxy server runs on
+pc1, on the same 1 GbE LAN as the capture host, so the client measures only the
+LAN hop; benign flows reach the Internet directly. Even the `wan10`/`wan30`
+`netem` profiles only add 5–16 ms to the proxy path because `netem` is applied
+once, while a direct flow pays `netem` **plus** real Internet latency.
+**Implication:** any model given SYN RTT or inter-arrival statistics can
+separate the classes without learning anything about proxying. Timing fields
+are excluded from the default flow card (`--prompt-variant no_timing`) and from
+the baseline feature sets (`--drop-rtt`). F009 predicted this; it is now
+measured.
+**Reproduction:** `training/baseline_fold.py --drop-rtt`; per-session medians in
+`datasets/features/pilot-v1/flows.parquet`.
+
+### L005 — The `matched-*` sessions are not client-matched
+**Status:** CONFIRMED (metadata inspection).
+**Evidence:** in `20261206-matched-chrome` the five benign flows come from the
+Go uTLS client (`utls`, `utls_api`, `utls_download1m`) plus one `curl` request,
+while all six proxy flows come from `curl` through SOCKS. A single feature
+separates the session perfectly: `bytes_up` is 2 533–2 904 for every benign flow
+and 6 771–25 452 for every proxy flow. The same pattern holds in
+`20261206-matched-firefox`; `20261206-matched-download` and
+`20261206-chrome-wan10` do **not** have it.
+**Implication:** a held-out score on `matched-chrome` measures client
+identification, not proxy detection. Every baseline (including a depth-1
+decision stump) reaches ROC-AUC 1.000 there. All reported results therefore
+include a **client-matched** view that removes the `utls` class
+(`training/analyze_runs.py`).
+**Reproduction:** `training/analyze_runs.py --lora <run> --baseline <run>`.
+
+### L006 — REALITY and the uTLS client share a JA4 fingerprint
+**Status:** CONFIRMED (measurement).
+**Evidence:** in `20261206-matched-chrome` the `reality` flows and the `utls`
+flows both carry JA4 `t13d1517h2_8daaf6152771_cb7bf5808d99`; only the plain
+`curl` HTTPS flow differs (`t13d3013h2_1d37bd780c83_8537cf56674e`). This is the
+expected consequence of REALITY using the uTLS Chrome preset.
+**Implication:** consistent with R001. JA3/JA4 cannot separate proxied from
+direct traffic in this lab, and including them would measure the client, not the
+tunnel.
+
 - L007: calibration and abstention results. **PENDING.**
 - L008: detection engine latency. **PENDING.**
 

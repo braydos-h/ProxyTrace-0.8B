@@ -3,6 +3,48 @@
 All notable changes to this project are documented here. The format follows
 Keep a Changelog; the project uses semantic versioning for research releases.
 
+## [0.3.0] — 2026-12-06
+
+### Added
+
+- `training/train_qwen_lora.py`: LoRA fine-tuning of Qwen3.5-0.8B with
+  answer-only loss, full label-sequence scoring, calibration and held-out
+  evaluation. Three independent folds trained and evaluated.
+- `training/common.py`: shared session splits, leakage checks, metric set,
+  isotonic/Platt calibration, FPR-targeted thresholds and cluster bootstrap CIs.
+- `training/baseline_fold.py`: conventional classifiers on the identical fold.
+- `training/chance_level.py`, `training/error_analysis.py`,
+  `training/analyze_runs.py`: chance-level, per-class error and consolidated
+  reporting.
+- `docs/RESULTS.md`: measured results, confounds and limitations.
+- Binary prompt and `full` / `no_timing` / `no_time` flow-card variants in
+  `src/proxytrace/features/prompt.py`.
+
+### Results
+
+- LoRA reaches ROC-AUC 1.000 on all three held-out folds; the untuned base
+  model reaches 0.615 on the calibration session (chance) and 0.60–0.90 on the
+  test sessions. Fine-tuning does teach the task.
+- Conventional classifiers, including a depth-1 decision stump, also reach
+  ROC-AUC 1.000 on all three folds at roughly 1 000–3 000× lower latency. **No
+  measurable benefit from the language model on this dataset.**
+- The adapter flags all held-out non-TLS benign traffic (SSH, QUIC) as proxy in
+  two of three folds, because no training split contains non-TLS benign traffic.
+- Adapter scores are saturated (median margin 15–22 nats), which makes the
+  FPR-1 % threshold degenerate.
+
+### Fixed
+
+- Gradient accumulation scaled the final, short accumulation group of each
+  epoch by `grad_accum` instead of its actual size.
+
+### Notes
+
+- Three confounds were identified and are documented in `docs/FINDINGS.md`:
+  SYN RTT is a LAN topology artefact (L004), the `matched-*` sessions are not
+  client-matched (L005), and REALITY shares a JA4 fingerprint with the uTLS
+  client (L006).
+
 ## [0.2.0] — 2026-12-06
 
 ### Added

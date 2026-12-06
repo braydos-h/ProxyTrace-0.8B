@@ -1,0 +1,179 @@
+{
+  "features": "datasets/features/pilot-v1/flows.parquet",
+  "train_sessions": [
+    "20261206-chrome-lossy",
+    "20261206-chrome-utls",
+    "20261206-chrome-wan30",
+    "20261206-firefox-lan",
+    "20261206-matched-chrome",
+    "20261206-matched-download",
+    "20261206-matched-firefox",
+    "20261206-safari-lan"
+  ],
+  "calibration_session": "20261206-chrome-lan",
+  "test_session": "20261206-chrome-wan10",
+  "summary": {
+    "train": {
+      "n": 82,
+      "positives": 43,
+      "negatives": 39,
+      "sessions": [
+        "20261206-chrome-lossy",
+        "20261206-chrome-utls",
+        "20261206-chrome-wan30",
+        "20261206-firefox-lan",
+        "20261206-matched-chrome",
+        "20261206-matched-download",
+        "20261206-matched-firefox",
+        "20261206-safari-lan"
+      ],
+      "experiments": 82,
+      "by_class": {
+        "api": 3,
+        "download": 5,
+        "http2": 1,
+        "https": 11,
+        "reality": 43,
+        "utls": 18,
+        "websocket": 1
+      },
+      "by_workload": {
+        "api": 9,
+        "download1m": 11,
+        "download1m_ovh": 4,
+        "html": 12,
+        "http2": 1,
+        "smallget": 22,
+        "utls": 11,
+        "utls_api": 3,
+        "utls_download1m": 4,
+        "websocket": 5
+      }
+    },
+    "calibration": {
+      "n": 46,
+      "positives": 20,
+      "negatives": 26,
+      "sessions": [
+        "20261206-chrome-lan"
+      ],
+      "experiments": 40,
+      "by_class": {
+        "api": 6,
+        "download": 4,
+        "http2": 2,
+        "https": 6,
+        "quic": 2,
+        "reality": 20,
+        "ssh": 2,
+        "upload": 2,
+        "websocket": 2
+      },
+      "by_workload": {
+        "api": 4,
+        "concurrent": 8,
+        "download10m": 2,
+        "download1m": 4,
+        "html": 4,
+        "http1": 2,
+        "http2": 2,
+        "longlived": 1,
+        "quic": 2,
+        "slowstream": 2,
+        "smallget": 5,
+        "ssh": 2,
+        "upload1m": 4,
+        "websocket": 4
+      }
+    },
+    "test": {
+      "n": 10,
+      "positives": 6,
+      "negatives": 4,
+      "sessions": [
+        "20261206-chrome-wan10"
+      ],
+      "experiments": 10,
+      "by_class": {
+        "api": 1,
+        "download": 1,
+        "https": 2,
+        "reality": 6
+      },
+      "by_workload": {
+        "api": 2,
+        "download1m": 2,
+        "html": 2,
+        "smallget": 3,
+        "websocket": 1
+      }
+    }
+  },
+  "leakage_check": {
+    "session_overlap": [],
+    "experiment_overlap_train_test": [],
+    "experiment_overlap_train_cal": [],
+    "exact_flow_duplicates_train_test": 0,
+    "exact_flow_duplicates_train_cal": 0,
+    "cal_test_workload_overlap": [
+      "api",
+      "download1m",
+      "html",
+      "smallget",
+      "websocket"
+    ],
+    "test_workloads_absent_from_train": []
+  },
+  "test_flow_ids": [
+    {
+      "experiment_id": "20261206-112902-reality-smallget-chrome-wan10-01",
+      "flow_id": 1,
+      "is_proxy": 1
+    },
+    {
+      "experiment_id": "20261206-112908-reality-smallget-chrome-wan10-02",
+      "flow_id": 0,
+      "is_proxy": 1
+    },
+    {
+      "experiment_id": "20261206-112914-reality-html-chrome-wan10-03",
+      "flow_id": 0,
+      "is_proxy": 1
+    },
+    {
+      "experiment_id": "20261206-112921-reality-api-chrome-wan10-04",
+      "flow_id": 0,
+      "is_proxy": 1
+    },
+    {
+      "experiment_id": "20261206-112927-reality-download1m-chrome-wan10-05",
+      "flow_id": 0,
+      "is_proxy": 1
+    },
+    {
+      "experiment_id": "20261206-112934-reality-websocket-chrome-wan10-06",
+      "flow_id": 0,
+      "is_proxy": 1
+    },
+    {
+      "experiment_id": "20261206-112946-https-smallget-chrome-wan10-07",
+      "flow_id": 0,
+      "is_proxy": 0
+    },
+    {
+      "experiment_id": "20261206-112951-https-html-chrome-wan10-08",
+      "flow_id": 0,
+      "is_proxy": 0
+    },
+    {
+      "experiment_id": "20261206-112957-api-api-chrome-wan10-09",
+      "flow_id": 0,
+      "is_proxy": 0
+    },
+    {
+      "experiment_id": "20261206-113002-download-download1m-chrome-wan10-10",
+      "flow_id": 0,
+      "is_proxy": 0
+    }
+  ]
+}
