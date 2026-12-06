@@ -1,0 +1,9 @@
+{
+  "features": "datasets/features/pilot-v1/flows.parquet",
+  "test_session": "20261206-matched-chrome",
+  "cal_session": "20261206-matched-firefox",
+  "exclude_fingerprint": false,
+  "feature_group": "tls",
+  "label": "is_proxy",
+  "out": null
+}

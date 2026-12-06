@@ -34,6 +34,9 @@ case "$WORKLOAD" in
   download1m)
     run_curl --max-time 30 -w 'code=%{http_code} size=%{size_download} speed=%{speed_download}\n' "$URL"
     ;;
+  download1m_ovh)
+    run_curl --max-time 30 -w 'code=%{http_code} size=%{size_download} speed=%{speed_download}\n' "$URL"
+    ;;
   download10m)
     run_curl --max-time 60 -w 'code=%{http_code} size=%{size_download} speed=%{speed_download}\n' "$URL"
     ;;

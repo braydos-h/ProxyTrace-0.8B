@@ -1,0 +1,7 @@
+{
+  "features": "datasets/features/pilot-v1/flows.parquet",
+  "feature_group": "shape",
+  "drop_rtt": true,
+  "models": "logreg,random_forest,hist_gbdt,xgboost,lightgbm",
+  "out": null
+}

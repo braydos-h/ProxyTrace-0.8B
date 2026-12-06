@@ -40,6 +40,7 @@ URLS = {
     "html": "https://www.wikipedia.org/",
     "api": "https://api.github.com/repos/XTLS/Xray-core",
     "download1m": "https://speed.cloudflare.com/__down?bytes=1000000",
+    "download1m_ovh": "https://proof.ovh.net/files/1Mb.dat",
     "download10m": "https://speed.cloudflare.com/__down?bytes=10000000",
     "upload1m": "https://speed.cloudflare.com/__up",
     "slowstream": "https://speed.cloudflare.com/__down?bytes=1000000",
@@ -51,7 +52,7 @@ URLS = {
     "http2": "https://www.cloudflare.com/",
     "utls": "https://www.cloudflare.com/cdn-cgi/trace",
     "utls_api": "https://api.github.com/repos/XTLS/Xray-core",
-    "utls_download1m": "https://speed.cloudflare.com/__down?bytes=1000000",
+    "utls_download1m": "https://proof.ovh.net/files/1Mb.dat",
     "ssh": "",
 }
 
@@ -93,6 +94,13 @@ MATRIX = {
         ("utls", "direct", "utls", 2, 1.0),
         ("utls", "direct", "utls_api", 1, 1.0),
         ("https", "direct", "smallget", 1, 1.0),
+    ],
+    "matched-download": [
+        ("reality", "proxy", "download1m_ovh", 2, 2.0),
+        ("reality", "proxy", "smallget", 1, 1.0),
+        ("utls", "direct", "utls_download1m", 2, 2.0),
+        ("utls", "direct", "utls", 1, 1.0),
+        ("download", "direct", "download1m_ovh", 2, 2.0),
     ],
     "chrome-lan": [
         ("reality", "proxy", "smallget", 3, 1.0),

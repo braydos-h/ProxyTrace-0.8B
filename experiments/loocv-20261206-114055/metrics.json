@@ -1,0 +1,862 @@
+{
+  "created_utc": "2026-12-06T11:41:34.460967+00:00",
+  "feature_group": "shape",
+  "drop_rtt": true,
+  "folds": {
+    "20261206-chrome-lan": {
+      "test": "20261206-chrome-lan",
+      "cal": "20261206-chrome-utls",
+      "train_sessions": [
+        "20261206-chrome-lossy",
+        "20261206-chrome-wan10",
+        "20261206-chrome-wan30",
+        "20261206-firefox-lan",
+        "20261206-matched-chrome",
+        "20261206-matched-download",
+        "20261206-matched-firefox",
+        "20261206-safari-lan"
+      ],
+      "n_train": 80,
+      "n_cal": 12,
+      "n_test": 46,
+      "logreg": {
+        "auc": 0.8538461538461538,
+        "auc_cal": 0.9192307692307693,
+        "n_pos": 20,
+        "n_neg": 26
+      },
+      "random_forest": {
+        "auc": 0.9884615384615384,
+        "auc_cal": 0.9884615384615385,
+        "n_pos": 20,
+        "n_neg": 26
+      },
+      "hist_gbdt": {
+        "auc": 0.9230769230769231,
+        "auc_cal": 0.9230769230769231,
+        "n_pos": 20,
+        "n_neg": 26
+      },
+      "xgboost": {
+        "auc": 0.95,
+        "auc_cal": 0.95,
+        "n_pos": 20,
+        "n_neg": 26
+      },
+      "lightgbm": {
+        "auc": 0.9615384615384615,
+        "auc_cal": 0.9615384615384615,
+        "n_pos": 20,
+        "n_neg": 26
+      }
+    },
+    "20261206-chrome-lossy": {
+      "test": "20261206-chrome-lossy",
+      "cal": "20261206-chrome-utls",
+      "train_sessions": [
+        "20261206-chrome-lan",
+        "20261206-chrome-wan10",
+        "20261206-chrome-wan30",
+        "20261206-firefox-lan",
+        "20261206-matched-chrome",
+        "20261206-matched-download",
+        "20261206-matched-firefox",
+        "20261206-safari-lan"
+      ],
+      "n_train": 119,
+      "n_cal": 12,
+      "n_test": 7,
+      "logreg": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 4,
+        "n_neg": 3
+      },
+      "random_forest": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 4,
+        "n_neg": 3
+      },
+      "hist_gbdt": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 4,
+        "n_neg": 3
+      },
+      "xgboost": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 4,
+        "n_neg": 3
+      },
+      "lightgbm": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 4,
+        "n_neg": 3
+      }
+    },
+    "20261206-chrome-utls": {
+      "test": "20261206-chrome-utls",
+      "cal": "20261206-firefox-lan",
+      "train_sessions": [
+        "20261206-chrome-lan",
+        "20261206-chrome-lossy",
+        "20261206-chrome-wan10",
+        "20261206-chrome-wan30",
+        "20261206-matched-chrome",
+        "20261206-matched-download",
+        "20261206-matched-firefox",
+        "20261206-safari-lan"
+      ],
+      "n_train": 111,
+      "n_cal": 15,
+      "n_test": 12,
+      "logreg": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 6
+      },
+      "random_forest": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 6
+      },
+      "hist_gbdt": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 6
+      },
+      "xgboost": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 6
+      },
+      "lightgbm": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 6
+      }
+    },
+    "20261206-chrome-wan10": {
+      "test": "20261206-chrome-wan10",
+      "cal": "20261206-chrome-utls",
+      "train_sessions": [
+        "20261206-chrome-lan",
+        "20261206-chrome-lossy",
+        "20261206-chrome-wan30",
+        "20261206-firefox-lan",
+        "20261206-matched-chrome",
+        "20261206-matched-download",
+        "20261206-matched-firefox",
+        "20261206-safari-lan"
+      ],
+      "n_train": 116,
+      "n_cal": 12,
+      "n_test": 10,
+      "logreg": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 4
+      },
+      "random_forest": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 4
+      },
+      "hist_gbdt": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 4
+      },
+      "xgboost": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 4
+      },
+      "lightgbm": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 4
+      }
+    },
+    "20261206-chrome-wan30": {
+      "test": "20261206-chrome-wan30",
+      "cal": "20261206-chrome-utls",
+      "train_sessions": [
+        "20261206-chrome-lan",
+        "20261206-chrome-lossy",
+        "20261206-chrome-wan10",
+        "20261206-firefox-lan",
+        "20261206-matched-chrome",
+        "20261206-matched-download",
+        "20261206-matched-firefox",
+        "20261206-safari-lan"
+      ],
+      "n_train": 117,
+      "n_cal": 12,
+      "n_test": 9,
+      "logreg": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 5,
+        "n_neg": 4
+      },
+      "random_forest": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 5,
+        "n_neg": 4
+      },
+      "hist_gbdt": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 5,
+        "n_neg": 4
+      },
+      "xgboost": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 5,
+        "n_neg": 4
+      },
+      "lightgbm": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 5,
+        "n_neg": 4
+      }
+    },
+    "20261206-firefox-lan": {
+      "test": "20261206-firefox-lan",
+      "cal": "20261206-chrome-utls",
+      "train_sessions": [
+        "20261206-chrome-lan",
+        "20261206-chrome-lossy",
+        "20261206-chrome-wan10",
+        "20261206-chrome-wan30",
+        "20261206-matched-chrome",
+        "20261206-matched-download",
+        "20261206-matched-firefox",
+        "20261206-safari-lan"
+      ],
+      "n_train": 111,
+      "n_cal": 12,
+      "n_test": 15,
+      "logreg": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 8,
+        "n_neg": 7
+      },
+      "random_forest": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 8,
+        "n_neg": 7
+      },
+      "hist_gbdt": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 8,
+        "n_neg": 7
+      },
+      "xgboost": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 8,
+        "n_neg": 7
+      },
+      "lightgbm": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 8,
+        "n_neg": 7
+      }
+    },
+    "20261206-matched-chrome": {
+      "test": "20261206-matched-chrome",
+      "cal": "20261206-chrome-utls",
+      "train_sessions": [
+        "20261206-chrome-lan",
+        "20261206-chrome-lossy",
+        "20261206-chrome-wan10",
+        "20261206-chrome-wan30",
+        "20261206-firefox-lan",
+        "20261206-matched-download",
+        "20261206-matched-firefox",
+        "20261206-safari-lan"
+      ],
+      "n_train": 115,
+      "n_cal": 12,
+      "n_test": 11,
+      "logreg": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 5
+      },
+      "random_forest": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 5
+      },
+      "hist_gbdt": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 5
+      },
+      "xgboost": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 5
+      },
+      "lightgbm": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 5
+      }
+    },
+    "20261206-matched-download": {
+      "test": "20261206-matched-download",
+      "cal": "20261206-chrome-utls",
+      "train_sessions": [
+        "20261206-chrome-lan",
+        "20261206-chrome-lossy",
+        "20261206-chrome-wan10",
+        "20261206-chrome-wan30",
+        "20261206-firefox-lan",
+        "20261206-matched-chrome",
+        "20261206-matched-firefox",
+        "20261206-safari-lan"
+      ],
+      "n_train": 118,
+      "n_cal": 12,
+      "n_test": 8,
+      "logreg": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 3,
+        "n_neg": 5
+      },
+      "random_forest": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 3,
+        "n_neg": 5
+      },
+      "hist_gbdt": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 3,
+        "n_neg": 5
+      },
+      "xgboost": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 3,
+        "n_neg": 5
+      },
+      "lightgbm": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 3,
+        "n_neg": 5
+      }
+    },
+    "20261206-matched-firefox": {
+      "test": "20261206-matched-firefox",
+      "cal": "20261206-chrome-utls",
+      "train_sessions": [
+        "20261206-chrome-lan",
+        "20261206-chrome-lossy",
+        "20261206-chrome-wan10",
+        "20261206-chrome-wan30",
+        "20261206-firefox-lan",
+        "20261206-matched-chrome",
+        "20261206-matched-download",
+        "20261206-safari-lan"
+      ],
+      "n_train": 117,
+      "n_cal": 12,
+      "n_test": 9,
+      "logreg": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 5,
+        "n_neg": 4
+      },
+      "random_forest": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 5,
+        "n_neg": 4
+      },
+      "hist_gbdt": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 5,
+        "n_neg": 4
+      },
+      "xgboost": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 5,
+        "n_neg": 4
+      },
+      "lightgbm": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 5,
+        "n_neg": 4
+      }
+    },
+    "20261206-safari-lan": {
+      "test": "20261206-safari-lan",
+      "cal": "20261206-chrome-utls",
+      "train_sessions": [
+        "20261206-chrome-lan",
+        "20261206-chrome-lossy",
+        "20261206-chrome-wan10",
+        "20261206-chrome-wan30",
+        "20261206-firefox-lan",
+        "20261206-matched-chrome",
+        "20261206-matched-download",
+        "20261206-matched-firefox"
+      ],
+      "n_train": 115,
+      "n_cal": 12,
+      "n_test": 11,
+      "logreg": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 5
+      },
+      "random_forest": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 5
+      },
+      "hist_gbdt": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 5
+      },
+      "xgboost": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 5
+      },
+      "lightgbm": {
+        "auc": 1.0,
+        "auc_cal": 1.0,
+        "n_pos": 6,
+        "n_neg": 5
+      }
+    }
+  },
+  "models": {
+    "logreg": {
+      "raw": {
+        "n": 138,
+        "positives": 69,
+        "negatives": 69,
+        "roc_auc": 0.9428691451375761,
+        "pr_auc": 0.8401250946643749,
+        "brier": 0.04668613102012382,
+        "ece": 0.049990818466326574,
+        "tpr_at_fpr_0.01": 0.028985507246376812,
+        "threshold_at_fpr_0.01": 1.0,
+        "tpr_at_fpr_0.05": 0.028985507246376812,
+        "threshold_at_fpr_0.05": 1.0,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 4.945808633108062e-07,
+        "best_f1": 0.971830985915493,
+        "best_threshold": 0.95,
+        "predicted_positive_rate": 0.5289855072463768,
+        "precision": 0.9452054794520548,
+        "recall": 1.0,
+        "f1": 0.971830985915493,
+        "confusion": [
+          [
+            65,
+            4
+          ],
+          [
+            0,
+            69
+          ]
+        ]
+      },
+      "calibrated": {
+        "n": 138,
+        "positives": 69,
+        "negatives": 69,
+        "roc_auc": 0.9634530560806552,
+        "pr_auc": 0.9299612000549078,
+        "brier": 0.046772685696512585,
+        "ece": 0.05073994336675153,
+        "tpr_at_fpr_0.01": 0.7391304347826086,
+        "threshold_at_fpr_0.01": 1.0,
+        "tpr_at_fpr_0.05": 0.7391304347826086,
+        "threshold_at_fpr_0.05": 1.0,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 0.0008001606583554834,
+        "best_f1": 0.971830985915493,
+        "best_threshold": 0.95,
+        "predicted_positive_rate": 0.5289855072463768,
+        "precision": 0.9452054794520548,
+        "recall": 1.0,
+        "f1": 0.971830985915493,
+        "confusion": [
+          [
+            65,
+            4
+          ],
+          [
+            0,
+            69
+          ]
+        ]
+      },
+      "per_session_auc": {
+        "20261206-chrome-lan": 0.8538461538461538,
+        "20261206-chrome-lossy": 1.0,
+        "20261206-chrome-utls": 1.0,
+        "20261206-chrome-wan10": 1.0,
+        "20261206-chrome-wan30": 1.0,
+        "20261206-firefox-lan": 1.0,
+        "20261206-matched-chrome": 1.0,
+        "20261206-matched-download": 1.0,
+        "20261206-matched-firefox": 1.0,
+        "20261206-safari-lan": 1.0
+      }
+    },
+    "random_forest": {
+      "raw": {
+        "n": 138,
+        "positives": 69,
+        "negatives": 69,
+        "roc_auc": 0.996219281663516,
+        "pr_auc": 0.9961006267580413,
+        "brier": 0.027295032870110657,
+        "ece": 0.060834124522280354,
+        "tpr_at_fpr_0.01": 0.8695652173913043,
+        "threshold_at_fpr_0.01": 0.8989666381953271,
+        "tpr_at_fpr_0.05": 1.0,
+        "threshold_at_fpr_0.05": 0.5204616190036374,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 0.13307406963428656,
+        "best_f1": 0.9857142857142858,
+        "best_threshold": 0.6,
+        "predicted_positive_rate": 0.5144927536231884,
+        "precision": 0.971830985915493,
+        "recall": 1.0,
+        "f1": 0.9857142857142858,
+        "confusion": [
+          [
+            67,
+            2
+          ],
+          [
+            0,
+            69
+          ]
+        ]
+      },
+      "calibrated": {
+        "n": 138,
+        "positives": 69,
+        "negatives": 69,
+        "roc_auc": 0.9957992018483511,
+        "pr_auc": 0.9956214947393511,
+        "brier": 0.02792282216824981,
+        "ece": 0.043514413942229026,
+        "tpr_at_fpr_0.01": 0.8405797101449275,
+        "threshold_at_fpr_0.01": 0.9391383052695533,
+        "tpr_at_fpr_0.05": 1.0,
+        "threshold_at_fpr_0.05": 0.5271686756201679,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 0.12907921847366963,
+        "best_f1": 0.9857142857142858,
+        "best_threshold": 0.65,
+        "predicted_positive_rate": 0.5144927536231884,
+        "precision": 0.971830985915493,
+        "recall": 1.0,
+        "f1": 0.9857142857142858,
+        "confusion": [
+          [
+            67,
+            2
+          ],
+          [
+            0,
+            69
+          ]
+        ]
+      },
+      "per_session_auc": {
+        "20261206-chrome-lan": 0.9884615384615384,
+        "20261206-chrome-lossy": 1.0,
+        "20261206-chrome-utls": 1.0,
+        "20261206-chrome-wan10": 1.0,
+        "20261206-chrome-wan30": 1.0,
+        "20261206-firefox-lan": 1.0,
+        "20261206-matched-chrome": 1.0,
+        "20261206-matched-download": 1.0,
+        "20261206-matched-firefox": 1.0,
+        "20261206-safari-lan": 1.0
+      }
+    },
+    "hist_gbdt": {
+      "raw": {
+        "n": 138,
+        "positives": 69,
+        "negatives": 69,
+        "roc_auc": 0.9747952110901072,
+        "pr_auc": 0.9597127304900586,
+        "brier": 0.02901975904821822,
+        "ece": 0.029610871413158137,
+        "tpr_at_fpr_0.01": 0.7101449275362319,
+        "threshold_at_fpr_0.01": 0.9999771569274849,
+        "tpr_at_fpr_0.05": 0.7101449275362319,
+        "threshold_at_fpr_0.05": 0.9999771569274849,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 2.644519687120604e-05,
+        "best_f1": 0.971830985915493,
+        "best_threshold": 0.1,
+        "predicted_positive_rate": 0.5289855072463768,
+        "precision": 0.9452054794520548,
+        "recall": 1.0,
+        "f1": 0.971830985915493,
+        "confusion": [
+          [
+            65,
+            4
+          ],
+          [
+            0,
+            69
+          ]
+        ]
+      },
+      "calibrated": {
+        "n": 138,
+        "positives": 69,
+        "negatives": 69,
+        "roc_auc": 0.9626128964503256,
+        "pr_auc": 0.9279927414279859,
+        "brier": 0.029021061840578597,
+        "ece": 0.02961447773438962,
+        "tpr_at_fpr_0.01": 0.7101449275362319,
+        "threshold_at_fpr_0.01": 1.0,
+        "tpr_at_fpr_0.05": 0.7101449275362319,
+        "threshold_at_fpr_0.05": 1.0,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 6.063462417408396e-06,
+        "best_f1": 0.971830985915493,
+        "best_threshold": 0.1,
+        "predicted_positive_rate": 0.5289855072463768,
+        "precision": 0.9452054794520548,
+        "recall": 1.0,
+        "f1": 0.971830985915493,
+        "confusion": [
+          [
+            65,
+            4
+          ],
+          [
+            0,
+            69
+          ]
+        ]
+      },
+      "per_session_auc": {
+        "20261206-chrome-lan": 0.9230769230769231,
+        "20261206-chrome-lossy": 1.0,
+        "20261206-chrome-utls": 1.0,
+        "20261206-chrome-wan10": 1.0,
+        "20261206-chrome-wan30": 1.0,
+        "20261206-firefox-lan": 1.0,
+        "20261206-matched-chrome": 1.0,
+        "20261206-matched-download": 1.0,
+        "20261206-matched-firefox": 1.0,
+        "20261206-safari-lan": 1.0
+      }
+    },
+    "xgboost": {
+      "raw": {
+        "n": 138,
+        "positives": 69,
+        "negatives": 69,
+        "roc_auc": 0.978996009241756,
+        "pr_auc": 0.9700782989405553,
+        "brier": 0.05339362472295761,
+        "ece": 0.05724936766900876,
+        "tpr_at_fpr_0.01": 0.6376811594202898,
+        "threshold_at_fpr_0.01": 0.9762701392173767,
+        "tpr_at_fpr_0.05": 0.7536231884057971,
+        "threshold_at_fpr_0.05": 0.9725374579429626,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 0.032169729471206665,
+        "best_f1": 0.965034965034965,
+        "best_threshold": 0.1,
+        "predicted_positive_rate": 0.5362318840579711,
+        "precision": 0.9324324324324325,
+        "recall": 1.0,
+        "f1": 0.965034965034965,
+        "confusion": [
+          [
+            64,
+            5
+          ],
+          [
+            0,
+            69
+          ]
+        ]
+      },
+      "calibrated": {
+        "n": 138,
+        "positives": 69,
+        "negatives": 69,
+        "roc_auc": 0.9720646922915354,
+        "pr_auc": 0.9492926572729343,
+        "brier": 0.05458172410726547,
+        "ece": 0.0603445674954117,
+        "tpr_at_fpr_0.01": 0.5652173913043478,
+        "threshold_at_fpr_0.01": 1.0,
+        "tpr_at_fpr_0.05": 0.7536231884057971,
+        "threshold_at_fpr_0.05": 0.996070146560669,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 0.00602352898567915,
+        "best_f1": 0.965034965034965,
+        "best_threshold": 0.05,
+        "predicted_positive_rate": 0.5362318840579711,
+        "precision": 0.9324324324324325,
+        "recall": 1.0,
+        "f1": 0.965034965034965,
+        "confusion": [
+          [
+            64,
+            5
+          ],
+          [
+            0,
+            69
+          ]
+        ]
+      },
+      "per_session_auc": {
+        "20261206-chrome-lan": 0.95,
+        "20261206-chrome-lossy": 1.0,
+        "20261206-chrome-utls": 1.0,
+        "20261206-chrome-wan10": 1.0,
+        "20261206-chrome-wan30": 1.0,
+        "20261206-firefox-lan": 1.0,
+        "20261206-matched-chrome": 1.0,
+        "20261206-matched-download": 1.0,
+        "20261206-matched-firefox": 1.0,
+        "20261206-safari-lan": 1.0
+      }
+    },
+    "lightgbm": {
+      "raw": {
+        "n": 138,
+        "positives": 69,
+        "negatives": 69,
+        "roc_auc": 0.9836168872085697,
+        "pr_auc": 0.9766505655953069,
+        "brier": 0.028985498591067593,
+        "ece": 0.028775755542756604,
+        "tpr_at_fpr_0.01": 0.7681159420289855,
+        "threshold_at_fpr_0.01": 0.9999771569274849,
+        "tpr_at_fpr_0.05": 0.8115942028985508,
+        "threshold_at_fpr_0.05": 0.9999704373813707,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 6.932974337668586e-05,
+        "best_f1": 0.971830985915493,
+        "best_threshold": 0.05,
+        "predicted_positive_rate": 0.5289855072463768,
+        "precision": 0.9452054794520548,
+        "recall": 1.0,
+        "f1": 0.971830985915493,
+        "confusion": [
+          [
+            65,
+            4
+          ],
+          [
+            0,
+            69
+          ]
+        ]
+      },
+      "calibrated": {
+        "n": 138,
+        "positives": 69,
+        "negatives": 69,
+        "roc_auc": 0.97332493173703,
+        "pr_auc": 0.9523127307107822,
+        "brier": 0.02898681390495142,
+        "ece": 0.028777671998560232,
+        "tpr_at_fpr_0.01": 0.6231884057971014,
+        "threshold_at_fpr_0.01": 1.0,
+        "tpr_at_fpr_0.05": 0.7681159420289855,
+        "threshold_at_fpr_0.05": 0.9999932801226747,
+        "tpr_at_fpr_0.10": 1.0,
+        "threshold_at_fpr_0.10": 8.78553100979908e-06,
+        "best_f1": 0.971830985915493,
+        "best_threshold": 0.05,
+        "predicted_positive_rate": 0.5289855072463768,
+        "precision": 0.9452054794520548,
+        "recall": 1.0,
+        "f1": 0.971830985915493,
+        "confusion": [
+          [
+            65,
+            4
+          ],
+          [
+            0,
+            69
+          ]
+        ]
+      },
+      "per_session_auc": {
+        "20261206-chrome-lan": 0.9615384615384615,
+        "20261206-chrome-lossy": 1.0,
+        "20261206-chrome-utls": 1.0,
+        "20261206-chrome-wan10": 1.0,
+        "20261206-chrome-wan30": 1.0,
+        "20261206-firefox-lan": 1.0,
+        "20261206-matched-chrome": 1.0,
+        "20261206-matched-download": 1.0,
+        "20261206-matched-firefox": 1.0,
+        "20261206-safari-lan": 1.0
+      }
+    }
+  },
+  "counts": {
+    "n": 138
+  }
+}

@@ -49,7 +49,13 @@ build/
 experiments/**/client.pcap
 experiments/**/server.pcap
 experiments/**/train.log
+experiments/**/run.log
 experiments/**/checkpoints/
+experiments/**/adapter/
+experiments/**/*.pt
+experiments/**/*.safetensors
+experiments/**/*.parquet
+datasets/features/**/*.npy
 reports/**/*.png
 reports/**/*.pdf
 

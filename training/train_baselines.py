@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ID_COLS = {
     "experiment_id", "flow_id", "session_id", "vantage", "label", "class",
     "workload", "mode", "fingerprint", "netem", "is_proxy", "proto",
+    "client_port", "server_port",
     "sequence_json", "missing_json", "tls_parse_error", "tls_tls_parse_error",
     "handshake_complete",
 }
@@ -136,6 +137,7 @@ def main() -> None:
     parser.add_argument("--exclude-fingerprint", action="store_true", help="drop JA3/JA4 features")
     parser.add_argument("--feature-group", default="tls", choices=["shape", "tls", "full"],
                         help="shape = no TLS metadata; tls = TLS handshake stats but no JA3/JA4; full = all")
+    parser.add_argument("--drop-rtt", action="store_true", help="drop SYN RTT and IAT features")
     parser.add_argument("--label", default="is_proxy", choices=["is_proxy", "class"])
     parser.add_argument("--out", default=None)
     args = parser.parse_args()
@@ -165,6 +167,8 @@ def main() -> None:
         drop |= {c for c in df.columns if c.startswith("tls_")}
     elif args.feature_group == "tls" or args.exclude_fingerprint:
         drop |= {"tls_ja3", "tls_ja4"}
+    if args.drop_rtt:
+        drop |= {c for c in df.columns if "iat_ms" in c or c == "tcp_syn_rtt_ms"}
     X_train = train.drop(columns=[c for c in drop if c in train.columns])
     X_cal = cal.drop(columns=[c for c in drop if c in cal.columns]) if len(cal) else cal
     X_test = test.drop(columns=[c for c in drop if c in test.columns])
@@ -181,6 +185,7 @@ def main() -> None:
         },
         "feature_count": int(X_train.shape[1]),
         "feature_group": args.feature_group,
+        "drop_rtt": args.drop_rtt,
         "models": {},
     }
 

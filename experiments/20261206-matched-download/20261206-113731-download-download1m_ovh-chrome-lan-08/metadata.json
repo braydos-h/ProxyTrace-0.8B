@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261206-113731-download-download1m_ovh-chrome-lan-08",
+  "session_id": "20261206-matched-download",
+  "class": "download",
+  "protocol": "download",
+  "workload": "download1m_ovh",
+  "mode": "direct",
+  "url": "https://proof.ovh.net/files/1Mb.dat",
+  "fingerprint": "chrome",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "pc2",
+    "namespace": "proxytrace",
+    "xray_version": "26.11.9"
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "code=200 size=1048576 speed=390901",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "3d9899cf12faff87b87bcb55bf5fa4b4526ee60b509d0bff2dadf8ffd4935c2f",
+    "server_pcap_sha256": null,
+    "client_bytes": 1124224,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": ""
+}
