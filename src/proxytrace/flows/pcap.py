@@ -105,6 +105,12 @@ def read_packets(path: str | Path) -> Iterator[ParsedPacket]:
                     if not isinstance(tcp, dpkt.tcp.TCP):
                         continue
                     payload = bytes(tcp.data)
+                    raw_opts = tcp.opts
+                    if isinstance(raw_opts, (bytes, bytearray)):
+                        try:
+                            raw_opts = dpkt.tcp.parse_opts(raw_opts)
+                        except Exception:
+                            raw_opts = []
                     yield ParsedPacket(
                         ts=ts,
                         src=(src_ip, int(tcp.sport)),
@@ -116,7 +122,7 @@ def read_packets(path: str | Path) -> Iterator[ParsedPacket]:
                         seq=int(tcp.seq),
                         ack=int(tcp.ack),
                         win=int(tcp.win),
-                        opts=_parse_opts(tcp.opts),
+                        opts=_parse_opts(raw_opts),
                     )
                 elif proto == 17:
                     udp = ip.data

@@ -187,7 +187,7 @@ def _tls_features(flow: Flow) -> dict:
         "server_record_max": max(s.record_lengths) if s.record_lengths else 0,
         "client_record_count": len(c.record_lengths),
         "client_record_max": max(c.record_lengths) if c.record_lengths else 0,
-        "tls_parse_error": c.parse_error or s.parse_error,
+        "tls_parse_error": c.parse_error,
     })
     return out
 
@@ -259,6 +259,14 @@ def extract_pcap(path: str | Path, label: str, experiment_id: str, vantage: str 
     out = []
     for f in flows:
         rec = flow_features(f)
+        # Drop capture-edge artefacts (e.g., the tail of a pre-capture probe)
+        # and empty flows. QUIC has no TCP handshake and is kept if it carries data.
+        if f.proto == 6:
+            if not rec["handshake_complete"]:
+                continue
+        elif f.proto == 17:
+            if rec["payload_up"] + rec["payload_down"] == 0:
+                continue
         rec.update({"experiment_id": experiment_id, "label": label, "vantage": vantage})
         out.append(rec)
     return out

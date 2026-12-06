@@ -196,10 +196,11 @@ def _parse_alpn(data: bytes) -> str:
 def _parse_supported_versions(data: bytes) -> list[int]:
     if not data:
         return []
-    if len(data) >= 3 and data[0] == 2:
+    # ClientHello: 1-byte list length followed by 2-byte versions.
+    if len(data) >= 3 and data[0] == len(data) - 1:
         n = data[0]
         return [_u16(data, 1 + i) for i in range(0, n, 2) if 1 + i + 2 <= len(data)]
-    # ServerHello: exactly 2 bytes
+    # ServerHello: exactly one 2-byte version.
     if len(data) >= 2:
         return [_u16(data, 0)]
     return []
@@ -284,6 +285,7 @@ def ja4_from_hello(hello: dict, transport: str = "t") -> tuple[str, str, str]:
         b = "000000000000"
     cexts = sorted(f"{e:04x}" for e in ext_types if e not in GREASE and e not in (0x0000, 0x0010))
     s = ",".join(cexts)
+    sigalgs = [v for v in sigalgs if v not in GREASE]
     if sigalgs:
         s += "_" + ",".join(f"{v:04x}" for v in sigalgs)
     if cexts:
