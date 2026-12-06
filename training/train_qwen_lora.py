@@ -520,6 +520,10 @@ def main() -> None:
                                     (g + 1) * args.grad_accum * args.micro_bs]
                 if not group_micro:
                     continue
+                # Scale by the *actual* number of micro-batches in this group.
+                # The final group of an epoch is usually short, and dividing by
+                # grad_accum would silently shrink its gradient.
+                denom = math.ceil(len(group_micro) / args.micro_bs)
                 group_losses = []
                 for mb in range(0, len(group_micro), args.micro_bs):
                     batch = group_micro[mb:mb + args.micro_bs]
@@ -528,8 +532,8 @@ def main() -> None:
                         row = train_df.iloc[bi].to_dict()
                         ids, labels, n_p = builder.build(row)
                         loss = answer_only_loss(model, ids, labels, device, pad_id)
-                        (loss / args.grad_accum).backward()
-                        tot += float(loss)
+                        (loss / denom).backward()
+                        tot += float(loss.detach())
                         loss_hist.append({"micro_step": micro_step, "epoch": epoch,
                                           "optimiser_step": steps_done, "loss": float(loss),
                                           "n_prompt_tokens": n_p,
