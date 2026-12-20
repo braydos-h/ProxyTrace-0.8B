@@ -26,9 +26,9 @@ Dependencies use task IDs. Completion criteria are testable.
 | P1.1 | Pin Xray/REALITY/uTLS versions and hashes | P0.2 | done | VERSIONS.md |
 | P1.2 | Trace TCP/TLS/REALITY/VLESS/Vision lifecycle | P1.1 | in-progress | source-cited protocol note |
 | P1.3 | Enumerate observable vs hidden fields | P1.2 | in-progress | table in paper/FINDINGS |
-| P1.4 | Map candidate features to observables | P1.3 | todo | feature hypothesis list |
-| P1.5 | Active-probe/fallback experiment design | P1.2 | todo | procedure + ethics review |
-| P1.6 | Cross-version plan (second build) | P1.1 | todo | documented if unavailable |
+| P1.4 | Map candidate features to observables | P1.3 | done | feature hypothesis list |
+| P1.5 | Active-probe/fallback experiment design | P1.2 | done | procedure + ethics review |
+| P1.6 | Cross-version plan (second build) | P1.1 | done | documented if unavailable |
 
 ## P2 — Laboratory
 
