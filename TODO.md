@@ -117,8 +117,8 @@ Dependencies use task IDs. Completion criteria are testable.
 | P7.4 | Policy engine (shadow default) | P7.1 | done | thresholds/allowlist/audit |
 | P7.5 | Structured JSONL events | P7.4 | done | schema validated |
 | P7.6 | Performance benchmark | P7.2 | done | flows/s, p95, RSS |
-| P7.7 | Tests + docs | P7.1–P7.6 | todo | CI green |
-| P7.8 | End-to-end held-out demo | P7.7 | todo | recorded report |
+| P7.7 | Tests + docs | P7.1–P7.6 | done | CI green |
+| P7.8 | End-to-end held-out demo | P7.7 | done | recorded report |
 
 ## P8 — Publication
 

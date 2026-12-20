@@ -1,0 +1,18 @@
+{
+  "run": "experiments/lora-fold3-chrome-wan10",
+  "mode": "shadow",
+  "flows": 10,
+  "ground_truth": {
+    "proxy": 6,
+    "benign": 4
+  },
+  "decisions": {
+    "would_block": 6,
+    "allow": 3,
+    "would_flag": 1
+  },
+  "threshold_flag": 0.5,
+  "threshold_block": 0.99,
+  "audit": "reports/demo-lora-fold3-chrome-wan10/events.jsonl",
+  "note": "shadow mode never enforces; would_block on a benign flow is a false positive the operator would see"
+}
