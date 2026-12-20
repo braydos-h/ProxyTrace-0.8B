@@ -2,17 +2,17 @@
   "schema_version": "features-v1",
   "dataset": "proxytrace-pilot",
   "version": "vps-v2",
-  "created_utc": "2026-12-20T12:10:03.135849+00:00",
+  "created_utc": "2026-12-20T12:12:56.286047+00:00",
   "feature_file": "flows.parquet",
-  "feature_sha256": "17ea74404084654be9a9760dd9b838fdd605250c6dedd49bbd369370251c3476",
+  "feature_sha256": "e0010a467675868c9baff3bc53e2e6a32d2ebefe135bab4dda9eb752c0e60cfb",
   "jsonl_file": "flows.jsonl",
-  "jsonl_sha256": "80e21fc40d2b7b795b4fa4db44c82308f15fbbef6e86b0fc8581730cbc68ed1a",
+  "jsonl_sha256": "e2b9d817ba01893a399b5ef06f2493744e7ecdaec05fc33114b0ec35a4c8bd8c",
   "counts": {
-    "flows": 292,
-    "experiments": 15,
+    "flows": 332,
+    "experiments": 17,
     "by_class": {
-      "https": 156,
-      "reality": 104,
+      "https": 176,
+      "reality": 124,
       "ssh": 32
     },
     "by_session": {
@@ -22,12 +22,13 @@
       "20261220-vps-multi-s4-lossy": 24,
       "20261220-vps-multi-s5-download": 20,
       "20261220-vps-multi-s6-more": 152,
+      "20261220-vps-multi-s7-oldver": 40,
       "20261220-vps-wan": 24
     },
     "by_fingerprint": {
-      "chrome": 72,
+      "chrome": 92,
       "chrome-utls": 8,
-      "curl-openssl": 156,
+      "curl-openssl": 176,
       "firefox": 12,
       "openssh-client": 32,
       "safari": 12
@@ -36,18 +37,18 @@
       "lan": 24,
       "lossy": 24,
       "wan": 24,
-      "wan10": 196,
+      "wan10": 236,
       "wan30": 24
     },
     "by_workload": {
       "download": 8,
       "html": 12,
-      "mixed-get": 160,
-      "smallget": 80,
+      "mixed-get": 180,
+      "smallget": 100,
       "ssh-banner": 32
     },
-    "proxy_flows": 104,
-    "benign_flows": 188,
+    "proxy_flows": 124,
+    "benign_flows": 208,
     "missing_client_hello": 32,
     "sessions": [
       "20261220-vps-multi-s1-lan",
@@ -56,6 +57,7 @@
       "20261220-vps-multi-s4-lossy",
       "20261220-vps-multi-s5-download",
       "20261220-vps-multi-s6-more",
+      "20261220-vps-multi-s7-oldver",
       "20261220-vps-wan"
     ]
   },

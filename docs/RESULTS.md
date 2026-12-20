@@ -448,3 +448,27 @@ the calibration threshold is the interesting part:
 This is the §5.1 shortcut measured on real SSH traffic at test time: two model
 families classify every non-TLS flow as proxy, while others do not. The
 behaviour is model-dependent, not a property of the features alone.
+
+### 13.3 Cross-version holdout (`vps2-cross-version`)
+
+Xray **v26.10.31** was downloaded to the VPS and run as the *client* against the
+unchanged **v26.11.9** server, with the same chrome preset and 10 ms netem as
+`s1-lan`/`s6-more`. The session (`s7-oldver`) adds 20 proxy and 20 TLS-benign
+flows; `vps-v2` is now 332 flows (124 proxy, 208 benign) in 9 sessions.
+
+Held out as the test session with `s1-lan` for calibration:
+
+| Model | ROC-AUC | FPR @ cal threshold |
+|---|---|---|
+| Logistic regression | 1.000 | 0.000 |
+| Random forest | 1.000 | 0.000 |
+| HistGradientBoosting | 1.000 | 0.050 |
+| MLP | 1.000 | 0.050 |
+| XGBoost / LightGBM | 1.000 | 0.000 |
+| Decision stump / depth-3 tree | 1.000 | 0.000 |
+
+Within this dataset the older client build does not break the classifier. The
+caveat is important: only one older build was tested, the server version was
+unchanged, and the class confound (xray uTLS vs curl) is still present; this is
+evidence against a catastrophic version dependency, not proof of
+version-invariance.
