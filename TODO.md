@@ -126,10 +126,10 @@ Dependencies use task IDs. Completion criteria are testable.
 |---|---|---|---|---|
 | P8.1 | Model card + datasheet | P6.9 | done | limitations documented |
 | P8.2 | Reproduction guide | P7.8 | done | clean-checkout run |
-| P8.3 | Sanitise evidence and pcaps | P6.9 | todo | no secrets/PII |
-| P8.4 | Final paper + changelog | P8.1–P8.3 | todo | results traceable |
-| P8.5 | GitHub issues/milestones | P0.10 | todo | phases tracked |
-| P8.6 | Extension notes (future protocols) | P8.4 | todo | no unsupported claims |
+| P8.3 | Sanitise evidence and pcaps | P6.9 | done | no secrets/PII |
+| P8.4 | Final paper + changelog | P8.1–P8.3 | done | results traceable |
+| P8.5 | GitHub issues/milestones | P0.10 | done | phases tracked |
+| P8.6 | Extension notes (future protocols) | P8.4 | done | no unsupported claims |
 
 ## Blockers / decisions needed
 
