@@ -14,6 +14,10 @@ jobs:
         python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
+        with:
+          # This repository uses the SHA-256 object format; fetching the
+          # triggering SHA directly fails, so check out the branch instead.
+          ref: ${{ github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
