@@ -11,8 +11,7 @@
     "profile": "wan-vps"
   },
   "client": {
-    "host": "local-controller",
-    "xray_version": null
+    "host": "local-controller"
   },
   "server": null,
   "workload_exit": 0,
