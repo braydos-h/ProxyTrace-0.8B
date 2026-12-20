@@ -524,6 +524,32 @@
           evaluated on a session it trained on; leakage checks report zero session, experiment and
           duplicate-flow overlap.
         </p>
+        <div class="table-wrap">
+          <table>
+            <caption>Operational reality check · precision at the calibration resolution floor (3.85 % FPR)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Proxy prevalence</th>
+                <th class="num" scope="col">TPR</th>
+                <th class="num" scope="col">FPR</th>
+                <th class="num" scope="col">Precision</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1 in 1 000 000</td><td class="num">1.0</td><td class="num">0.0385</td><td class="num">0.003 %</td></tr>
+              <tr><td>1 in 100 000</td><td class="num">1.0</td><td class="num">0.0385</td><td class="num">0.026 %</td></tr>
+              <tr><td>1 in 10 000</td><td class="num">1.0</td><td class="num">0.0385</td><td class="num">0.26 %</td></tr>
+              <tr><td>1 in 1 000</td><td class="num">1.0</td><td class="num">0.0385</td><td class="num">2.5 %</td></tr>
+              <tr><td>1 in 100</td><td class="num">1.0</td><td class="num">0.0385</td><td class="num">21 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          A perfect-looking AUC hides this: 26 calibration negatives cannot resolve better than a
+          3.85 % false-positive rate, i.e. 38 462 per million flows. At 1 % prevalence four of five
+          alerts would be false. Host-level aggregation and endpoint evidence, not per-flow scores,
+          are what make an alert actionable.
+        </p>
       </div>
     </div>
   </section>
