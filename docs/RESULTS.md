@@ -472,3 +472,26 @@ caveat is important: only one older build was tested, the server version was
 unchanged, and the class confound (xray uTLS vs curl) is still present; this is
 evidence against a catastrophic version dependency, not proof of
 version-invariance.
+
+### 13.4 OOD and abstention
+
+Computed from the `s6-more` holdout predictions
+(`experiments/vps2-ssh-holdout/ood_abstention.json`) with SSH treated as
+out-of-distribution (non-TLS) and TLS-benign as in-distribution:
+
+| Model | OOD AUC (SSH vs TLS-benign) | mean P(proxy) SSH | mean P(proxy) TLS-benign |
+|---|---|---|---|
+| Logistic regression | 1.000 | 0.065 | 0.001 |
+| Random forest | 1.000 | 0.050 | 0.000 |
+| HistGradientBoosting | 1.000 | 0.003 | 0.000 |
+| MLP | 0.000 | 0.010 | 0.133 |
+| XGBoost | 0.636 | 0.001 | 0.001 |
+| LightGBM | 0.619 | 0.001 | 0.000 |
+| Stump / depth-3 tree | 0.500 | 0.000 | 0.000 |
+
+The OOD behaviour is model-dependent and inverted between families: logistic
+regression and the tree ensembles give SSH *higher* proxy scores than TLS
+benign, while the MLP does the opposite. Risk-coverage curves (ranked by
+`|p-0.5|`) are flat at accuracy 1.0 for every model because the scores are
+saturated, so abstention cannot be characterised on this data. These are
+recorded as a negative result: `p_proxy` is not a usable OOD score.
