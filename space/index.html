@@ -524,6 +524,13 @@
           evaluated on a session it trained on; leakage checks report zero session, experiment and
           duplicate-flow overlap.
         </p>
+        <p class="table-note">
+          Addendum 2026-12-20: the original pilot captures were not preserved and the lab nodes are
+          unreachable, so a fresh WAN session was captured on the project's REALITY server instead
+          (24 flows, one vantage, 8 proxy vs 16 fallback). Its best single feature reaches only
+          AUC 0.78. It is exploratory and does not update the folds above; see
+          <span class="mono">docs/RESULTS.md</span> §12 in the repository.
+        </p>
         <div class="table-wrap">
           <table>
             <caption>Operational reality check · precision at the calibration resolution floor (3.85 % FPR)</caption>
