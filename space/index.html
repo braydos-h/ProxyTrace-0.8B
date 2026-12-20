@@ -532,8 +532,10 @@
           reach AUC 1.000, but a download-heavy session drops the depth-1 stump to 0.917, and FPR at
           the calibration threshold ranges from 0 % to 55 % across models. Two model families flag
           all 32 SSH flows as proxy, which is the non-TLS shortcut measured on real traffic. OOD and
-          abstention were evaluated and are documented negatives. These are exploratory and do not
-          update the folds above; see <span class="mono">docs/RESULTS.md</span> §12–13.4 in the
+          abstention were evaluated and are documented negatives. A LoRA fold retrained on the
+          rebuilt data reached AUC 1.000, but fusing it with the tabular detector did not improve on
+          the best single model at ~1 250× the latency. These are exploratory and do not
+          update the folds above; see <span class="mono">docs/RESULTS.md</span> §12–13.7 in the
           repository.
         </p>
         <div class="table-wrap">
