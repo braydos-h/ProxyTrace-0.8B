@@ -54,7 +54,7 @@ Dependencies use task IDs. Completion criteria are testable.
 | P3.1 | Implement experiment metadata schema | P2.12 | done | JSON schema + validator |
 | P3.2 | Implement capture orchestrator | P2.12 | done | one command per experiment |
 | P3.3 | Implement workload runner (proxy/direct) | P3.2 | done | deterministic URLs/sizes |
-| P3.4 | Collect pilot positives (chrome) | P3.3 | in-progress | ≥100 valid flows |
+| P3.4 | Collect pilot positives (chrome) | P3.3 | in-progress | ≥100 valid flows — pilot pcaps not preserved; a new 24-flow WAN session exists (RESULTS §12) |
 | P3.5 | Collect pilot positives (other fingerprints) | P3.4 | done | ≥3 fingerprints |
 | P3.6 | Collect pilot negatives (HTTPS/H2/bulk/API) | P3.3 | in-progress | ≥150 valid flows |
 | P3.7 | Collect WebSocket/SSH negatives | P3.3 | in-progress | ≥30 each |

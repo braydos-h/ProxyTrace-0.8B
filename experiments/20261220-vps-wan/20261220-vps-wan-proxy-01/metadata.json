@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261220-vps-wan-proxy-01",
+  "session_id": "20261220-vps-wan",
+  "class": "reality",
+  "workload": "mixed-get",
+  "mode": "proxy",
+  "fingerprint": "chrome-utls",
+  "netem": "wan",
+  "network": {
+    "profile": "wan-vps"
+  },
+  "client": {
+    "host": "local-controller",
+    "xray_version": "26.11.9"
+  },
+  "server": {
+    "host": "braydos.com",
+    "xray_version": "26.11.9",
+    "listen": "public:443",
+    "target": "www.cloudflare.com:443",
+    "server_name": "www.cloudflare.com"
+  },
+  "workload_exit": 0,
+  "workload_output": "captured on the VPS loopback; no client-side capture",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "822d029377a1d323b845a1be59ca478701f959a7adb9a59978fd74e74b2bd2be",
+    "server_pcap_sha256": null,
+    "client_bytes": 3365659,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": "new WAN session 2026-12-20T11:33:28.767208+00:00; single vantage (server loopback), classes not client-matched"
+}

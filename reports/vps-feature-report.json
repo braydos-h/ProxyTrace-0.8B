@@ -1,0 +1,115 @@
+{
+  "session": "20261220-vps-wan",
+  "flows": 24,
+  "proxy": 8,
+  "benign": 16,
+  "caveat": "single session, single vantage (server loopback), and the classes come from different client stacks (xray uTLS vs curl/OpenSSL); a separating feature may encode the client, not the proxy. No session-level holdout exists for this data.",
+  "n_features": 345,
+  "top": [
+    {
+      "feature": "early_first10_iat_ms_std",
+      "auc": 0.7812,
+      "auc_oriented": 0.7812,
+      "proxy_mean": 13.786,
+      "benign_mean": 13.488
+    },
+    {
+      "feature": "early_first10_iat_ms_max",
+      "auc": 0.7812,
+      "auc_oriented": 0.7812,
+      "proxy_mean": 44.361,
+      "benign_mean": 43.359
+    },
+    {
+      "feature": "early_first20_iat_ms_max",
+      "auc": 0.7812,
+      "auc_oriented": 0.7812,
+      "proxy_mean": 44.361,
+      "benign_mean": 43.359
+    },
+    {
+      "feature": "early_first250ms_iat_ms_max",
+      "auc": 0.7812,
+      "auc_oriented": 0.7812,
+      "proxy_mean": 44.361,
+      "benign_mean": 43.359
+    },
+    {
+      "feature": "early_first20_duration_ms",
+      "auc": 0.7734,
+      "auc_oriented": 0.7734,
+      "proxy_mean": 72.286,
+      "benign_mean": 59.338
+    },
+    {
+      "feature": "early_first1000ms_iat_ms_max",
+      "auc": 0.7734,
+      "auc_oriented": 0.7734,
+      "proxy_mean": 61.469,
+      "benign_mean": 51.913
+    },
+    {
+      "feature": "early_first20_iat_ms_q50",
+      "auc": 0.7695,
+      "auc_oriented": 0.7695,
+      "proxy_mean": 0.098,
+      "benign_mean": 0.061
+    },
+    {
+      "feature": "early_first10_iat_ms_q90",
+      "auc": 0.7656,
+      "auc_oriented": 0.7656,
+      "proxy_mean": 12.524,
+      "benign_mean": 11.707
+    },
+    {
+      "feature": "early_first250ms_iat_ms_q50",
+      "auc": 0.7656,
+      "auc_oriented": 0.7656,
+      "proxy_mean": 0.182,
+      "benign_mean": 0.102
+    },
+    {
+      "feature": "early_first50_iat_ms_max",
+      "auc": 0.7617,
+      "auc_oriented": 0.7617,
+      "proxy_mean": 519.581,
+      "benign_mean": 280.97
+    },
+    {
+      "feature": "size_all_q50",
+      "auc": 0.7578,
+      "auc_oriented": 0.7578,
+      "proxy_mean": 550.188,
+      "benign_mean": 288.031
+    },
+    {
+      "feature": "early_first50_iat_ms_q50",
+      "auc": 0.7578,
+      "auc_oriented": 0.7578,
+      "proxy_mean": 0.17,
+      "benign_mean": 0.096
+    },
+    {
+      "feature": "early_first250ms_duration_ms",
+      "auc": 0.7578,
+      "auc_oriented": 0.7578,
+      "proxy_mean": 144.322,
+      "benign_mean": 95.356
+    },
+    {
+      "feature": "early_first1000ms_iat_ms_q50",
+      "auc": 0.7578,
+      "auc_oriented": 0.7578,
+      "proxy_mean": 0.167,
+      "benign_mean": 0.094
+    },
+    {
+      "feature": "early_first3000ms_size_all_q50",
+      "auc": 0.7578,
+      "auc_oriented": 0.7578,
+      "proxy_mean": 550.188,
+      "benign_mean": 288.031
+    }
+  ]
+}

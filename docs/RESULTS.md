@@ -345,3 +345,24 @@ sequence used here. Adapter weights are written to
 `experiments/<run>/adapter/` and are excluded from Git by `.gitignore`; the
 adapter configuration, metrics, loss history, split manifest, environment record
 and per-sample predictions are committed.
+
+## 12. Addendum: fresh WAN session (2026-12-20)
+
+The original pilot captures and feature table were not preserved locally and
+the two laboratory nodes were unreachable (pc1 offline, pc2 refusing SSH), so
+the pilot could not be re-run or rebuilt. With root access to the project's
+public REALITY server (braydos.com), a small new session was captured on the
+server loopback instead: 8 proxy flows through the REALITY client and 16
+fallback flows (unauthenticated connections forwarded to the camouflage
+target), 24 flows total (`experiments/20261220-vps-wan`, features
+`datasets/features/vps-v1`, single-feature report
+`reports/vps-feature-report.json`).
+
+This is **exploratory, not a fold**: one session, one vantage, no
+session-level holdout, and the two classes come from different client stacks
+(xray uTLS vs curl/OpenSSL), so any separating feature may encode the client
+rather than the proxy. The best single feature reaches only AUC 0.78
+(`early_first10_iat_ms_max`), which is what a genuine WAN capture with
+realistic RTT and a shared endpoint looks like: no trivial separator. It does
+not update any of the earlier conclusions, and it cannot substitute for the
+≥100-flows-per-session dataset recommended in §9.
