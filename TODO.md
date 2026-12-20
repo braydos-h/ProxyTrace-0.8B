@@ -114,8 +114,8 @@ Dependencies use task IDs. Completion criteria are testable.
 | P7.1 | Offline CLI (`extract`, `score`) | P4.5 | done | end-to-end pcap |
 | P7.2 | Passive live capture mode | P7.1 | todo | interface + ring buffer |
 | P7.3 | Flow table + early decisions | P7.2 | todo | memory bound |
-| P7.4 | Policy engine (shadow default) | P7.1 | todo | thresholds/allowlist/audit |
-| P7.5 | Structured JSONL events | P7.4 | todo | schema validated |
+| P7.4 | Policy engine (shadow default) | P7.1 | done | thresholds/allowlist/audit |
+| P7.5 | Structured JSONL events | P7.4 | done | schema validated |
 | P7.6 | Performance benchmark | P7.2 | todo | flows/s, p95, RSS |
 | P7.7 | Tests + docs | P7.1–P7.6 | todo | CI green |
 | P7.8 | End-to-end held-out demo | P7.7 | todo | recorded report |
