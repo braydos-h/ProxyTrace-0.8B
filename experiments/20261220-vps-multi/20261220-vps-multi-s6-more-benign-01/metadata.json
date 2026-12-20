@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261220-vps-multi-s6-more-benign-01",
+  "session_id": "20261220-vps-multi-s6-more",
+  "class": "https",
+  "workload": "smallget",
+  "mode": "direct",
+  "fingerprint": "curl-openssl",
+  "netem": "wan10",
+  "network": {
+    "profile": "wan10"
+  },
+  "client": {
+    "host": "vps-loopback",
+    "namespace": null
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "count-raising capture on the VPS loopback",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "50b01169967e93fef6fbeaf315bf993bb99e5e74da2c5bf7d0d6a369c7825ac9",
+    "server_pcap_sha256": null,
+    "client_bytes": 199336,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": "count-raising round 2026-12-20T12:09:59.456566+00:00; ssh class is a TCP banner read to 127.0.0.1:22, not a full authenticated session"
+}

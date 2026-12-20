@@ -2,17 +2,18 @@
   "schema_version": "features-v1",
   "dataset": "proxytrace-pilot",
   "version": "vps-v2",
-  "created_utc": "2026-12-20T12:06:14.525451+00:00",
+  "created_utc": "2026-12-20T12:10:03.135849+00:00",
   "feature_file": "flows.parquet",
-  "feature_sha256": "116d4b7e0f68b893e3efbbc4c3f965754b57d7cdab05fca91ee7328b83f901c5",
+  "feature_sha256": "17ea74404084654be9a9760dd9b838fdd605250c6dedd49bbd369370251c3476",
   "jsonl_file": "flows.jsonl",
-  "jsonl_sha256": "ee7c2b573a6d01d1c158d60b589d929de3f47481125ee3afca17c8257e2dc239",
+  "jsonl_sha256": "80e21fc40d2b7b795b4fa4db44c82308f15fbbef6e86b0fc8581730cbc68ed1a",
   "counts": {
-    "flows": 140,
-    "experiments": 12,
+    "flows": 292,
+    "experiments": 15,
     "by_class": {
-      "https": 76,
-      "reality": 64
+      "https": 156,
+      "reality": 104,
+      "ssh": 32
     },
     "by_session": {
       "20261220-vps-multi-s1-lan": 24,
@@ -20,36 +21,41 @@
       "20261220-vps-multi-s3-wan30": 24,
       "20261220-vps-multi-s4-lossy": 24,
       "20261220-vps-multi-s5-download": 20,
+      "20261220-vps-multi-s6-more": 152,
       "20261220-vps-wan": 24
     },
     "by_fingerprint": {
-      "chrome": 32,
+      "chrome": 72,
       "chrome-utls": 8,
-      "curl-openssl": 76,
+      "curl-openssl": 156,
       "firefox": 12,
+      "openssh-client": 32,
       "safari": 12
     },
     "by_netem": {
       "lan": 24,
       "lossy": 24,
       "wan": 24,
-      "wan10": 44,
+      "wan10": 196,
       "wan30": 24
     },
     "by_workload": {
       "download": 8,
       "html": 12,
-      "mixed-get": 120
+      "mixed-get": 160,
+      "smallget": 80,
+      "ssh-banner": 32
     },
-    "proxy_flows": 64,
-    "benign_flows": 76,
-    "missing_client_hello": 0,
+    "proxy_flows": 104,
+    "benign_flows": 188,
+    "missing_client_hello": 32,
     "sessions": [
       "20261220-vps-multi-s1-lan",
       "20261220-vps-multi-s2-wan10",
       "20261220-vps-multi-s3-wan30",
       "20261220-vps-multi-s4-lossy",
       "20261220-vps-multi-s5-download",
+      "20261220-vps-multi-s6-more",
       "20261220-vps-wan"
     ]
   },

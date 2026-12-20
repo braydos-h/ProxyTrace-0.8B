@@ -422,3 +422,29 @@ HTML benign), so part of the separation is workload, not proxy behaviour.
 This is the first holdout in the project that does not fully saturate, and it
 is the best available evidence that cross-workload evaluation is worth more
 data.
+
+### 13.2 Count-raising round and SSH negatives
+
+A further capture on the VPS (`s6-more`: 40 proxy flows, 80 TLS-benign flows,
+32 SSH banner connections at 10 ms netem) brings `vps-v2` to **292 flows in
+7 sessions: 104 proxy, 156 TLS-benign, 32 SSH**. The P3.4 (≥100 proxy) and
+P3.6 (≥150 benign) targets are met; P3.7 has its SSH half only, since no
+capture path is available for WebSocket negatives (the fallback target does
+not speak WebSocket and the server port is occupied by Xray).
+
+Holdout on the new session (test `s6-more`, calibration `s1-lan`, shape
+features, RTT dropped). Every model has TPR 1.000; the false-positive rate at
+the calibration threshold is the interesting part:
+
+| Model | FPR | False positives | What they are |
+|---|---|---|---|
+| LightGBM | 0.554 | 62 | all 32 SSH + 30 TLS |
+| MLP | 0.473 | 53 | mixed |
+| Logistic regression | 0.286 | 32 | **all 32 SSH** |
+| Random forest | 0.286 | 32 | **all 32 SSH** |
+| XGBoost | 0.009 | 1 | TLS |
+| HistGBDT / stump / depth-3 tree | 0.000 | 0 | — |
+
+This is the §5.1 shortcut measured on real SSH traffic at test time: two model
+families classify every non-TLS flow as proxy, while others do not. The
+behaviour is model-dependent, not a property of the features alone.

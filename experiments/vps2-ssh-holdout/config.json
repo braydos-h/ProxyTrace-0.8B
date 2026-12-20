@@ -1,0 +1,14 @@
+{
+  "features": "datasets/features/vps-v2/flows.parquet",
+  "test_session": "s6-more",
+  "cal_session": "s1-lan",
+  "feature_group": "shape",
+  "drop_rtt": true,
+  "max_train": 0,
+  "seed": 0,
+  "target_fpr": 0.01,
+  "calibration": "auto",
+  "bootstrap": 300,
+  "save_model": null,
+  "out": "experiments/vps2-ssh-holdout"
+}
