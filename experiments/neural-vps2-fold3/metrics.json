@@ -1,0 +1,89 @@
+{
+  "created_utc": "2026-12-20T12:01:27.654999+00:00",
+  "config": {
+    "features": "datasets/features/vps-v2/flows.parquet",
+    "test_session": "s3-wan30",
+    "cal_session": "s1-lan",
+    "epochs": 60,
+    "seed": 0,
+    "out": "experiments/neural-vps2-fold3"
+  },
+  "split": {
+    "train": {
+      "n": 72,
+      "positives": 32,
+      "negatives": 40,
+      "sessions": [
+        "20261220-vps-multi-s2-wan10",
+        "20261220-vps-multi-s4-lossy",
+        "20261220-vps-wan"
+      ],
+      "experiments": 6,
+      "by_class": {
+        "https": 40,
+        "reality": 32
+      },
+      "by_workload": {
+        "mixed-get": 72
+      }
+    },
+    "calibration": {
+      "n": 24,
+      "positives": 12,
+      "negatives": 12,
+      "sessions": [
+        "20261220-vps-multi-s1-lan"
+      ],
+      "experiments": 2,
+      "by_class": {
+        "https": 12,
+        "reality": 12
+      },
+      "by_workload": {
+        "mixed-get": 24
+      }
+    },
+    "test": {
+      "n": 24,
+      "positives": 12,
+      "negatives": 12,
+      "sessions": [
+        "20261220-vps-multi-s3-wan30"
+      ],
+      "experiments": 2,
+      "by_class": {
+        "https": 12,
+        "reality": 12
+      },
+      "by_workload": {
+        "mixed-get": 24
+      }
+    }
+  },
+  "leakage_check": {
+    "session_overlap": [],
+    "experiment_overlap_train_test": [],
+    "experiment_overlap_train_cal": [],
+    "exact_flow_duplicates_train_test": 0,
+    "exact_flow_duplicates_train_cal": 0,
+    "cal_test_workload_overlap": [
+      "mixed-get"
+    ],
+    "test_workloads_absent_from_train": []
+  },
+  "results": {
+    "cnn": {
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "infer_ms_per_flow": 0.2019,
+      "final_loss": 0.16067564487457275
+    },
+    "tiny_transformer": {
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "infer_ms_per_flow": 0.7411,
+      "final_loss": 0.1618831753730774
+    }
+  },
+  "note": "test sessions have 12 flows per class; treat as a sanity check, not a performance claim"
+}

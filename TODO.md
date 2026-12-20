@@ -83,8 +83,8 @@ Dependencies use task IDs. Completion criteria are testable.
 |---|---|---|---|---|
 | P5.1 | Logistic/RF/XGB/LGBM baselines | P4.6 | done | `training/baseline_fold.py` on identical folds |
 | P5.2 | MLP baseline | P4.6 | done | included in `training/baseline_fold.py` |
-| P5.3 | 1D CNN | P4.3 | todo | metrics + latency |
-| P5.4 | Tiny Transformer | P4.3 | todo | metrics + latency |
+| P5.3 | 1D CNN | P4.3 | done | metrics + latency |
+| P5.4 | Tiny Transformer | P4.3 | done | metrics + latency |
 | P5.5 | Qwen load + text forward smoke test | P0.4 | done | tokens/s + RAM — 2.0 s per 437-token forward, 3.4 GB fp32 |
 | P5.6 | Flow-card serialisation + label logits | P5.5 | done | deterministic prompt; full label-sequence scoring (benign is 2 tokens) |
 | P5.7 | Head-only classifier | P5.6 | done | metrics — frozen-embedding probe in `experiments/qwen-20261206-115120` |
