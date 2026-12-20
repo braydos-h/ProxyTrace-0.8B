@@ -13,11 +13,14 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12"]
     steps:
-      - uses: actions/checkout@v4
-        with:
-          # This repository uses the SHA-256 object format; fetching the
-          # triggering SHA directly fails, so check out the branch instead.
-          ref: ${{ github.ref }}
+      # This repository uses the SHA-256 object format, which
+      # actions/checkout cannot fetch ("mismatched algorithms"), so the
+      # source archive is downloaded over HTTPS instead of a git clone.
+      - name: Download source archive
+        run: |
+          curl -fsSL "${{ github.server_url }}/${{ github.repository }}/archive/${{ github.sha }}.tar.gz" \
+            | tar -xz --strip-components=1
+          ls -la | head
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
