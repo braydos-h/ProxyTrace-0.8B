@@ -529,9 +529,11 @@
           unreachable, so fresh sessions were captured on the project's REALITY server instead: a WAN
           session (24 flows, best single feature AUC 0.78) and a four-session pilot
           (lan / 10 ms / 30 ms / lossy, chrome-fx-safari presets, 120 flows). Cross-fingerprint and
-          early-window holdouts still saturate at AUC 1.000 with 12 flows per class. These are
+          early-window holdouts still saturate at AUC 1.000 with 12 flows per class. A download-heavy
+          session gave the first non-saturated holdout: the full models keep AUC 1.000 but land at
+          17–75 % FPR on the held-out session, and the depth-1 stump falls to 0.917. These are
           exploratory and do not update the folds above; see
-          <span class="mono">docs/RESULTS.md</span> §12–13 in the repository.
+          <span class="mono">docs/RESULTS.md</span> §12–13.1 in the repository.
         </p>
         <div class="table-wrap">
           <table>
