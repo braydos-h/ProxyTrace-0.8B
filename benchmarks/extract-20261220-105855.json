@@ -1,0 +1,16 @@
+{
+  "created_utc": "2026-12-20T10:58:55.415239+00:00",
+  "pcap": "synthetic TLS-shaped flows (not committed)",
+  "requested_flows": 2000,
+  "extracted_flows": 2000,
+  "packets": 45836,
+  "seed": 0,
+  "wall_seconds": 17.2867,
+  "flows_per_second": 115.7,
+  "packets_per_second": 2651.52,
+  "mean_ms_per_flow": 8.6434,
+  "p50_ms_per_flow": 8.3828,
+  "p95_ms_per_flow": 9.763,
+  "peak_rss_mb": 119.7,
+  "note": "synthetic traffic; latency measured per reconstructed flow"
+}
