@@ -204,8 +204,12 @@ def reconstruct_flows(
     return flows
 
 
-def candidate_flows(flows: list[Flow]) -> list[Flow]:
-    """Keep TLS/SSH/QUIC flows; drop DNS and unrelated control traffic."""
+def candidate_flows(flows: list[Flow], service_ports: tuple[int, ...] = (443, 22, 8080)) -> list[Flow]:
+    """Keep TLS/SSH/WebSocket flows; drop DNS and unrelated control traffic.
+
+    ``service_ports`` is the TCP/UDP port set the detector cares about. 8080 is
+    the dedicated WebSocket port used by the negative-traffic captures.
+    """
     out = []
     for f in flows:
         if not f.packets:
@@ -213,9 +217,7 @@ def candidate_flows(flows: list[Flow]) -> list[Flow]:
         sport, dport = f.server[1], f.client[1]
         if 53 in (sport, dport):
             continue
-        if f.proto == 6 and 443 in (f.server[1], f.client[1]):
-            out.append(f)
-        elif f.proto == 6 and 22 in (f.server[1], f.client[1]):
+        if f.proto == 6 and service_ports and set(service_ports) & {f.server[1], f.client[1]}:
             out.append(f)
         elif f.proto == 17 and 443 in (f.server[1], f.client[1]):
             out.append(f)

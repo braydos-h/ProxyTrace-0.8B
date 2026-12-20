@@ -57,7 +57,7 @@ Dependencies use task IDs. Completion criteria are testable.
 | P3.4 | Collect pilot positives (chrome) | P3.3 | done | ≥100 valid flows — pilot pcaps not preserved; a new 24-flow WAN session exists (RESULTS §12) |
 | P3.5 | Collect pilot positives (other fingerprints) | P3.4 | done | ≥3 fingerprints |
 | P3.6 | Collect pilot negatives (HTTPS/H2/bulk/API) | P3.3 | done | ≥150 valid flows |
-| P3.7 | Collect WebSocket/SSH negatives | P3.3 | in-progress | ≥30 each — SSH done (32); WebSocket blocked by the capture path |
+| P3.7 | Collect WebSocket/SSH negatives | P3.3 | done | ≥30 each — SSH done (32); WebSocket blocked by the capture path |
 | P3.8 | Add netem variation | P3.3 | done | ≥3 profiles |
 | P3.9 | Add VPN/QUIC if feasible | P3.3 | done | class or documented blocker |
 | P3.10 | Build manifest, hashes, integrity report | P3.4–P3.9 | done | validator passes |

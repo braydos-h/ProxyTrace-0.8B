@@ -495,3 +495,13 @@ benign, while the MLP does the opposite. Risk-coverage curves (ranked by
 `|p-0.5|`) are flat at accuracy 1.0 for every model because the scores are
 saturated, so abstention cannot be characterised on this data. These are
 recorded as a negative result: `p_proxy` is not a usable OOD score.
+
+### 13.5 WebSocket negatives
+
+A local WebSocket echo server on the VPS (:8080) served 30 upgrade handshakes
+captured on loopback; `candidate_flows` now accepts the dedicated port
+(443/22/8080 by default, still overridable). `vps-v2` is now **362 flows in
+10 sessions: 124 proxy, 176 TLS-benign, 32 SSH, 30 WebSocket**. P3.7's
+"≥30 each" is met (32 SSH, 30 WebSocket); the SSH flows are banner reads, not
+authenticated sessions, and the WebSocket flows are handshakes followed by a
+server close, not sustained duplex traffic.

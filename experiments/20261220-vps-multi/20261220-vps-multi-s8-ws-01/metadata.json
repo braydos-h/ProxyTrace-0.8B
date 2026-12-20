@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261220-vps-multi-s8-ws-01",
+  "session_id": "20261220-vps-multi-s8-ws",
+  "class": "websocket",
+  "workload": "ws-handshake",
+  "mode": "direct",
+  "fingerprint": "curl",
+  "netem": "lan",
+  "network": {
+    "profile": "lan"
+  },
+  "client": {
+    "host": "vps-loopback",
+    "namespace": null
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "30 WebSocket upgrade handshakes against a local echo server on :8080",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "2248e5a4e10451a2fe1d8b62bcb41de2505a9bc578eab5248c2c90c3d44732f8",
+    "server_pcap_sha256": null,
+    "client_bytes": 34704,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": "WebSocket negatives 2026-12-20T12:18:08.446990+00:00; port 8080, handshake then server close"
+}
