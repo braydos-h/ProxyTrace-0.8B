@@ -1,0 +1,61 @@
+{
+  "model": "logreg",
+  "runs": [
+    "experiments/vps2-cross-fp-safari",
+    "experiments/vps2-cross-fp-firefox",
+    "experiments/vps2-cross-workload",
+    "experiments/vps2-ssh-holdout",
+    "experiments/vps2-cross-version"
+  ],
+  "pooled_flows": 260,
+  "flow_level_auc": 1.0,
+  "host_level_max": {
+    "hosts": 11,
+    "positive_hosts": 5,
+    "negative_hosts": 6,
+    "auc": 1.0,
+    "at_0.5": {
+      "tpr": 1.0,
+      "fpr": 0.0
+    },
+    "by_class": {
+      "https": {
+        "hosts": 5,
+        "flagged": 0
+      },
+      "reality": {
+        "hosts": 5,
+        "flagged": 5
+      },
+      "ssh": {
+        "hosts": 1,
+        "flagged": 0
+      }
+    }
+  },
+  "host_level_mean": {
+    "hosts": 11,
+    "positive_hosts": 5,
+    "negative_hosts": 6,
+    "auc": 1.0,
+    "at_0.5": {
+      "tpr": 1.0,
+      "fpr": 0.0
+    },
+    "by_class": {
+      "https": {
+        "hosts": 5,
+        "flagged": 0
+      },
+      "reality": {
+        "hosts": 5,
+        "flagged": 5
+      },
+      "ssh": {
+        "hosts": 1,
+        "flagged": 0
+      }
+    }
+  },
+  "caveat": "hosts are capture experiments; the runs use different models on different session folds, and each host mixes a single class by capture"
+}

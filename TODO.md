@@ -102,7 +102,7 @@ Dependencies use task IDs. Completion criteria are testable.
 | P6.3 | Cross-fingerprint holdout | P6.1 | done | table |
 | P6.4 | Cross-version (if build available) | P6.1 | done | table or limitation |
 | P6.5 | Base-rate/FPPM analysis | P6.1 | done | table |
-| P6.6 | Host aggregation simulation | P6.1 | in-progress | precision/recall |
+| P6.6 | Host aggregation simulation | P6.1 | done | precision/recall |
 | P6.7 | Early-window evaluation | P6.1 | done | detection latency |
 | P6.8 | Failure taxonomy | P6.1 | done | counts + examples |
 | P6.9 | Update paper results | P6.1–P6.8 | done | measured numbers only |

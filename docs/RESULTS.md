@@ -505,3 +505,21 @@ captured on loopback; `candidate_flows` now accepts the dedicated port
 "≥30 each" is met (32 SSH, 30 WebSocket); the SSH flows are banner reads, not
 authenticated sessions, and the WebSocket flows are handshakes followed by a
 server close, not sustained duplex traffic.
+
+### 13.6 Host-level aggregation
+
+`training/host_aggregation.py` pools the held-out predictions of the tabular
+runs (one run per session fold, 260 flows) and groups them by capture
+experiment as a host stand-in (11 hosts: 5 with proxy flows, 6 without).
+
+| Model | Flow AUC | Host AUC (max) | Host AUC (mean) | Host FPR @0.5 (max) |
+|---|---|---|---|---|
+| Logistic regression | 1.000 | 1.000 | 1.000 | 0.000 |
+| Decision stump | 0.931 | 0.800 | 0.850 | 0.333 |
+
+For the strong model, aggregation preserves perfect separation. For the weak
+one it makes things worse: taking the maximum over a host's flows turns a
+single false-positive flow into a false-positive host (FPR 0.33 vs 0.17 for
+the mean). Host aggregation is therefore not a free improvement; it needs a
+per-flow score that is already well behaved. Caveat: the hosts are capture
+experiments and the pooled runs use different models on different folds.
