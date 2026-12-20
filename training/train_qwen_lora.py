@@ -573,7 +573,7 @@ def main() -> None:
 
     # ---------------- evaluation ----------------
     results: dict = {
-        "created_utc": common.datetime.now(common.timezone.utc).isoformat(),
+        "created_utc": common.datetime.now(common.UTC).isoformat(),
         "config": vars(args),
         "environment": env,
         "split": split.summary(),

@@ -1,0 +1,384 @@
+{
+  "created_utc": "2026-12-20T10:54:36.156083+00:00",
+  "target_fpr": 0.01,
+  "runs": {
+    "fold1-matched-chrome": {
+      "run": "experiments/lora-fold1-matched-chrome-fixed",
+      "threshold": 0.9999991564813225,
+      "test_metrics": {
+        "threshold": 0.9999991564813225,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "specificity": 1.0,
+        "confusion_matrix": {
+          "tn": 5,
+          "fp": 0,
+          "fn": 0,
+          "tp": 6
+        },
+        "predicted_positive_rate": 0.5454545454545454
+      },
+      "negatives_in_calibration": 26,
+      "resolution_floor_fpr": 0.038461538461538464,
+      "resolution_floor_fppm": 38461.53846153846,
+      "observed_test_fpr": 0.0,
+      "observed_test_fppm": 0.0,
+      "base_rate": {
+        "1e-06": {
+          "prevalence": 1e-06,
+          "precision_at_planning_fpr": 2.599935001624959e-05,
+          "precision_at_observed_fpr": 1.0
+        },
+        "1e-05": {
+          "prevalence": 1e-05,
+          "precision_at_planning_fpr": 0.00025993501624593844,
+          "precision_at_observed_fpr": 1.0
+        },
+        "0.0001": {
+          "prevalence": 0.0001,
+          "precision_at_planning_fpr": 0.002593516209476309,
+          "precision_at_observed_fpr": 1.0
+        },
+        "0.001": {
+          "prevalence": 0.001,
+          "precision_at_planning_fpr": 0.025365853658536584,
+          "precision_at_observed_fpr": 1.0
+        },
+        "0.01": {
+          "prevalence": 0.01,
+          "precision_at_planning_fpr": 0.208,
+          "precision_at_observed_fpr": 1.0
+        },
+        "0.1": {
+          "prevalence": 0.1,
+          "precision_at_planning_fpr": 0.7428571428571428,
+          "precision_at_observed_fpr": 1.0
+        }
+      },
+      "risk_coverage": [
+        {
+          "coverage": 0.09090909090909091,
+          "accuracy": 1.0,
+          "n": 1
+        },
+        {
+          "coverage": 0.18181818181818182,
+          "accuracy": 1.0,
+          "n": 2
+        },
+        {
+          "coverage": 0.2727272727272727,
+          "accuracy": 1.0,
+          "n": 3
+        },
+        {
+          "coverage": 0.36363636363636365,
+          "accuracy": 1.0,
+          "n": 4
+        },
+        {
+          "coverage": 0.5454545454545454,
+          "accuracy": 1.0,
+          "n": 6
+        },
+        {
+          "coverage": 0.6363636363636364,
+          "accuracy": 1.0,
+          "n": 7
+        },
+        {
+          "coverage": 0.7272727272727273,
+          "accuracy": 1.0,
+          "n": 8
+        },
+        {
+          "coverage": 0.8181818181818182,
+          "accuracy": 1.0,
+          "n": 9
+        },
+        {
+          "coverage": 0.9090909090909091,
+          "accuracy": 1.0,
+          "n": 10
+        },
+        {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "n": 11
+        }
+      ],
+      "failure_taxonomy": {
+        "errors": 0,
+        "counts": {},
+        "items": []
+      },
+      "session_aggregation": {
+        "20261206-matched-chrome": {
+          "flows": 11,
+          "positives": 6,
+          "flagged": 6,
+          "any_flagged": true,
+          "note": "session-level stand-in; a real host aggregates many sessions"
+        }
+      }
+    },
+    "fold2-matched-download": {
+      "run": "experiments/lora-fold2-matched-download",
+      "threshold": 4.2162575778892874e-05,
+      "test_metrics": {
+        "threshold": 4.2162575778892874e-05,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "specificity": 1.0,
+        "confusion_matrix": {
+          "tn": 5,
+          "fp": 0,
+          "fn": 0,
+          "tp": 3
+        },
+        "predicted_positive_rate": 0.375
+      },
+      "negatives_in_calibration": 26,
+      "resolution_floor_fpr": 0.038461538461538464,
+      "resolution_floor_fppm": 38461.53846153846,
+      "observed_test_fpr": 0.0,
+      "observed_test_fppm": 0.0,
+      "base_rate": {
+        "1e-06": {
+          "prevalence": 1e-06,
+          "precision_at_planning_fpr": 2.599935001624959e-05,
+          "precision_at_observed_fpr": 1.0
+        },
+        "1e-05": {
+          "prevalence": 1e-05,
+          "precision_at_planning_fpr": 0.00025993501624593844,
+          "precision_at_observed_fpr": 1.0
+        },
+        "0.0001": {
+          "prevalence": 0.0001,
+          "precision_at_planning_fpr": 0.002593516209476309,
+          "precision_at_observed_fpr": 1.0
+        },
+        "0.001": {
+          "prevalence": 0.001,
+          "precision_at_planning_fpr": 0.025365853658536584,
+          "precision_at_observed_fpr": 1.0
+        },
+        "0.01": {
+          "prevalence": 0.01,
+          "precision_at_planning_fpr": 0.208,
+          "precision_at_observed_fpr": 1.0
+        },
+        "0.1": {
+          "prevalence": 0.1,
+          "precision_at_planning_fpr": 0.7428571428571428,
+          "precision_at_observed_fpr": 1.0
+        }
+      },
+      "risk_coverage": [
+        {
+          "coverage": 0.125,
+          "accuracy": 1.0,
+          "n": 1
+        },
+        {
+          "coverage": 0.25,
+          "accuracy": 1.0,
+          "n": 2
+        },
+        {
+          "coverage": 0.25,
+          "accuracy": 1.0,
+          "n": 2
+        },
+        {
+          "coverage": 0.375,
+          "accuracy": 1.0,
+          "n": 3
+        },
+        {
+          "coverage": 0.5,
+          "accuracy": 1.0,
+          "n": 4
+        },
+        {
+          "coverage": 0.625,
+          "accuracy": 1.0,
+          "n": 5
+        },
+        {
+          "coverage": 0.75,
+          "accuracy": 1.0,
+          "n": 6
+        },
+        {
+          "coverage": 0.75,
+          "accuracy": 1.0,
+          "n": 6
+        },
+        {
+          "coverage": 0.875,
+          "accuracy": 1.0,
+          "n": 7
+        },
+        {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "n": 8
+        }
+      ],
+      "failure_taxonomy": {
+        "errors": 0,
+        "counts": {},
+        "items": []
+      },
+      "session_aggregation": {
+        "20261206-matched-download": {
+          "flows": 8,
+          "positives": 3,
+          "flagged": 3,
+          "any_flagged": true,
+          "note": "session-level stand-in; a real host aggregates many sessions"
+        }
+      }
+    },
+    "fold3-chrome-wan10": {
+      "run": "experiments/lora-fold3-chrome-wan10",
+      "threshold": 0.9999911085943926,
+      "test_metrics": {
+        "threshold": 0.9999911085943926,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "specificity": 1.0,
+        "confusion_matrix": {
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "tp": 6
+        },
+        "predicted_positive_rate": 0.6
+      },
+      "negatives_in_calibration": 26,
+      "resolution_floor_fpr": 0.038461538461538464,
+      "resolution_floor_fppm": 38461.53846153846,
+      "observed_test_fpr": 0.0,
+      "observed_test_fppm": 0.0,
+      "base_rate": {
+        "1e-06": {
+          "prevalence": 1e-06,
+          "precision_at_planning_fpr": 2.599935001624959e-05,
+          "precision_at_observed_fpr": 1.0
+        },
+        "1e-05": {
+          "prevalence": 1e-05,
+          "precision_at_planning_fpr": 0.00025993501624593844,
+          "precision_at_observed_fpr": 1.0
+        },
+        "0.0001": {
+          "prevalence": 0.0001,
+          "precision_at_planning_fpr": 0.002593516209476309,
+          "precision_at_observed_fpr": 1.0
+        },
+        "0.001": {
+          "prevalence": 0.001,
+          "precision_at_planning_fpr": 0.025365853658536584,
+          "precision_at_observed_fpr": 1.0
+        },
+        "0.01": {
+          "prevalence": 0.01,
+          "precision_at_planning_fpr": 0.208,
+          "precision_at_observed_fpr": 1.0
+        },
+        "0.1": {
+          "prevalence": 0.1,
+          "precision_at_planning_fpr": 0.7428571428571428,
+          "precision_at_observed_fpr": 1.0
+        }
+      },
+      "risk_coverage": [
+        {
+          "coverage": 0.1,
+          "accuracy": 1.0,
+          "n": 1
+        },
+        {
+          "coverage": 0.2,
+          "accuracy": 1.0,
+          "n": 2
+        },
+        {
+          "coverage": 0.3,
+          "accuracy": 1.0,
+          "n": 3
+        },
+        {
+          "coverage": 0.4,
+          "accuracy": 1.0,
+          "n": 4
+        },
+        {
+          "coverage": 0.5,
+          "accuracy": 1.0,
+          "n": 5
+        },
+        {
+          "coverage": 0.6,
+          "accuracy": 1.0,
+          "n": 6
+        },
+        {
+          "coverage": 0.7,
+          "accuracy": 1.0,
+          "n": 7
+        },
+        {
+          "coverage": 0.8,
+          "accuracy": 1.0,
+          "n": 8
+        },
+        {
+          "coverage": 0.9,
+          "accuracy": 1.0,
+          "n": 9
+        },
+        {
+          "coverage": 1.0,
+          "accuracy": 0.9,
+          "n": 10
+        }
+      ],
+      "failure_taxonomy": {
+        "errors": 0,
+        "counts": {},
+        "items": []
+      },
+      "session_aggregation": {
+        "20261206-chrome-wan10": {
+          "flows": 10,
+          "positives": 6,
+          "flagged": 6,
+          "any_flagged": true,
+          "note": "session-level stand-in; a real host aggregates many sessions"
+        }
+      }
+    }
+  }
+}

@@ -6,7 +6,7 @@ held-out test session contains 8–11 flows, so the numbers below are
 *observations about this laboratory*, not deployment performance.
 
 All numbers in this file were produced by the commands in
-[Reproduction](#10-reproduction) and are stored as JSON/CSV under `experiments/`.
+[Reproduction](#11-reproduction) and are stored as JSON/CSV under `experiments/`.
 Nothing here is projected or estimated.
 
 ---
@@ -287,7 +287,36 @@ mean the raw base-model probabilities are meaningless without calibration.
 
 ---
 
-## 10. Reproduction
+## 10. Operational consequences (base rate, FPPM, abstention)
+
+Produced by `training/operational_analysis.py` from the committed per-flow
+predictions (`experiments/operational-*/report.json`). The FPR the test folds
+show is zero, but zero false positives out of 4-5 negatives is not a
+measurement: the smallest non-zero FPR the 26-negative calibration session can
+resolve is **1/26 = 3.85 %, i.e. 38 462 false positives per million flows**.
+Planning with that floor rather than the observed zero:
+
+| Prevalence of proxies | Precision at 3.85 % FPR, TPR 1.0 |
+|---|---|
+| 1 in 1 000 000 | 0.003 % |
+| 1 in 100 000 | 0.026 % |
+| 1 in 10 000 | 0.26 % |
+| 1 in 1 000 | 2.5 % |
+| 1 in 100 | 21 % |
+
+Even at a generous 1 % proxy prevalence, four of five alerts would be false.
+This is the standard base-rate collapse, and it is the strongest argument for
+host-level aggregation and endpoint evidence over per-flow scores.
+
+The risk-coverage curve is flat at accuracy 1.0 for every run: with saturated
+bimodal scores there is no confidence region to abstain on, so abstention
+cannot be evaluated usefully until the scores are regularised. The failure
+taxonomy at the calibration threshold is empty on the test flows for the same
+reason. A session-level aggregation stand-in flags at least one flow in every
+test session, which shows only that the grouping available in the committed
+predictions is too coarse to simulate a host honestly.
+
+## 11. Reproduction
 
 ```bash
 # LoRA fold (test = matched-chrome, calibration = chrome-lan)

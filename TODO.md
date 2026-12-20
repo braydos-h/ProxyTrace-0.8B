@@ -90,7 +90,7 @@ Dependencies use task IDs. Completion criteria are testable.
 | P5.7 | Head-only classifier | P5.6 | done | metrics — frozen-embedding probe in `experiments/qwen-20261206-115120` |
 | P5.8 | LoRA fine-tune (time-boxed) | P5.6 | done | 3 folds trained and evaluated; see `docs/RESULTS.md` |
 | P5.9 | Calibration (temperature/isotonic) | P5.1–P5.8 | done | isotonic/Platt on the calibration session; scores are saturated, see RESULTS §5.2 |
-| P5.10 | OOD + abstention | P5.9 | todo | risk–coverage |
+| P5.10 | OOD + abstention | P5.9 | in-progress | risk–coverage |
 | P5.11 | Fusion/screening comparison | P5.1–P5.10 | todo | latency/accuracy table |
 
 ## P6 — Evaluation
@@ -101,10 +101,10 @@ Dependencies use task IDs. Completion criteria are testable.
 | P6.2 | Cross-workload holdout | P6.1 | todo | table |
 | P6.3 | Cross-fingerprint holdout | P6.1 | todo | table |
 | P6.4 | Cross-version (if build available) | P6.1 | todo | table or limitation |
-| P6.5 | Base-rate/FPPM analysis | P6.1 | todo | table |
-| P6.6 | Host aggregation simulation | P6.1 | todo | precision/recall |
+| P6.5 | Base-rate/FPPM analysis | P6.1 | done | table |
+| P6.6 | Host aggregation simulation | P6.1 | in-progress | precision/recall |
 | P6.7 | Early-window evaluation | P6.1 | todo | detection latency |
-| P6.8 | Failure taxonomy | P6.1 | todo | counts + examples |
+| P6.8 | Failure taxonomy | P6.1 | done | counts + examples |
 | P6.9 | Update paper results | P6.1–P6.8 | done | measured numbers only |
 
 ## P7 — Detection engine

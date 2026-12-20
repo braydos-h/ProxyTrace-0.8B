@@ -140,7 +140,7 @@ def main() -> None:
     models["tree_depth3"] = (DecisionTreeClassifier(max_depth=3, random_state=args.seed), False)
 
     results = {
-        "created_utc": common.datetime.now(common.timezone.utc).isoformat(),
+        "created_utc": common.datetime.now(common.UTC).isoformat(),
         "config": vars(args),
         "features": cols,
         "n_features": len(cols),
