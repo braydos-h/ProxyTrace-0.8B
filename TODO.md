@@ -75,7 +75,7 @@ Dependencies use task IDs. Completion criteria are testable.
 | P4.5 | Feature schema + validation | P4.3 | done | JSON schema |
 | P4.6 | Leakage-free encoding pipeline | P4.5 | done | train-only fit |
 | P4.7 | Ablation feature groups | P4.5 | done | configs + tests |
-| P4.8 | Baseline feature report | P4.6 | todo | distributions/plots |
+| P4.8 | Baseline feature report | P4.6 | done | distributions/plots |
 
 ## P5 — Models
 
