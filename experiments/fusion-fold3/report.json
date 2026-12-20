@@ -1,0 +1,30 @@
+{
+  "lora": "experiments/vps2-lora-fold3",
+  "tabular": "experiments/vps2-cross-fp-safari",
+  "tabular_col": "p_logreg",
+  "matched_flows": 24,
+  "positives": 12,
+  "detectors": {
+    "tabular": {
+      "n": 24,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0
+    },
+    "lora": {
+      "n": 24,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0
+    },
+    "rank_fusion": {
+      "n": 24,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0
+    },
+    "prob_fusion": {
+      "n": 24,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0
+    }
+  },
+  "caveat": "one small fold; a fusion that ties the best single detector is not an improvement"
+}

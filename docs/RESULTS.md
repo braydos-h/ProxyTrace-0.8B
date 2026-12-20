@@ -523,3 +523,27 @@ single false-positive flow into a false-positive host (FPR 0.33 vs 0.17 for
 the mean). Host aggregation is therefore not a free improvement; it needs a
 per-flow score that is already well behaved. Caveat: the hosts are capture
 experiments and the pooled runs use different models on different folds.
+
+### 13.7 Fusion of the language model and a tabular detector
+
+The Qwen3.5-0.8B base model was downloaded (`models/Qwen3.5-0.8B`, revision
+`2fc0636`) and a LoRA fold trained on `vps-v2` with the same split as
+`vps2-cross-fp-safari` (test `s3-wan30`, calibration `s1-lan`). The adapter
+reaches test ROC-AUC 1.000; the untuned base model also reaches 1.000 on this
+session (unlike the original pilot's calibration session, where it was at
+chance), which shows how little this test set discriminates.
+
+`training/fusion_compare.py` joins the two runs on `(experiment_id, flow_id)`
+(24 identical flows) and compares:
+
+| Detector | ROC-AUC | PR-AUC | Latency |
+|---|---|---|---|
+| Logistic regression (tabular) | 1.000 | 1.000 | 0.80 ms/flow |
+| LoRA adapter (0.8B) | 1.000 | 1.000 | ~6.4 s/flow (~1 250x slower) |
+| Rank fusion | 1.000 | 1.000 | sum of both |
+| Probability fusion | 1.000 | 1.000 | sum of both |
+
+Fusion does not beat the best single detector, and the language model costs
+three orders of magnitude more. This repeats the pilot's conclusion on the
+rebuilt dataset: no measurable benefit from the LLM, no measurable benefit
+from fusing it.

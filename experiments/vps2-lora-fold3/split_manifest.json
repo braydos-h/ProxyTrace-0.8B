@@ -1,0 +1,210 @@
+{
+  "features": "datasets/features/vps-v2/flows.parquet",
+  "train_sessions": [
+    "20261220-vps-multi-s2-wan10",
+    "20261220-vps-multi-s4-lossy",
+    "20261220-vps-multi-s5-download",
+    "20261220-vps-multi-s6-more",
+    "20261220-vps-multi-s7-oldver",
+    "20261220-vps-multi-s8-ws",
+    "20261220-vps-wan"
+  ],
+  "calibration_session": "20261220-vps-multi-s1-lan",
+  "test_session": "20261220-vps-multi-s3-wan30",
+  "summary": {
+    "train": {
+      "n": 314,
+      "positives": 100,
+      "negatives": 214,
+      "sessions": [
+        "20261220-vps-multi-s2-wan10",
+        "20261220-vps-multi-s4-lossy",
+        "20261220-vps-multi-s5-download",
+        "20261220-vps-multi-s6-more",
+        "20261220-vps-multi-s7-oldver",
+        "20261220-vps-multi-s8-ws",
+        "20261220-vps-wan"
+      ],
+      "experiments": 14,
+      "by_class": {
+        "https": 152,
+        "reality": 100,
+        "ssh": 32,
+        "websocket": 30
+      },
+      "by_workload": {
+        "download": 8,
+        "html": 12,
+        "mixed-get": 132,
+        "smallget": 100,
+        "ssh-banner": 32,
+        "ws-handshake": 30
+      }
+    },
+    "calibration": {
+      "n": 24,
+      "positives": 12,
+      "negatives": 12,
+      "sessions": [
+        "20261220-vps-multi-s1-lan"
+      ],
+      "experiments": 2,
+      "by_class": {
+        "https": 12,
+        "reality": 12
+      },
+      "by_workload": {
+        "mixed-get": 24
+      }
+    },
+    "test": {
+      "n": 24,
+      "positives": 12,
+      "negatives": 12,
+      "sessions": [
+        "20261220-vps-multi-s3-wan30"
+      ],
+      "experiments": 2,
+      "by_class": {
+        "https": 12,
+        "reality": 12
+      },
+      "by_workload": {
+        "mixed-get": 24
+      }
+    }
+  },
+  "leakage_check": {
+    "session_overlap": [],
+    "experiment_overlap_train_test": [],
+    "experiment_overlap_train_cal": [],
+    "exact_flow_duplicates_train_test": 0,
+    "exact_flow_duplicates_train_cal": 0,
+    "cal_test_workload_overlap": [
+      "mixed-get"
+    ],
+    "test_workloads_absent_from_train": []
+  },
+  "test_flow_ids": [
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-benign-01",
+      "flow_id": 0,
+      "is_proxy": 0
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-benign-01",
+      "flow_id": 1,
+      "is_proxy": 0
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-benign-01",
+      "flow_id": 2,
+      "is_proxy": 0
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-benign-01",
+      "flow_id": 3,
+      "is_proxy": 0
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-benign-01",
+      "flow_id": 4,
+      "is_proxy": 0
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-benign-01",
+      "flow_id": 5,
+      "is_proxy": 0
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-benign-01",
+      "flow_id": 6,
+      "is_proxy": 0
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-benign-01",
+      "flow_id": 7,
+      "is_proxy": 0
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-benign-01",
+      "flow_id": 8,
+      "is_proxy": 0
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-benign-01",
+      "flow_id": 9,
+      "is_proxy": 0
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-benign-01",
+      "flow_id": 10,
+      "is_proxy": 0
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-benign-01",
+      "flow_id": 11,
+      "is_proxy": 0
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-proxy-01",
+      "flow_id": 0,
+      "is_proxy": 1
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-proxy-01",
+      "flow_id": 1,
+      "is_proxy": 1
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-proxy-01",
+      "flow_id": 2,
+      "is_proxy": 1
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-proxy-01",
+      "flow_id": 3,
+      "is_proxy": 1
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-proxy-01",
+      "flow_id": 4,
+      "is_proxy": 1
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-proxy-01",
+      "flow_id": 5,
+      "is_proxy": 1
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-proxy-01",
+      "flow_id": 6,
+      "is_proxy": 1
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-proxy-01",
+      "flow_id": 7,
+      "is_proxy": 1
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-proxy-01",
+      "flow_id": 8,
+      "is_proxy": 1
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-proxy-01",
+      "flow_id": 9,
+      "is_proxy": 1
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-proxy-01",
+      "flow_id": 10,
+      "is_proxy": 1
+    },
+    {
+      "experiment_id": "20261220-vps-multi-s3-wan30-proxy-01",
+      "flow_id": 11,
+      "is_proxy": 1
+    }
+  ]
+}
