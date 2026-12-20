@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://proxytrace.example/schemas/session-manifest.schema.json",
+  "title": "ProxyTrace session manifest",
+  "description": "One manifest per capture session listing its experiments and their hashes.",
+  "type": "object",
+  "required": ["schema_version", "dataset", "session_id", "created_utc", "experiments"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {"type": "string"},
+    "dataset": {"type": "string"},
+    "session_id": {"type": "string", "minLength": 1},
+    "created_utc": {"type": "string", "format": "date-time"},
+    "fingerprint": {"type": "string"},
+    "netem": {"type": "string"},
+    "experiments": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "splits": {
+      "type": "object",
+      "description": "Optional session-level split assignment recorded by the trainer.",
+      "additionalProperties": {"type": "array", "items": {"type": "string"}}
+    }
+  }
+}

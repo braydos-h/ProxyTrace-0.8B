@@ -28,6 +28,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", default="pilot-v1")
     parser.add_argument("--include-smoke", action="store_true")
+    parser.add_argument("--holdout-session", default=None,
+                        help="session reserved for testing; recorded in the manifest split")
+    parser.add_argument("--cal-session", default=None,
+                        help="session reserved for calibration; recorded in the manifest split")
     parser.add_argument("--out", default=None)
     args = parser.parse_args()
 
@@ -105,6 +109,16 @@ def main() -> None:
         "skipped": skipped,
         "notes": "Client-side vantage. Identity fields (IP/port/raw SNI) excluded.",
     }
+    if args.holdout_session or args.cal_session:
+        known = set(counts["sessions"])
+        for name in (args.holdout_session, args.cal_session):
+            if name and name not in known:
+                raise SystemExit(f"split session {name!r} not in the dataset: {sorted(known)}")
+        manifest["split"] = {
+            "scheme": "session",
+            "holdout": [args.holdout_session] if args.holdout_session else [],
+            "calibration": args.cal_session,
+        }
     (ROOT / "datasets" / "manifests" / f"{args.version}.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(json.dumps(counts, indent=2))
     if skipped:

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://proxytrace.example/schemas/flow-record.schema.json",
+  "title": "ProxyTrace flow record",
+  "description": "One JSON object per reconstructed flow (JSONL), metadata only. Identity fields (IPs, ports, raw SNI) are absent by design; client_port/server_port are kept only for orientation bookkeeping and are excluded from model features.",
+  "type": "object",
+  "required": ["flow_id", "proto", "packets", "duration_ms", "bytes_up", "bytes_down", "payload_up", "payload_down", "packets_up", "packets_down", "size_up", "size_down", "size_all", "iat_ms", "bursts", "direction_changes", "early", "tcp", "flags", "tls", "sequence", "handshake_complete", "missing", "experiment_id", "label", "vantage"],
+  "additionalProperties": true,
+  "properties": {
+    "flow_id": {"type": "integer", "minimum": 0},
+    "proto": {"enum": [6, 17]},
+    "client_port": {"type": "integer", "minimum": 0, "maximum": 65535},
+    "server_port": {"type": "integer", "minimum": 0, "maximum": 65535},
+    "packets": {"type": "integer", "minimum": 0},
+    "duration_ms": {"type": "number", "minimum": 0},
+    "bytes_up": {"type": "integer", "minimum": 0},
+    "bytes_down": {"type": "integer", "minimum": 0},
+    "payload_up": {"type": "integer", "minimum": 0},
+    "payload_down": {"type": "integer", "minimum": 0},
+    "packets_up": {"type": "integer", "minimum": 0},
+    "packets_down": {"type": "integer", "minimum": 0},
+    "direction_changes": {"type": "integer", "minimum": 0},
+    "up_down_byte_ratio": {"type": ["number", "null"]},
+    "up_down_pkt_ratio": {"type": ["number", "null"]},
+    "size_up": {"$ref": "#/$defs/stats"},
+    "size_down": {"$ref": "#/$defs/stats"},
+    "size_all": {"$ref": "#/$defs/stats"},
+    "iat_ms": {"$ref": "#/$defs/stats"},
+    "bursts": {
+      "type": "object",
+      "required": ["count", "mean_pkts", "max_pkts", "mean_bytes", "max_bytes", "idle_count", "max_idle_ms"],
+      "additionalProperties": true
+    },
+    "early": {
+      "type": "object",
+      "description": "first10/20/50 packets and first250/1000/3000 ms windows",
+      "additionalProperties": {"type": "object"}
+    },
+    "tcp": {
+      "type": "object",
+      "properties": {
+        "initial_window": {"type": ["integer", "null"]},
+        "server_window": {"type": ["integer", "null"]},
+        "mss": {"type": ["integer", "null"]},
+        "wscale": {"type": ["integer", "null"]},
+        "sack_permitted": {"type": "boolean"},
+        "timestamps": {"type": "boolean"},
+        "syn_rtt_ms": {"type": ["number", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "flags": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "tls": {
+      "type": "object",
+      "properties": {
+        "client_hello_len": {"type": "integer", "minimum": 0},
+        "server_hello_len": {"type": "integer", "minimum": 0},
+        "record_lengths": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "ja3": {"type": "string"},
+        "ja4": {"type": "string"},
+        "parse_error": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "sequence": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "required": ["dir", "size", "dt_ms"],
+        "properties": {
+          "dir": {"enum": [0, 1]},
+          "size": {"type": "integer", "minimum": 0},
+          "dt_ms": {"type": "number", "minimum": 0}
+        }
+      }
+    },
+    "handshake_complete": {"type": "boolean"},
+    "retransmissions": {"type": "integer", "minimum": 0},
+    "missing": {"type": "array", "items": {"type": "string"}},
+    "experiment_id": {"type": "string", "minLength": 1},
+    "label": {"type": "string", "minLength": 1},
+    "vantage": {"enum": ["client", "server"]}
+  },
+  "$defs": {
+    "stats": {
+      "type": "object",
+      "required": ["n", "mean", "std", "min", "max", "q25", "q50", "q75", "q90"],
+      "properties": {
+        "n": {"type": "integer", "minimum": 0},
+        "mean": {"type": ["number", "null"]},
+        "std": {"type": ["number", "null"]},
+        "min": {"type": ["number", "null"]},
+        "max": {"type": ["number", "null"]},
+        "q25": {"type": ["number", "null"]},
+        "q50": {"type": ["number", "null"]},
+        "q75": {"type": ["number", "null"]},
+        "q90": {"type": ["number", "null"]}
+      }
+    }
+  }
+}

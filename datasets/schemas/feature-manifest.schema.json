@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://proxytrace.example/schemas/feature-manifest.schema.json",
+  "title": "ProxyTrace feature manifest",
+  "description": "Written by scripts/build_dataset.py next to the feature table it describes.",
+  "type": "object",
+  "required": ["schema_version", "dataset", "version", "created_utc", "feature_file", "feature_sha256", "jsonl_file", "jsonl_sha256", "counts"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {"type": "string"},
+    "dataset": {"type": "string"},
+    "version": {"type": "string"},
+    "created_utc": {"type": "string", "format": "date-time"},
+    "feature_file": {"type": "string"},
+    "feature_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "jsonl_file": {"type": "string"},
+    "jsonl_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "counts": {
+      "type": "object",
+      "required": ["flows", "experiments", "by_class", "sessions", "proxy_flows", "benign_flows"],
+      "properties": {
+        "flows": {"type": "integer", "minimum": 0},
+        "experiments": {"type": "integer", "minimum": 0},
+        "proxy_flows": {"type": "integer", "minimum": 0},
+        "benign_flows": {"type": "integer", "minimum": 0},
+        "by_class": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "by_session": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "by_fingerprint": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "by_netem": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "by_workload": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "missing_client_hello": {"type": "integer", "minimum": 0},
+        "sessions": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "skipped": {"type": "array"},
+    "notes": {"type": "string"},
+    "split": {
+      "type": "object",
+      "description": "Optional session-level holdout definition (TODO P3.12).",
+      "properties": {
+        "scheme": {"type": "string"},
+        "holdout": {"type": "array", "items": {"type": "string"}},
+        "calibration": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    }
+  }
+}

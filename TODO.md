@@ -51,7 +51,7 @@ Dependencies use task IDs. Completion criteria are testable.
 
 | ID | Task | Depends | Status | Completion criteria |
 |---|---|---|---|---|
-| P3.1 | Implement experiment metadata schema | P2.12 | in-progress | JSON schema + validator |
+| P3.1 | Implement experiment metadata schema | P2.12 | done | JSON schema + validator |
 | P3.2 | Implement capture orchestrator | P2.12 | done | one command per experiment |
 | P3.3 | Implement workload runner (proxy/direct) | P3.2 | done | deterministic URLs/sizes |
 | P3.4 | Collect pilot positives (chrome) | P3.3 | in-progress | ≥100 valid flows |
@@ -62,7 +62,7 @@ Dependencies use task IDs. Completion criteria are testable.
 | P3.9 | Add VPN/QUIC if feasible | P3.3 | done | class or documented blocker |
 | P3.10 | Build manifest, hashes, integrity report | P3.4–P3.9 | done | validator passes |
 | P3.11 | Leakage audit (IP/port/SNI/timestamp) | P3.10 | done | `common.check_leakage` + FINDINGS L004/L005/L006; three confounds found |
-| P3.12 | Session/holdout split definition | P3.10 | todo | manifest split field — split manifests are written per run but not yet in the dataset manifest |
+| P3.12 | Session/holdout split definition | P3.10 | done | manifest split field — split manifests are written per run but not yet in the dataset manifest |
 
 ## P4 — Features
 
@@ -72,7 +72,7 @@ Dependencies use task IDs. Completion criteria are testable.
 | P4.2 | TLS record/ClientHello parser | P4.1 | done | JA3/JA4 on sample |
 | P4.3 | Aggregate + sequence features | P4.2 | done | deterministic output |
 | P4.4 | Early-window features | P4.3 | done | windows tested |
-| P4.5 | Feature schema + validation | P4.3 | todo | JSON schema |
+| P4.5 | Feature schema + validation | P4.3 | done | JSON schema |
 | P4.6 | Leakage-free encoding pipeline | P4.5 | done | train-only fit |
 | P4.7 | Ablation feature groups | P4.5 | done | configs + tests |
 | P4.8 | Baseline feature report | P4.6 | todo | distributions/plots |

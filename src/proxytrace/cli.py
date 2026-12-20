@@ -100,6 +100,27 @@ def cmd_score(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_validate(args: argparse.Namespace) -> int:
+    """Validate a JSON/JSONL artefact against a committed schema."""
+    from proxytrace.schemas import KINDS, SchemaValidationError, validate, validate_jsonl
+
+    if args.kind not in KINDS:
+        raise SystemExit(f"unknown kind {args.kind!r}; expected one of {sorted(KINDS)}")
+    path = Path(args.path)
+    if args.jsonl or path.suffix == ".jsonl":
+        report = validate_jsonl(args.kind, path)
+        print(json.dumps(report, indent=2))
+        return 0 if report["invalid"] == 0 else 1
+    obj = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        validate(args.kind, obj)
+    except SchemaValidationError as exc:
+        print(json.dumps({"kind": exc.kind, "errors": exc.errors}, indent=2), file=sys.stderr)
+        return 1
+    print(f"{args.kind}: valid ({path})")
+    return 0
+
+
 def cmd_version(_: argparse.Namespace) -> int:
     print(f"proxytrace {__version__}")
     return 0
@@ -134,6 +155,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", default=None, help="output CSV (default: <table>.scores.csv)")
     p.add_argument("--threshold", type=float, default=None, help="add a binary prediction column")
     p.set_defaults(func=cmd_score)
+
+    p = sub.add_parser("validate", help="validate a JSON/JSONL artefact against a schema")
+    p.add_argument("--kind", required=True, help="experiment | session-manifest | feature-manifest | flow-record")
+    p.add_argument("--path", required=True, help="JSON file, or JSONL for flow records")
+    p.add_argument("--jsonl", action="store_true", help="force JSONL validation")
+    p.set_defaults(func=cmd_validate)
 
     p = sub.add_parser("version", help="print the package version")
     p.set_defaults(func=cmd_version)
