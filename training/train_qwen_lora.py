@@ -36,8 +36,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "training"))
 
-from proxytrace.features.prompt import BINARY_LABELS, binary_label, prompt_text_binary  # noqa: E402
 import common  # noqa: E402
+
+from proxytrace.features.prompt import BINARY_LABELS, binary_label, prompt_text_binary  # noqa: E402
 
 # LoRA is restricted to the text decoder. The vision tower (`model.visual.*`)
 # and the tied `lm_head` are deliberately excluded.
@@ -161,7 +162,7 @@ def score_dataframe(model, builder: ExampleBuilder, df: pd.DataFrame, device, pa
         chunk = rows[start:start + batch_examples]
         prompts = [builder.prompt_ids(r) for r in chunk]
         seqs, meta = [], []
-        for bi, (row, p_ids) in enumerate(zip(chunk, prompts)):
+        for bi, (_row, p_ids) in enumerate(zip(chunk, prompts, strict=False)):
             for lab in BINARY_LABELS:
                 a_ids = builder.answer_ids[lab]
                 seqs.append(p_ids + a_ids)
@@ -252,7 +253,7 @@ def make_plots(outdir: Path, loss_hist: pd.DataFrame, test_scores: pd.DataFrame,
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from sklearn.metrics import roc_curve, precision_recall_curve
+    from sklearn.metrics import precision_recall_curve, roc_curve
 
     made = []
     pdir = outdir / "plots"
@@ -429,7 +430,7 @@ def main() -> None:
                                     add_generation_prompt=True, enable_thinking=True)
         print("chat template supports enable_thinking:", a != b)
     except TypeError as exc:
-        raise SystemExit(f"tokenizer chat template rejects enable_thinking: {exc}")
+        raise SystemExit(f"tokenizer chat template rejects enable_thinking: {exc}") from exc
     pad_id = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
     builder = ExampleBuilder(tok, args.max_seq, args.max_len, args.prompt_variant)
     print("answer token ids:", {k: v for k, v in builder.answer_ids.items()},
@@ -462,7 +463,7 @@ def main() -> None:
     print(f"prompt tokens={n_p} answer tokens={len(ids)-n_p} total={len(ids)}")
 
     # ---------------- LoRA ----------------
-    from peft import LoraConfig, get_peft_model, PeftModel
+    from peft import LoraConfig, PeftModel, get_peft_model
     if args.adapter:
         model = PeftModel.from_pretrained(model, args.adapter, is_trainable=not args.skip_train)
         print("loaded adapter from", args.adapter)

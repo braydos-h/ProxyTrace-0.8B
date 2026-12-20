@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -18,8 +18,7 @@ import pandas as pd
 from sklearn.isotonic import IsotonicRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.pipeline import Pipeline
-
-from train_baselines import CAT_COLS, ID_COLS, build_preprocessor, make_models, metrics
+from train_baselines import ID_COLS, build_preprocessor, make_models, metrics
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -57,7 +56,7 @@ def main() -> None:
         drop |= {c for c in df.columns if "iat_ms" in c or c == "tcp_syn_rtt_ms"}
     available = [m for m in args.models.split(",") if m in make_models()]
 
-    outdir = Path(args.out) if args.out else ROOT / "experiments" / f"loocv-{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')}"
+    outdir = Path(args.out) if args.out else ROOT / "experiments" / f"loocv-{datetime.now(UTC).strftime('%Y%m%d-%H%M%S')}"
     outdir.mkdir(parents=True, exist_ok=True)
 
     all_preds = []
@@ -106,7 +105,7 @@ def main() -> None:
         all_preds.append(pred)
 
     pooled = pd.concat(all_preds, ignore_index=True) if all_preds else pd.DataFrame()
-    results = {"created_utc": datetime.now(timezone.utc).isoformat(), "feature_group": args.feature_group,
+    results = {"created_utc": datetime.now(UTC).isoformat(), "feature_group": args.feature_group,
                "drop_rtt": args.drop_rtt, "folds": folds, "models": {}, "counts": {"n": int(len(pooled))}}
     for name in available:
         if f"p_{name}" not in pooled:

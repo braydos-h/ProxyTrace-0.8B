@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "proxytrace"
-version = "0.2.0"
+version = "0.4.0"
 description = "Passive encrypted-proxy traffic research and calibrated System 1 classification"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -54,8 +54,17 @@ where = ["src"]
 [tool.ruff]
 line-length = 110
 target-version = "py311"
+
+[tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
 ignore = ["E501"]
+
+# The TLS parser and the Qwen training loops use the `pos += 2; x = ...`
+# idiom deliberately; splitting every line hurts readability there.
+[tool.ruff.lint.per-file-ignores]
+"src/proxytrace/features/tls.py" = ["E702"]
+"training/train_qwen_lora.py" = ["E702"]
+"training/train_qwen_head.py" = ["E702"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

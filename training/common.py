@@ -11,8 +11,8 @@ import platform
 import resource
 import subprocess
 import sys
-from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -144,7 +144,7 @@ def expected_calibration_error(y: np.ndarray, p: np.ndarray, bins: int = 10) -> 
         return None  # too few samples for a binned estimate
     edges = np.linspace(0.0, 1.0, bins + 1)
     total = 0.0
-    for lo, hi in zip(edges[:-1], edges[1:]):
+    for lo, hi in zip(edges[:-1], edges[1:], strict=False):
         mask = (p >= lo) & (p < hi if hi < 1.0 else p <= hi)
         if not mask.any():
             continue
@@ -320,7 +320,7 @@ def apply_calibrator(cal, p: np.ndarray) -> np.ndarray:
 def environment_info() -> dict:
     import torch
     info = {
-        "created_utc": datetime.now(timezone.utc).isoformat(),
+        "created_utc": datetime.now(UTC).isoformat(),
         "python": sys.version.split()[0],
         "platform": platform.platform(),
         "processor": platform.processor(),

@@ -3,6 +3,36 @@
 All notable changes to this project are documented here. The format follows
 Keep a Changelog; the project uses semantic versioning for research releases.
 
+## [0.4.0] — 2026-12-20
+
+### Added
+
+- `src/proxytrace/cli.py`: the offline CLI promised by the README and
+  `pyproject.toml` entry point. Subcommands: `extract` (pcap -> per-flow
+  JSONL), `prompt` (flow cards), `stats` (JSONL summary) and `score` (apply a
+  saved tabular pipeline to a feature table). Passive and file-based only.
+- `tests/`: 28 unit and integration tests over synthetic pcaps and TLS
+  handshakes (pcap/flow reconstruction, ClientHello/JA3/JA4 parsing, feature
+  extraction, prompt variants, CLI round-trip, splits/leakage/calibration).
+  No captured traffic is required or stored.
+- `.github/workflows/ci.yml`: ruff + pytest on Python 3.11 and 3.12.
+- `docs/MODEL_CARD.md`: model card and pilot-dataset datasheet.
+- `docs/REPRODUCTION.md`: environment, tests, dataset rebuild, baseline, LoRA
+  and offline-scoring commands.
+- `space/`: the static Hugging Face Space project page, published at
+  <https://huggingface.co/spaces/braydos/proxytrace>. It presents the method,
+  measured results, an explorer over the committed held-out predictions,
+  the confound registry and reproduction commands.
+- `training/baseline_fold.py --save-model NAME` persists a fitted pipeline and
+  its feature list so the CLI can score new tables.
+
+### Changed
+
+- `TODO.md` statuses reconciled with committed evidence (2026-12-20).
+- `pyproject.toml` version aligned with the changelog (0.3.0 -> 0.4.0) and the
+  ruff configuration moved to `[tool.ruff.lint]`.
+- Lint cleanup across `src/`, `training/`, `tests/` and `scripts/`.
+
 ## [0.3.0] — 2026-12-06
 
 ### Added

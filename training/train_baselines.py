@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -41,7 +41,7 @@ CAT_COLS = ["tls_tls_version", "tls_alpn", "tls_server_alpn", "tls_server_cipher
 def ece(y_true: np.ndarray, p: np.ndarray, bins: int = 15) -> float:
     edges = np.linspace(0.0, 1.0, bins + 1)
     total = 0.0
-    for lo, hi in zip(edges[:-1], edges[1:]):
+    for lo, hi in zip(edges[:-1], edges[1:], strict=False):
         mask = (p >= lo) & (p < hi if hi < 1 else p <= hi)
         if mask.sum() == 0:
             continue
@@ -173,10 +173,10 @@ def main() -> None:
     X_cal = cal.drop(columns=[c for c in drop if c in cal.columns]) if len(cal) else cal
     X_test = test.drop(columns=[c for c in drop if c in test.columns])
 
-    outdir = Path(args.out) if args.out else ROOT / "experiments" / f"baselines-{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')}"
+    outdir = Path(args.out) if args.out else ROOT / "experiments" / f"baselines-{datetime.now(UTC).strftime('%Y%m%d-%H%M%S')}"
     outdir.mkdir(parents=True, exist_ok=True)
     results = {
-        "created_utc": datetime.now(timezone.utc).isoformat(),
+        "created_utc": datetime.now(UTC).isoformat(),
         "features": str(args.features),
         "split": {"train": train_sessions, "calibration": cal_session, "test": test_session},
         "counts": {

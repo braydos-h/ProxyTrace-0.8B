@@ -6,7 +6,7 @@ import argparse
 import hashlib
 import json
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pandas as pd
@@ -96,7 +96,7 @@ def main() -> None:
         "schema_version": "features-v1",
         "dataset": "proxytrace-pilot",
         "version": args.version,
-        "created_utc": datetime.now(timezone.utc).isoformat(),
+        "created_utc": datetime.now(UTC).isoformat(),
         "feature_file": parquet.name,
         "feature_sha256": sha256(parquet),
         "jsonl_file": jsonl.name,

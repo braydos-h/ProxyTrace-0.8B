@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" data-type="software" data-radius="sharp" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProxyTrace — passive proxy-traffic research</title>
+<meta name="description" content="A reproducible research platform for detecting Xray VLESS + REALITY + XTLS Vision traffic from passive network metadata, and for measuring how far a 0.8B language model gets as a calibrated classifier.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta property="og:title" content="ProxyTrace">
+<meta property="og:description" content="Passive encrypted-proxy traffic research and calibrated System 1 classification.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0b0d'/%3E%3Cpath d='M6 22 L14 10 L18 18 L26 8' stroke='%23f5b942' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0a0b0d;
+    --surface: #101215;
+    --surface-2: #15181c;
+    --line: #23272d;
+    --line-strong: #333941;
+    --ink: #eceef1;
+    --muted: #9aa1aa;
+    --faint: #6b727b;
+    --accent: #f5b942;
+    --accent-ink: #0a0b0d;
+    --mint: #6ee7b7;
+    --rose: #f2777a;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --wrap: 1180px;
+    --pad: clamp(20px, 4vw, 56px);
+    --h: clamp(36px, 5vw, 64px);
+    --display: clamp(44px, 7.2vw, 104px);
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: inherit; }
+  .wrap { width: min(100% - 2 * var(--pad), var(--wrap)); margin-inline: auto; }
+  .skip {
+    position: absolute; left: 12px; top: -60px; z-index: 100;
+    background: var(--accent); color: var(--accent-ink);
+    padding: 10px 16px; font-weight: 600; text-decoration: none;
+  }
+  .skip:focus { top: 12px; }
+
+  /* ---------- nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  .nav-in {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; gap: 24px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 700; letter-spacing: -0.02em; text-decoration: none; font-size: 17px;
+  }
+  .brand svg { display: block; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 14px;
+    transition: color .18s var(--ease);
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a.ext {
+    color: var(--ink); border: 1px solid var(--line-strong);
+    padding: 7px 12px; display: inline-flex; align-items: center; gap: 8px;
+    transition: border-color .18s var(--ease), transform .18s var(--ease);
+  }
+  .nav-links a.ext:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .menu-btn { display: none; }
+  @media (max-width: 860px) {
+    .nav-links { gap: 18px; }
+    .nav-links a:not(.ext) { display: none; }
+  }
+
+  /* ---------- sections ---------- */
+  section { position: relative; border-bottom: 1px solid var(--line); }
+  .sec-pad { padding-block: clamp(64px, 9vh, 110px); }
+  .inner { min-height: min(78vh, 820px); display: flex; flex-direction: column; justify-content: center; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--accent);
+    display: flex; align-items: center; gap: 10px; margin: 0 0 20px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--accent); display: inline-block; }
+  h2 {
+    font-size: var(--h); line-height: 1.05; letter-spacing: -0.035em;
+    margin: 0 0 18px; font-weight: 650; max-width: 20ch;
+  }
+  .lede { color: var(--muted); font-size: clamp(17px, 1.6vw, 20px); max-width: 68ch; margin: 0; }
+  .mono { font-family: var(--mono); }
+
+  /* ---------- hero ---------- */
+  .hero { border-bottom: 1px solid var(--line); overflow: hidden; }
+  .hero-in {
+    min-height: calc(100svh - 64px);
+    display: flex; flex-direction: column; justify-content: center;
+    padding-block: clamp(48px, 8vh, 96px);
+    position: relative;
+  }
+  .hero .grid-bg {
+    position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 88px 88px;
+    mask-image: radial-gradient(ellipse 80% 60% at 70% 30%, #000 10%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 70% 30%, #000 10%, transparent 70%);
+  }
+  .hero .glow {
+    position: absolute; right: -10%; top: 8%; width: 52vw; height: 52vw;
+    background: radial-gradient(circle, rgba(245,185,66,.13), transparent 62%);
+    pointer-events: none;
+  }
+  .status {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .06em;
+    color: var(--muted); border: 1px solid var(--line-strong);
+    padding: 6px 12px; width: fit-content; margin-bottom: 30px;
+    text-transform: uppercase;
+  }
+  .status .dot {
+    width: 7px; height: 7px; background: var(--mint); border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(110,231,183,.15);
+  }
+  h1 {
+    font-size: var(--display); line-height: .98; letter-spacing: -0.045em;
+    margin: 0 0 26px; font-weight: 650; max-width: 15ch;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero .lede { max-width: 60ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 13px 22px; text-decoration: none; font-weight: 600; font-size: 15px;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform .16s var(--ease), background .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease);
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: #ffca63; transform: translateY(-1px); }
+  .btn-ghost { border-color: var(--line-strong); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+  .hero-foot {
+    display: flex; flex-wrap: wrap; gap: 10px 34px;
+    margin-top: clamp(40px, 7vh, 70px);
+    padding-top: 22px; border-top: 1px solid var(--line);
+    font-family: var(--mono); font-size: 12.5px; color: var(--faint);
+  }
+  .hero-foot b { color: var(--ink); font-weight: 500; }
+
+  /* entrance */
+  [data-enter] { animation: enter .8s var(--ease) both; }
+  [data-enter="2"] { animation-delay: .08s; }
+  [data-enter="3"] { animation-delay: .16s; }
+  [data-enter="4"] { animation-delay: .24s; }
+  [data-enter="5"] { animation-delay: .32s; }
+  @keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    [data-enter] { animation: none; }
+    * { transition-duration: .01ms !important; }
+  }
+
+  /* ---------- pipeline ---------- */
+  .pipeline {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    border: 1px solid var(--line); margin-top: clamp(36px, 5vh, 56px);
+    background: var(--surface);
+  }
+  .step {
+    padding: 26px 22px 30px; border-right: 1px solid var(--line);
+    position: relative; transition: background .2s var(--ease);
+  }
+  .step:last-child { border-right: 0; }
+  .step:hover { background: var(--surface-2); }
+  .step .n {
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    letter-spacing: .1em; display: block; margin-bottom: 34px;
+  }
+  .step h3 { margin: 0 0 8px; font-size: 16px; letter-spacing: -0.01em; font-weight: 600; }
+  .step p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .step::after {
+    content: "→"; position: absolute; right: -9px; top: 24px; z-index: 2;
+    color: var(--faint); background: var(--surface); font-size: 13px;
+    width: 18px; text-align: center;
+  }
+  .step:last-child::after { display: none; }
+  @media (max-width: 980px) {
+    .pipeline { grid-template-columns: repeat(2, 1fr); }
+    .step { border-bottom: 1px solid var(--line); }
+    .step:nth-child(2n) { border-right: 0; }
+    .step::after { display: none; }
+  }
+  @media (max-width: 560px) { .pipeline { grid-template-columns: 1fr; } .step { border-right: 0; } }
+
+  /* ---------- stats ---------- */
+  .stat-row {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+    margin-top: clamp(36px, 5vh, 56px);
+  }
+  .stat {
+    padding: 28px 24px 30px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: var(--surface); transition: background .2s var(--ease);
+  }
+  .stat:hover { background: var(--surface-2); }
+  .stat .v {
+    font-family: var(--mono); font-size: clamp(30px, 3.4vw, 44px);
+    letter-spacing: -0.03em; line-height: 1; color: var(--ink); display: block;
+  }
+  .stat .v small { font-size: .45em; color: var(--muted); letter-spacing: 0; }
+  .stat .k { display: block; margin-top: 12px; color: var(--muted); font-size: 13.5px; }
+  .stat.warn .v { color: var(--accent); }
+  .stat.ok .v { color: var(--mint); }
+  @media (max-width: 900px) { .stat-row { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .stat-row { grid-template-columns: 1fr; } }
+
+  /* ---------- table ---------- */
+  .table-wrap { margin-top: clamp(30px, 4vh, 44px); overflow-x: auto; border: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+  caption { text-align: left; padding: 14px 18px; color: var(--faint); font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid var(--line); }
+  th, td { text-align: left; padding: 13px 18px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 500; color: var(--muted); font-size: 12px; font-family: var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+  td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: var(--surface); }
+  td .tag {
+    font-family: var(--mono); font-size: 11.5px; padding: 2px 8px;
+    border: 1px solid var(--line-strong); color: var(--muted); white-space: nowrap;
+  }
+  td .tag.accent { color: var(--accent); border-color: rgba(245,185,66,.4); }
+  .table-note { color: var(--faint); font-size: 13px; margin: 14px 0 0; max-width: 80ch; }
+
+  /* ---------- explorer ---------- */
+  .explorer {
+    margin-top: clamp(30px, 4vh, 44px);
+    border: 1px solid var(--line); background: var(--surface);
+  }
+  .exp-head {
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+    padding: 16px 18px; border-bottom: 1px solid var(--line);
+  }
+  .seg { display: inline-flex; border: 1px solid var(--line-strong); flex-wrap: wrap; }
+  .seg button {
+    appearance: none; background: transparent; color: var(--muted); border: 0;
+    border-right: 1px solid var(--line-strong);
+    font: 500 12.5px/1 var(--mono); padding: 9px 13px; cursor: pointer;
+    transition: background .16s var(--ease), color .16s var(--ease);
+  }
+  .seg button:last-child { border-right: 0; }
+  .seg button:hover { color: var(--ink); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .exp-meta { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  .rows { padding: 6px 18px 14px; }
+  .row {
+    display: grid; grid-template-columns: 150px 1fr 88px;
+    align-items: center; gap: 16px;
+    padding: 10px 0; border-bottom: 1px solid var(--line);
+  }
+  .row:last-child { border-bottom: 0; }
+  .row .who { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .row .who .cls { color: var(--ink); font-family: var(--mono); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .who .truth {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase;
+    color: var(--faint); white-space: nowrap;
+  }
+  .bar { height: 8px; background: #1c2026; position: relative; overflow: hidden; }
+  .bar span {
+    position: absolute; inset: 0 auto 0 0; width: 0;
+    background: var(--mint); transition: width .5s var(--ease);
+  }
+  .row[data-truth="1"] .bar span { background: var(--accent); }
+  .row .score { font-family: var(--mono); font-size: 12.5px; text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .exp-foot {
+    display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between;
+    padding: 12px 18px; border-top: 1px solid var(--line);
+    font-family: var(--mono); font-size: 11.5px; color: var(--faint);
+  }
+  .legend { display: inline-flex; gap: 16px; flex-wrap: wrap; }
+  .legend i { font-style: normal; display: inline-flex; align-items: center; gap: 6px; }
+  .legend i::before { content: ""; width: 9px; height: 9px; background: var(--mint); display: inline-block; }
+  .legend i.proxy::before { background: var(--accent); }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 1fr 70px; }
+    .row .who { grid-column: 1 / -1; }
+  }
+
+  /* ---------- findings ---------- */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); margin-top: clamp(36px, 5vh, 56px); }
+  .card {
+    padding: 28px 24px 32px; background: var(--surface);
+    border-right: 1px solid var(--line);
+    transition: background .2s var(--ease), transform .2s var(--ease);
+  }
+  .card:last-child { border-right: 0; }
+  .card:hover { background: var(--surface-2); }
+  .card .id { font-family: var(--mono); font-size: 11.5px; color: var(--accent); letter-spacing: .1em; }
+  .card h3 { font-size: 17px; margin: 12px 0 8px; letter-spacing: -0.01em; font-weight: 600; }
+  .card p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+  @media (max-width: 880px) { .cards { grid-template-columns: 1fr; } .card { border-right: 0; border-bottom: 1px solid var(--line); } .card:last-child { border-bottom: 0; } }
+
+  .shortcut {
+    border: 1px solid var(--line); border-left: 2px solid var(--accent);
+    background: var(--surface); padding: 26px 26px 28px; margin-top: 22px;
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; align-items: center;
+  }
+  .shortcut h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -0.015em; }
+  .shortcut p { margin: 0; color: var(--muted); font-size: 14px; max-width: 56ch; }
+  .shortcut .fig { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+  .shortcut .fig .big { display: block; font-size: clamp(34px, 4vw, 52px); color: var(--accent); letter-spacing: -0.03em; line-height: 1.1; }
+  @media (max-width: 760px) { .shortcut { grid-template-columns: 1fr; } }
+
+  /* ---------- limits ---------- */
+  .limits { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: clamp(30px, 4vh, 44px); }
+  .limits ul { list-style: none; margin: 0; padding: 0; }
+  .limits li {
+    display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line);
+    color: var(--muted); font-size: 14.5px;
+  }
+  .limits li::before { content: "—"; color: var(--faint); flex: none; font-family: var(--mono); }
+  @media (max-width: 760px) { .limits { grid-template-columns: 1fr; } }
+
+  /* ---------- reproduce ---------- */
+  .code-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: clamp(30px, 4vh, 44px); }
+  .code-card { border: 1px solid var(--line); background: var(--surface); min-width: 0; }
+  .code-card header {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 11px 16px; border-bottom: 1px solid var(--line);
+    font-family: var(--mono); font-size: 11.5px; color: var(--muted); letter-spacing: .05em;
+  }
+  .code-card header span { color: var(--accent); }
+  pre { margin: 0; padding: 16px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.65; color: #c9ced6; }
+  pre .c { color: var(--faint); }
+  pre .f { color: var(--accent); }
+  .code-note { color: var(--faint); font-size: 13px; margin: 16px 0 0; max-width: 80ch; }
+  @media (max-width: 860px) { .code-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- footer ---------- */
+  footer { padding-block: 48px 40px; }
+  .foot-top { display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; align-items: flex-start; }
+  .foot-brand { max-width: 42ch; }
+  .foot-brand p { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 34px; }
+  .foot-col h4 { margin: 0 0 12px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); font-weight: 500; }
+  .foot-col a { display: block; color: var(--muted); text-decoration: none; font-size: 14px; padding: 4px 0; }
+  .foot-col a:hover { color: var(--accent); }
+  .foot-bottom {
+    margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between;
+    color: var(--faint); font-family: var(--mono); font-size: 11.5px;
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="ProxyTrace home">
+      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" fill="#0a0b0d" stroke="#333941"/>
+        <path d="M5 23 L13 9 L18 19 L27 7" stroke="#f5b942" stroke-width="2.5" fill="none"/>
+        <circle cx="13" cy="9" r="2.4" fill="#f5b942"/>
+        <circle cx="18" cy="19" r="2.4" fill="#f5b942"/>
+      </svg>
+      ProxyTrace
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#pipeline">Method</a>
+      <a href="#results">Results</a>
+      <a href="#explorer">Predictions</a>
+      <a href="#findings">Findings</a>
+      <a href="#limits">Limits</a>
+      <a class="ext" href="https://github.com/braydos-h/ProxyTrace-0.8B" target="_blank" rel="noopener">
+        GitHub
+        <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 L9 3 M4 3 h5 v5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-in">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="glow" aria-hidden="true"></div>
+      <p class="status" data-enter="1"><span class="dot" aria-hidden="true"></span> Active research · results preliminary · v0.3.0</p>
+      <h1 id="hero-title" data-enter="2">What is left of a <em>proxy</em> when the payload is gone?</h1>
+      <p class="lede" data-enter="3">
+        ProxyTrace is a reproducible testbed that runs a real Xray VLESS + REALITY + XTLS Vision
+        server, captures ground-truth traffic from both vantages, and measures what passive
+        metadata still reveals. It also asks how far a 0.8B language model gets as a calibrated
+        System 1 classifier.
+      </p>
+      <div class="hero-actions" data-enter="4">
+        <a class="btn btn-primary" href="#results">Read the measured results</a>
+        <a class="btn btn-ghost" href="https://github.com/braydos-h/ProxyTrace-0.8B" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+      <div class="hero-foot" data-enter="5">
+        <span><b>138</b> lab flows</span>
+        <span><b>10</b> capture sessions</span>
+        <span><b>3</b> held-out folds</span>
+        <span><b>5.41M</b> LoRA params · <b>0.63%</b></span>
+        <span><b>CPU</b>-only training</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIPELINE -->
+  <section id="pipeline" aria-labelledby="pipeline-title">
+    <div class="wrap sec-pad">
+      <div class="inner">
+        <p class="eyebrow">Method</p>
+        <h2 id="pipeline-title">Packets in, calibrated decisions out</h2>
+        <p class="lede">
+          Nothing is decrypted and no keys are used. The pipeline reads only what a passive
+          vantage point can see, then removes identity fields before anything reaches a model.
+        </p>
+        <ol class="pipeline" aria-label="Pipeline stages">
+          <li class="step">
+            <span class="n">01 / CAPTURE</span>
+            <h3>Isolated testbed</h3>
+            <p>Xray REALITY server on pc1, client in a network namespace on pc2, tcpdump at both ends. Netem adds latency, jitter and loss.</p>
+          </li>
+          <li class="step">
+            <span class="n">02 / FLOWS</span>
+            <h3>Reconstruct</h3>
+            <p>Bidirectional TCP/UDP flows from the pcap, oriented by SYN or a client hint. DNS and control traffic dropped.</p>
+          </li>
+          <li class="step">
+            <span class="n">03 / FEATURES</span>
+            <h3>Metadata only</h3>
+            <p>Packet sizes and directions, timing, bursts, TCP options, cleartext TLS ClientHello/ServerHello, JA3/JA4.</p>
+          </li>
+          <li class="step">
+            <span class="n">04 / MODELS</span>
+            <h3>Baselines + Qwen</h3>
+            <p>Logistic regression, forests, boosted trees, an MLP and a LoRA-fine-tuned Qwen3.5-0.8B on the same session folds.</p>
+          </li>
+          <li class="step">
+            <span class="n">05 / EVALUATE</span>
+            <h3>Base-rate aware</h3>
+            <p>ROC-AUC, PR-AUC, calibration, cluster bootstrap over captures, leakage checks and cross-session holdouts.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" aria-labelledby="results-title">
+    <div class="wrap sec-pad">
+      <div class="inner">
+        <p class="eyebrow">Results</p>
+        <h2 id="results-title">Every model saturates. That is the finding.</h2>
+        <p class="lede">
+          On this pilot dataset a depth-1 decision stump matches the language model on all three
+          held-out folds, at roughly two to three thousand times lower latency. The interesting
+          question is not who wins; it is why the test sessions are too easy.
+        </p>
+        <div class="stat-row">
+          <div class="stat ok">
+            <span class="v">1.000</span>
+            <span class="k">Held-out ROC-AUC, LoRA adapter, all 3 folds</span>
+          </div>
+          <div class="stat">
+            <span class="v">0.615</span>
+            <span class="k">Untuned base model on the calibration session (chance)</span>
+          </div>
+          <div class="stat warn">
+            <span class="v">~2&thinsp;000–3&thinsp;000<small>&times;</small></span>
+            <span class="k">Latency cost of the adapter vs a tabular model</span>
+          </div>
+          <div class="stat warn">
+            <span class="v">4 / 5</span>
+            <span class="k">Adapters that learned “no TLS handshake ⇒ proxy”</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>Held-out session per fold · adapter vs untuned base model</caption>
+            <thead>
+              <tr>
+                <th scope="col">Fold</th>
+                <th scope="col">Test session</th>
+                <th class="num" scope="col">Adapter AUC</th>
+                <th class="num" scope="col">Base AUC</th>
+                <th class="num" scope="col">Test flows</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><span class="tag">matched-chrome</span></td><td class="num">1.000</td><td class="num">0.900</td><td class="num">11</td></tr>
+              <tr><td>2</td><td><span class="tag">matched-download</span></td><td class="num">1.000</td><td class="num">0.600</td><td class="num">8</td></tr>
+              <tr><td>3</td><td><span class="tag">chrome-wan10</span></td><td class="num">1.000</td><td class="num">0.875</td><td class="num">10</td></tr>
+              <tr><td>3</td><td><span class="tag accent">chrome-wan10 · timing fields restored</span></td><td class="num">1.000</td><td class="num">0.333</td><td class="num">10</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          Calibration session is <span class="mono">chrome-lan</span> in every fold. The adapter is never
+          evaluated on a session it trained on; leakage checks report zero session, experiment and
+          duplicate-flow overlap.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLORER -->
+  <section id="explorer" aria-labelledby="explorer-title">
+    <div class="wrap sec-pad">
+      <div class="inner">
+        <p class="eyebrow">Predictions</p>
+        <h2 id="explorer-title">What the model said about each held-out flow</h2>
+        <p class="lede">
+          Every flow the adapter scored in its held-out session, as committed under
+          <span class="mono">experiments/</span>. Select a run; the bar is P(proxy) after full
+          label-sequence scoring.
+        </p>
+        <div class="explorer" role="region" aria-label="Held-out prediction explorer">
+          <div class="exp-head">
+            <div class="seg" role="group" aria-label="Select a run" id="run-seg"></div>
+            <span class="exp-meta" id="run-meta"></span>
+          </div>
+          <div class="rows" id="run-rows"></div>
+          <div class="exp-foot">
+            <span class="legend"><i>benign</i><i class="proxy">proxy</i></span>
+            <span>bars: P(proxy) · threshold from calibration session</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINDINGS -->
+  <section id="findings" aria-labelledby="findings-title">
+    <div class="wrap sec-pad">
+      <div class="inner">
+        <p class="eyebrow">Findings</p>
+        <h2 id="findings-title">The laboratory leaks, and the registry records it</h2>
+        <p class="lede">
+          Each confound was found by an analysis that could have failed to find it, then written
+          down with its evidence and a reproduction pointer.
+        </p>
+        <div class="cards">
+          <article class="card">
+            <span class="id">L004 · CONFIRMED</span>
+            <h3>SYN RTT is topology, not the proxy</h3>
+            <p>Median TCP SYN RTT is 0.63&nbsp;ms for proxied flows, because the server sits on the same LAN, versus 20–300&nbsp;ms direct. Excluded from the prompt and baselines.</p>
+          </article>
+          <article class="card">
+            <span class="id">L005 · CONFIRMED</span>
+            <h3>“Matched” sessions are not client-matched</h3>
+            <p>Benign flows came from a Go uTLS client and curl while proxy flows came from curl through SOCKS. Fold 1 can separate the client rather than the proxy.</p>
+          </article>
+          <article class="card">
+            <span class="id">L006 · CONFIRMED</span>
+            <h3>REALITY shares a JA4 with its client</h3>
+            <p>The proxy and the uTLS client present the same fingerprint, so JA4 alone cannot separate them in this setup.</p>
+          </article>
+        </div>
+        <div class="shortcut">
+          <div>
+            <h3>The learned rule is a shortcut</h3>
+            <p>
+              No training split contains a single benign flow without a TLS ClientHello: SSH and QUIC
+              live only in the calibration session. In four of five adapters the model therefore flags
+              every held-out SSH and QUIC flow as proxy. One adapter, trained identically, does not.
+            </p>
+          </div>
+          <div class="fig" aria-label="Mean proxy probability on held-out SSH and QUIC flows">
+            fold 1 <span class="big">0.877</span>
+            fold 1 corrected · 0.970 &nbsp;/&nbsp; fold 2 · 0.00002 &nbsp;/&nbsp; fold 3 · 0.996
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIMITS -->
+  <section id="limits" aria-labelledby="limits-title">
+    <div class="wrap sec-pad">
+      <div class="inner">
+        <p class="eyebrow">Limitations</p>
+        <h2 id="limits-title">What this cannot support yet</h2>
+        <p class="lede">
+          The honest reading of the pilot: the pipeline works and the task is learnable, but the
+          evidence cannot yet distinguish a good detector from a lucky one.
+        </p>
+        <div class="limits">
+          <ul>
+            <li>138 flows in 10 sessions; no fold has more than 11 test flows.</li>
+            <li>Bootstrap CIs are degenerate (1.000–1.000), not precise.</li>
+            <li>Adapter scores are saturated; the FPR-1% threshold is arbitrary.</li>
+            <li>No non-TLS benign traffic in any training split.</li>
+          </ul>
+          <ul>
+            <li>One proxy implementation (Xray REALITY + Vision), one LAN, no VPN class.</li>
+            <li>Single seed per fold; no seed-variance estimate.</li>
+            <li>Test-session ECE not computable; Brier is dominated by saturation.</li>
+            <li>Public VPS context (SNI–IP consistency, ASN reputation) unavailable in this lab.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPRODUCE -->
+  <section id="reproduce" aria-labelledby="reproduce-title">
+    <div class="wrap sec-pad">
+      <div class="inner">
+        <p class="eyebrow">Reproduce</p>
+        <h2 id="reproduce-title">Every number has a command behind it</h2>
+        <p class="lede">
+          Manifests carry per-capture hashes and raw pcaps stay out of the repository by design.
+          Experiment outputs are committed as JSON/CSV next to the code that produced them.
+        </p>
+        <div class="code-grid">
+          <div class="code-card">
+            <header><span>setup</span><span>python ≥ 3.11</span></header>
+<pre><code>python3 -m venv .venv
+.venv/bin/pip install -e '.[dev]'
+
+<span class="c"># lint + tests (synthetic pcaps, no captures needed)</span>
+.venv/bin/ruff check src training tests scripts
+.venv/bin/pytest -q</code></pre>
+          </div>
+          <div class="code-card">
+            <header><span>offline CLI</span><span>passive, file-based</span></header>
+<pre><code><span class="f">proxytrace</span> extract --pcap sample.pcap --out flows.jsonl
+<span class="f">proxytrace</span> prompt  --flows flows.jsonl --variant no_timing
+<span class="f">proxytrace</span> stats   --flows flows.jsonl
+<span class="f">proxytrace</span> score   --model run/model.joblib \
+    --table flows.parquet --threshold 0.5</code></pre>
+          </div>
+          <div class="code-card">
+            <header><span>one LoRA fold</span><span>CPU · ~24 min</span></header>
+<pre><code>.venv/bin/python training/train_qwen_lora.py \
+  --test-session matched-chrome --cal-session chrome-lan \
+  --epochs 4 --max-steps 80 --lr 1e-4 --r 8 --seed 0 \
+  --prompt-variant no_timing --eval-train --eval-batch 4 \
+  --out experiments/lora-fold1-matched-chrome</code></pre>
+          </div>
+          <div class="code-card">
+            <header><span>identical fold, tabular baselines</span><span>sklearn</span></header>
+<pre><code>.venv/bin/python training/baseline_fold.py \
+  --test-session matched-chrome --cal-session chrome-lan \
+  --feature-group shape --drop-rtt \
+  --save-model logreg \
+  --out experiments/baseline-fold1-shape-nortt</code></pre>
+          </div>
+        </div>
+        <p class="code-note">
+          The full sequence is <span class="mono">docs/REPRODUCTION.md</span>; measured numbers live in
+          <span class="mono">docs/RESULTS.md</span>; the model card and datasheet in
+          <span class="mono">docs/MODEL_CARD.md</span>.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top">
+          <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" fill="#0a0b0d" stroke="#333941"/>
+            <path d="M5 23 L13 9 L18 19 L27 7" stroke="#f5b942" stroke-width="2.5" fill="none"/>
+          </svg>
+          ProxyTrace
+        </a>
+        <p>Authorised-network measurement research. Passive by default; no payload decryption, no key access, no third-party user traffic.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Project</h4>
+          <a href="https://github.com/braydos-h/ProxyTrace-0.8B" target="_blank" rel="noopener">GitHub repository</a>
+          <a href="https://github.com/braydos-h/ProxyTrace-0.8B/blob/main/docs/RESULTS.md" target="_blank" rel="noopener">Results</a>
+          <a href="https://github.com/braydos-h/ProxyTrace-0.8B/blob/main/docs/RESEARCH_PAPER.md" target="_blank" rel="noopener">Research paper</a>
+        </div>
+        <div class="foot-col">
+          <h4>Reference</h4>
+          <a href="https://github.com/braydos-h/ProxyTrace-0.8B/blob/main/docs/FINDINGS.md" target="_blank" rel="noopener">Findings registry</a>
+          <a href="https://github.com/braydos-h/ProxyTrace-0.8B/blob/main/docs/MODEL_CARD.md" target="_blank" rel="noopener">Model card</a>
+          <a href="https://github.com/braydos-h/ProxyTrace-0.8B/blob/main/SECURITY.md" target="_blank" rel="noopener">Security &amp; ethics</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Apache-2.0 · research artefact, not a production censorship system</span>
+      <span>Built on owned laboratory hardware · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  const data = window.PREDICTIONS;
+  if (!data) return;
+  const seg = document.getElementById('run-seg');
+  const rowsEl = document.getElementById('run-rows');
+  const metaEl = document.getElementById('run-meta');
+  let current = data.runs[0].id;
+
+  function render() {
+    const run = data.runs.find(r => r.id === current);
+    seg.querySelectorAll('button').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.id === current)));
+    metaEl.textContent = run.variant === 'full'
+      ? 'prompt variant: full (timing fields)'
+      : 'prompt variant: no_timing';
+    rowsEl.innerHTML = '';
+    run.rows.forEach(function (row) {
+      const el = document.createElement('div');
+      el.className = 'row';
+      el.dataset.truth = row.proxy;
+      const pct = Math.max(0.4, Math.min(100, row.p * 100));
+      el.innerHTML =
+        '<span class="who"><span class="cls"></span>' +
+        '<span class="truth">' + (row.proxy ? 'proxy' : 'benign') + '</span></span>' +
+        '<span class="bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' +
+        '<span class="score"></span>';
+      el.querySelector('.cls').textContent = row.cls + ' · ' + row.workload;
+      el.querySelector('.score').textContent = row.p.toFixed(5);
+      rowsEl.appendChild(el);
+    });
+  }
+
+  data.runs.forEach(function (run) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = run.id === 'fold3t' ? 'fold 3 + timing' : run.id.replace('fold', 'fold ');
+    b.dataset.id = run.id;
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () { current = run.id; render(); });
+    seg.appendChild(b);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

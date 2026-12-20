@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -15,7 +15,6 @@ from sklearn.metrics import roc_auc_score
 from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-
 from train_baselines import metrics
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,7 +44,7 @@ def main() -> None:
     probs = np.load(d / "label_probs.npy")
     meta = pd.read_parquet(d / "meta.parquet")
     sessions = sorted(meta.session_id.unique())
-    outdir = Path(args.out) if args.out else ROOT / "experiments" / f"qwen-{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')}"
+    outdir = Path(args.out) if args.out else ROOT / "experiments" / f"qwen-{datetime.now(UTC).strftime('%Y%m%d-%H%M%S')}"
     outdir.mkdir(parents=True, exist_ok=True)
 
     preds = []
@@ -81,7 +80,7 @@ def main() -> None:
         preds.append(p)
 
     pooled = pd.concat(preds, ignore_index=True)
-    results = {"created_utc": datetime.now(timezone.utc).isoformat(), "n": int(len(pooled)), "models": {}}
+    results = {"created_utc": datetime.now(UTC).isoformat(), "n": int(len(pooled)), "models": {}}
     for name in [c for c in pooled.columns if c.startswith("qwen_")]:
         y = pooled.is_proxy.to_numpy()
         p = pooled[name].to_numpy()

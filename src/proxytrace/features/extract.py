@@ -7,10 +7,9 @@ Identity fields (IPs, ports, raw SNI) are deliberately absent.
 from __future__ import annotations
 
 import json
-import math
+from collections.abc import Iterable
 from pathlib import Path
 from statistics import mean, pstdev
-from typing import Iterable
 
 import dpkt
 import numpy as np
@@ -103,7 +102,7 @@ def _bursts(packets: list[Pkt], idle_ms: float = 100.0) -> dict:
         cur_pkts += 1
         cur_bytes += p.wire_len
     bursts.append((cur_pkts, cur_bytes))
-    idle = [1000.0 * (b.ts - a.ts) for a, b in zip(packets, packets[1:]) if 1000.0 * (b.ts - a.ts) > idle_ms]
+    idle = [1000.0 * (b.ts - a.ts) for a, b in zip(packets, packets[1:], strict=False) if 1000.0 * (b.ts - a.ts) > idle_ms]
     return {
         "count": len(bursts),
         "mean_pkts": float(mean([b[0] for b in bursts])),
@@ -118,7 +117,7 @@ def _bursts(packets: list[Pkt], idle_ms: float = 100.0) -> dict:
 def _aggregate(packets: list[Pkt]) -> dict:
     up = [p for p in packets if p.direction == 1]
     down = [p for p in packets if p.direction == -1]
-    iats = [1000.0 * (b.ts - a.ts) for a, b in zip(packets, packets[1:])]
+    iats = [1000.0 * (b.ts - a.ts) for a, b in zip(packets, packets[1:], strict=False)]
     sizes_up = [p.wire_len for p in up]
     sizes_down = [p.wire_len for p in down]
     payload_up = sum(p.payload_len for p in up)
@@ -138,7 +137,7 @@ def _aggregate(packets: list[Pkt]) -> dict:
         "size_all": stats([p.wire_len for p in packets]),
         "iat_ms": stats(iats),
         "bursts": _bursts(packets),
-        "direction_changes": sum(1 for a, b in zip(packets, packets[1:]) if a.direction != b.direction),
+        "direction_changes": sum(1 for a, b in zip(packets, packets[1:], strict=False) if a.direction != b.direction),
         "up_down_byte_ratio": (sum(sizes_up) / sum(sizes_down)) if sum(sizes_down) else None,
         "up_down_pkt_ratio": (len(up) / len(down)) if down else None,
     }

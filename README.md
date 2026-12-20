@@ -6,6 +6,10 @@
 > This is not a production censorship system. It is an authorised-network
 > measurement and machine-learning project. Read [`SECURITY.md`](SECURITY.md)
 > and [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) before using any code.
+>
+> Project page: <https://huggingface.co/spaces/braydos/proxytrace> ·
+> Measured results: [`docs/RESULTS.md`](docs/RESULTS.md) ·
+> Model card: [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md)
 
 ## Why this project exists
 

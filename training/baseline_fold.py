@@ -88,6 +88,7 @@ def evaluate(name: str, model, Xtr, ytr, Xcal, ycal, Xte, yte, groups, args) -> 
             "uncalibrated": {"scores": common.score_metrics(ycal, p_cal)},
         }
     out["p_test"] = p_te
+    out["fitted_model"] = model
     return out
 
 
@@ -103,6 +104,8 @@ def main() -> None:
     ap.add_argument("--target-fpr", type=float, default=0.01)
     ap.add_argument("--calibration", default="auto", choices=["auto", "isotonic", "platt", "none"])
     ap.add_argument("--bootstrap", type=int, default=2000)
+    ap.add_argument("--save-model", default=None,
+                    help="name of a model in the results table to persist as model.joblib")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
@@ -158,6 +161,20 @@ def main() -> None:
             else:
                 pipe = Pipeline([("pre", build_preprocessor(Xtr, scale)), ("clf", model)])
             res = evaluate(name, pipe, Xtr, ytr, Xcal, ycal, Xte, yte, groups, args)
+            fitted = res.pop("fitted_model")
+            if args.save_model and args.save_model == name:
+                import joblib
+                joblib.dump(fitted, outdir / "model.joblib")
+                common.write_json(outdir / "model_meta.json", {
+                    "model": name,
+                    "features": cols,
+                    "test_session": split.test_session,
+                    "cal_session": split.cal_session,
+                    "feature_group": args.feature_group,
+                    "drop_rtt": bool(args.drop_rtt),
+                    "seed": args.seed,
+                })
+                print(f"saved model {name!r} -> {outdir / 'model.joblib'}")
             p_te = res.pop("p_test")
             preds[f"p_{name}"] = p_te
             # Client-matched subset: the uTLS negatives are produced by a Go

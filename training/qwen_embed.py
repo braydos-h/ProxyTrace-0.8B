@@ -12,7 +12,7 @@ import pandas as pd
 import torch
 from transformers import AutoModelForImageTextToText, AutoTokenizer
 
-from proxytrace.features.prompt import flow_to_text, prompt_text
+from proxytrace.features.prompt import prompt_text
 
 ROOT = Path(__file__).resolve().parents[1]
 LABELS = ["benign", "proxy", "vpn", "unknown"]
@@ -52,7 +52,7 @@ def main() -> None:
             out = model(**inputs, output_hidden_states=True)
         hidden = out.hidden_states[-1][0, -1].float().numpy()
         logits = out.logits[0, -1].float()
-        lid = torch.tensor([label_ids[l] for l in LABELS])
+        lid = torch.tensor([label_ids[lab] for lab in LABELS])
         p = torch.softmax(logits[lid], dim=-1).numpy()
         embs.append(hidden)
         probs.append(p)
