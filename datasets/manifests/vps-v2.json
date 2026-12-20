@@ -2,29 +2,30 @@
   "schema_version": "features-v1",
   "dataset": "proxytrace-pilot",
   "version": "vps-v2",
-  "created_utc": "2026-12-20T11:58:48.606423+00:00",
+  "created_utc": "2026-12-20T12:06:14.525451+00:00",
   "feature_file": "flows.parquet",
-  "feature_sha256": "dfdb5d87dace3135d1b4db6a59859ffb27da63e8dc69db02f8aaa4920f3cd058",
+  "feature_sha256": "116d4b7e0f68b893e3efbbc4c3f965754b57d7cdab05fca91ee7328b83f901c5",
   "jsonl_file": "flows.jsonl",
-  "jsonl_sha256": "b0a2a27a4370b5ac22c8d5706616596dba0ee8483a48ec4374f4932eb6e1dfa0",
+  "jsonl_sha256": "ee7c2b573a6d01d1c158d60b589d929de3f47481125ee3afca17c8257e2dc239",
   "counts": {
-    "flows": 120,
-    "experiments": 10,
+    "flows": 140,
+    "experiments": 12,
     "by_class": {
-      "https": 64,
-      "reality": 56
+      "https": 76,
+      "reality": 64
     },
     "by_session": {
       "20261220-vps-multi-s1-lan": 24,
       "20261220-vps-multi-s2-wan10": 24,
       "20261220-vps-multi-s3-wan30": 24,
       "20261220-vps-multi-s4-lossy": 24,
+      "20261220-vps-multi-s5-download": 20,
       "20261220-vps-wan": 24
     },
     "by_fingerprint": {
-      "chrome": 24,
+      "chrome": 32,
       "chrome-utls": 8,
-      "curl-openssl": 64,
+      "curl-openssl": 76,
       "firefox": 12,
       "safari": 12
     },
@@ -32,20 +33,23 @@
       "lan": 24,
       "lossy": 24,
       "wan": 24,
-      "wan10": 24,
+      "wan10": 44,
       "wan30": 24
     },
     "by_workload": {
+      "download": 8,
+      "html": 12,
       "mixed-get": 120
     },
-    "proxy_flows": 56,
-    "benign_flows": 64,
+    "proxy_flows": 64,
+    "benign_flows": 76,
     "missing_client_hello": 0,
     "sessions": [
       "20261220-vps-multi-s1-lan",
       "20261220-vps-multi-s2-wan10",
       "20261220-vps-multi-s3-wan30",
       "20261220-vps-multi-s4-lossy",
+      "20261220-vps-multi-s5-download",
       "20261220-vps-wan"
     ]
   },

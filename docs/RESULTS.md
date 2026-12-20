@@ -396,3 +396,29 @@ saturation, so the decision does not need the whole flow.
 What is genuinely new: the dataset now has four netem/fingerprint sessions on
 one endpoint, which makes session-level holdouts repeatable without the
 original LAN lab.
+
+### 13.1 Cross-workload holdout (`vps2-cross-workload`)
+
+A fifth session, `s5-download`, changes the workload: the proxy side downloads
+1-2 MiB files while the benign side fetches HTML through the fallback, with the
+same 10 ms netem and chrome preset. The table now has 140 flows (64 proxy,
+76 benign). Trained on the other sessions and calibrated on `s1-lan`, the
+full-featured models still reach ROC-AUC 1.000, but unlike every earlier
+holdout:
+
+| Model | ROC-AUC | FPR @ cal threshold |
+|---|---|---|
+| Logistic regression | 1.000 | 0.167 |
+| HistGradientBoosting | 1.000 | 0.000 |
+| LightGBM | 1.000 | 0.417 |
+| MLP | 1.000 | 0.750 |
+| Decision stump (depth 1) | 0.917 | 0.167 |
+| Tree (depth 3) | 0.917 | 0.167 |
+
+The workload shift costs the weakest models real false positives and drops
+the stump below perfect separation. Caveat as before: the download session
+also makes the two classes differ in transfer size (1-2 MiB proxy vs small
+HTML benign), so part of the separation is workload, not proxy behaviour.
+This is the first holdout in the project that does not fully saturate, and it
+is the best available evidence that cross-workload evaluation is worth more
+data.

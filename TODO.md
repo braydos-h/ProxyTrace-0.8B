@@ -98,7 +98,7 @@ Dependencies use task IDs. Completion criteria are testable.
 | ID | Task | Depends | Status | Completion criteria |
 |---|---|---|---|---|
 | P6.1 | Session-level test evaluation | P5.9 | done | 3 folds, cluster bootstrap CIs; CIs are degenerate, see RESULTS §4.1 |
-| P6.2 | Cross-workload holdout | P6.1 | todo | table |
+| P6.2 | Cross-workload holdout | P6.1 | done | table |
 | P6.3 | Cross-fingerprint holdout | P6.1 | done | table |
 | P6.4 | Cross-version (if build available) | P6.1 | todo | table or limitation |
 | P6.5 | Base-rate/FPPM analysis | P6.1 | done | table |

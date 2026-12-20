@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261220-vps-multi-s5-download-benign-01",
+  "session_id": "20261220-vps-multi-s5-download",
+  "class": "https",
+  "workload": "html",
+  "mode": "direct",
+  "fingerprint": "curl-openssl",
+  "netem": "wan10",
+  "network": {
+    "profile": "wan10"
+  },
+  "client": {
+    "host": "vps-loopback",
+    "namespace": null
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "download-heavy session captured on the VPS loopback",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "1730609aaa1d80a3f2ca4310d0de2601faf2ee411dfdee4425f4a2bc1c49ece1",
+    "server_pcap_sha256": null,
+    "client_bytes": 30366,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": "workload-distinct session 2026-12-20T12:06:12.466525+00:00; benign side fetches HTML via the fallback"
+}
