@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261220-vps-multi-s3-wan30-benign-01",
+  "session_id": "20261220-vps-multi-s3-wan30",
+  "class": "https",
+  "protocol": "tls13",
+  "workload": "mixed-get",
+  "mode": "direct",
+  "fingerprint": "curl-openssl",
+  "netem": "wan30",
+  "network": {
+    "profile": "wan30"
+  },
+  "client": {
+    "host": "vps-loopback",
+    "namespace": null
+  },
+  "server": null,
+  "workload_exit": 0,
+  "workload_output": "captured on the VPS loopback; s3-wan30 benign",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "b005d7f7aba9088ecc7879bb1f08c392484cdf0ca0aa2b16547a171a97df965a",
+    "server_pcap_sha256": null,
+    "client_bytes": 29604,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": "WAN/loopback multi-session capture 2026-12-20T11:58:16.539506+00:00; proxy class uses the safari uTLS preset, benign class uses curl/OpenSSL"
+}

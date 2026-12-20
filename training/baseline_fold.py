@@ -33,6 +33,9 @@ def feature_columns(df: pd.DataFrame, feature_group: str, drop_rtt: bool) -> lis
     drop = set(common.ID_COLS)
     if feature_group == "shape":
         drop |= {c for c in df.columns if c.startswith("tls_")}
+    elif feature_group == "early":
+        # Only the early-window aggregates (first N packets / first N ms).
+        drop |= {c for c in df.columns if not c.startswith("early_")}
     elif feature_group == "tls":
         drop |= {"tls_ja3", "tls_ja4"}
     if drop_rtt:
@@ -97,7 +100,7 @@ def main() -> None:
     ap.add_argument("--features", default="datasets/features/pilot-v1/flows.parquet")
     ap.add_argument("--test-session", default="matched-chrome")
     ap.add_argument("--cal-session", default="chrome-lan")
-    ap.add_argument("--feature-group", default="shape", choices=["shape", "tls", "full"])
+    ap.add_argument("--feature-group", default="shape", choices=["shape", "tls", "full", "early"])
     ap.add_argument("--drop-rtt", action="store_true")
     ap.add_argument("--max-train", type=int, default=0)
     ap.add_argument("--seed", type=int, default=0)

@@ -366,3 +366,33 @@ rather than the proxy. The best single feature reaches only AUC 0.78
 realistic RTT and a shared endpoint looks like: no trivial separator. It does
 not update any of the earlier conclusions, and it cannot substitute for the
 ≥100-flows-per-session dataset recommended in §9.
+
+## 13. Addendum: multi-session VPS pilot (2026-12-20)
+
+After the pilot captures were lost, four sessions were captured on the project's
+REALITY server (loopback vantage) with `netem` on `lo` and different uTLS
+presets: `s1-lan` (chrome, no delay), `s2-wan10` (firefox, 10 ms),
+`s3-wan30` (safari, 30 ms), `s4-lossy` (chrome, 10 ms + 1 % loss). Each session
+has one proxy capture and one fallback capture, 24 flows each; with the earlier
+WAN session the table `datasets/features/vps-v2` has 120 flows in 5 sessions
+(proxy 56, benign 64).
+
+Held-out runs, `baseline_fold.py --drop-rtt --feature-group shape`, test
+session never in train:
+
+| Run | Test | Cal | Train sessions | Best AUC | Stump AUC |
+|---|---|---|---|---|---|
+| `vps2-cross-fp-safari` | s3-wan30 | s1-lan | s2, s4, vps-wan | 1.000 | 0.500 |
+| `vps2-cross-fp-firefox` | s2-wan10 | s1-lan | s3, s4, vps-wan | 1.000 | 1.000 |
+| `vps2-early-window` (`--feature-group early`) | s3-wan30 | s1-lan | s2, s4, vps-wan | 1.000 | 0.500 |
+
+Every test session still has only 12 flows per class and the classes still come
+from different client stacks (xray uTLS for proxy, curl/OpenSSL for fallback),
+so these numbers repeat the pilot's caveat: separable, but not attributable to
+proxy behaviour alone. The early-window run uses only the first-10/20/50-packet
+and first-250/1000/3000-ms aggregates (270 features) and reaches the same
+saturation, so the decision does not need the whole flow.
+
+What is genuinely new: the dataset now has four netem/fingerprint sessions on
+one endpoint, which makes session-level holdouts repeatable without the
+original LAN lab.

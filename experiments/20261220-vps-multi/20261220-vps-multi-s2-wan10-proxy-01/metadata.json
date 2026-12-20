@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "20261220-vps-multi-s2-wan10-proxy-01",
+  "session_id": "20261220-vps-multi-s2-wan10",
+  "class": "reality",
+  "protocol": "vless_reality_xtls_vision",
+  "workload": "mixed-get",
+  "mode": "proxy",
+  "fingerprint": "firefox",
+  "netem": "wan10",
+  "network": {
+    "profile": "wan10"
+  },
+  "client": {
+    "host": "vps-loopback",
+    "namespace": null,
+    "xray_version": "26.11.9"
+  },
+  "server": {
+    "host": "braydos.com",
+    "xray_version": "26.11.9",
+    "listen": "public:443",
+    "target": "www.cloudflare.com:443",
+    "server_name": "www.cloudflare.com"
+  },
+  "workload_exit": 0,
+  "workload_output": "captured on the VPS loopback; s2-wan10 proxy",
+  "capture": {
+    "client_pcap": "client.pcap",
+    "server_pcap": null,
+    "client_pcap_sha256": "e78cc4ef8e6d6ef6970a25270e03f3b0fa2ed3da0ef7b1b73891b5baad57a84d",
+    "server_pcap_sha256": null,
+    "client_bytes": 5040702,
+    "server_bytes": 0
+  },
+  "operator": "proxytrace",
+  "notes": "WAN/loopback multi-session capture 2026-12-20T11:58:16.539506+00:00; proxy class uses the firefox uTLS preset, benign class uses curl/OpenSSL"
+}

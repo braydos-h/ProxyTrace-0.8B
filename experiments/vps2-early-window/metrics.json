@@ -1,0 +1,1648 @@
+{
+  "created_utc": "2026-12-20T11:59:30.497939+00:00",
+  "config": {
+    "features": "datasets/features/vps-v2/flows.parquet",
+    "test_session": "s3-wan30",
+    "cal_session": "s1-lan",
+    "feature_group": "early",
+    "drop_rtt": true,
+    "max_train": 0,
+    "seed": 0,
+    "target_fpr": 0.01,
+    "calibration": "auto",
+    "bootstrap": 300,
+    "save_model": null,
+    "out": "experiments/vps2-early-window"
+  },
+  "features": [
+    "early_first10_duration_ms",
+    "early_first10_packets",
+    "early_first10_packets_up",
+    "early_first10_packets_down",
+    "early_first10_bytes_up",
+    "early_first10_bytes_down",
+    "early_first10_payload_up",
+    "early_first10_payload_down",
+    "early_first10_size_up_n",
+    "early_first10_size_up_mean",
+    "early_first10_size_up_std",
+    "early_first10_size_up_min",
+    "early_first10_size_up_max",
+    "early_first10_size_up_q25",
+    "early_first10_size_up_q50",
+    "early_first10_size_up_q75",
+    "early_first10_size_up_q90",
+    "early_first10_size_down_n",
+    "early_first10_size_down_mean",
+    "early_first10_size_down_std",
+    "early_first10_size_down_min",
+    "early_first10_size_down_max",
+    "early_first10_size_down_q25",
+    "early_first10_size_down_q50",
+    "early_first10_size_down_q75",
+    "early_first10_size_down_q90",
+    "early_first10_size_all_n",
+    "early_first10_size_all_mean",
+    "early_first10_size_all_std",
+    "early_first10_size_all_min",
+    "early_first10_size_all_max",
+    "early_first10_size_all_q25",
+    "early_first10_size_all_q50",
+    "early_first10_size_all_q75",
+    "early_first10_size_all_q90",
+    "early_first10_bursts_count",
+    "early_first10_bursts_mean_pkts",
+    "early_first10_bursts_max_pkts",
+    "early_first10_bursts_mean_bytes",
+    "early_first10_bursts_max_bytes",
+    "early_first10_bursts_idle_count",
+    "early_first10_bursts_max_idle_ms",
+    "early_first10_direction_changes",
+    "early_first10_up_down_byte_ratio",
+    "early_first10_up_down_pkt_ratio",
+    "early_first20_duration_ms",
+    "early_first20_packets",
+    "early_first20_packets_up",
+    "early_first20_packets_down",
+    "early_first20_bytes_up",
+    "early_first20_bytes_down",
+    "early_first20_payload_up",
+    "early_first20_payload_down",
+    "early_first20_size_up_n",
+    "early_first20_size_up_mean",
+    "early_first20_size_up_std",
+    "early_first20_size_up_min",
+    "early_first20_size_up_max",
+    "early_first20_size_up_q25",
+    "early_first20_size_up_q50",
+    "early_first20_size_up_q75",
+    "early_first20_size_up_q90",
+    "early_first20_size_down_n",
+    "early_first20_size_down_mean",
+    "early_first20_size_down_std",
+    "early_first20_size_down_min",
+    "early_first20_size_down_max",
+    "early_first20_size_down_q25",
+    "early_first20_size_down_q50",
+    "early_first20_size_down_q75",
+    "early_first20_size_down_q90",
+    "early_first20_size_all_n",
+    "early_first20_size_all_mean",
+    "early_first20_size_all_std",
+    "early_first20_size_all_min",
+    "early_first20_size_all_max",
+    "early_first20_size_all_q25",
+    "early_first20_size_all_q50",
+    "early_first20_size_all_q75",
+    "early_first20_size_all_q90",
+    "early_first20_bursts_count",
+    "early_first20_bursts_mean_pkts",
+    "early_first20_bursts_max_pkts",
+    "early_first20_bursts_mean_bytes",
+    "early_first20_bursts_max_bytes",
+    "early_first20_bursts_idle_count",
+    "early_first20_bursts_max_idle_ms",
+    "early_first20_direction_changes",
+    "early_first20_up_down_byte_ratio",
+    "early_first20_up_down_pkt_ratio",
+    "early_first50_duration_ms",
+    "early_first50_packets",
+    "early_first50_packets_up",
+    "early_first50_packets_down",
+    "early_first50_bytes_up",
+    "early_first50_bytes_down",
+    "early_first50_payload_up",
+    "early_first50_payload_down",
+    "early_first50_size_up_n",
+    "early_first50_size_up_mean",
+    "early_first50_size_up_std",
+    "early_first50_size_up_min",
+    "early_first50_size_up_max",
+    "early_first50_size_up_q25",
+    "early_first50_size_up_q50",
+    "early_first50_size_up_q75",
+    "early_first50_size_up_q90",
+    "early_first50_size_down_n",
+    "early_first50_size_down_mean",
+    "early_first50_size_down_std",
+    "early_first50_size_down_min",
+    "early_first50_size_down_max",
+    "early_first50_size_down_q25",
+    "early_first50_size_down_q50",
+    "early_first50_size_down_q75",
+    "early_first50_size_down_q90",
+    "early_first50_size_all_n",
+    "early_first50_size_all_mean",
+    "early_first50_size_all_std",
+    "early_first50_size_all_min",
+    "early_first50_size_all_max",
+    "early_first50_size_all_q25",
+    "early_first50_size_all_q50",
+    "early_first50_size_all_q75",
+    "early_first50_size_all_q90",
+    "early_first50_bursts_count",
+    "early_first50_bursts_mean_pkts",
+    "early_first50_bursts_max_pkts",
+    "early_first50_bursts_mean_bytes",
+    "early_first50_bursts_max_bytes",
+    "early_first50_bursts_idle_count",
+    "early_first50_bursts_max_idle_ms",
+    "early_first50_direction_changes",
+    "early_first50_up_down_byte_ratio",
+    "early_first50_up_down_pkt_ratio",
+    "early_first250ms_duration_ms",
+    "early_first250ms_packets",
+    "early_first250ms_packets_up",
+    "early_first250ms_packets_down",
+    "early_first250ms_bytes_up",
+    "early_first250ms_bytes_down",
+    "early_first250ms_payload_up",
+    "early_first250ms_payload_down",
+    "early_first250ms_size_up_n",
+    "early_first250ms_size_up_mean",
+    "early_first250ms_size_up_std",
+    "early_first250ms_size_up_min",
+    "early_first250ms_size_up_max",
+    "early_first250ms_size_up_q25",
+    "early_first250ms_size_up_q50",
+    "early_first250ms_size_up_q75",
+    "early_first250ms_size_up_q90",
+    "early_first250ms_size_down_n",
+    "early_first250ms_size_down_mean",
+    "early_first250ms_size_down_std",
+    "early_first250ms_size_down_min",
+    "early_first250ms_size_down_max",
+    "early_first250ms_size_down_q25",
+    "early_first250ms_size_down_q50",
+    "early_first250ms_size_down_q75",
+    "early_first250ms_size_down_q90",
+    "early_first250ms_size_all_n",
+    "early_first250ms_size_all_mean",
+    "early_first250ms_size_all_std",
+    "early_first250ms_size_all_min",
+    "early_first250ms_size_all_max",
+    "early_first250ms_size_all_q25",
+    "early_first250ms_size_all_q50",
+    "early_first250ms_size_all_q75",
+    "early_first250ms_size_all_q90",
+    "early_first250ms_bursts_count",
+    "early_first250ms_bursts_mean_pkts",
+    "early_first250ms_bursts_max_pkts",
+    "early_first250ms_bursts_mean_bytes",
+    "early_first250ms_bursts_max_bytes",
+    "early_first250ms_bursts_idle_count",
+    "early_first250ms_bursts_max_idle_ms",
+    "early_first250ms_direction_changes",
+    "early_first250ms_up_down_byte_ratio",
+    "early_first250ms_up_down_pkt_ratio",
+    "early_first1000ms_duration_ms",
+    "early_first1000ms_packets",
+    "early_first1000ms_packets_up",
+    "early_first1000ms_packets_down",
+    "early_first1000ms_bytes_up",
+    "early_first1000ms_bytes_down",
+    "early_first1000ms_payload_up",
+    "early_first1000ms_payload_down",
+    "early_first1000ms_size_up_n",
+    "early_first1000ms_size_up_mean",
+    "early_first1000ms_size_up_std",
+    "early_first1000ms_size_up_min",
+    "early_first1000ms_size_up_max",
+    "early_first1000ms_size_up_q25",
+    "early_first1000ms_size_up_q50",
+    "early_first1000ms_size_up_q75",
+    "early_first1000ms_size_up_q90",
+    "early_first1000ms_size_down_n",
+    "early_first1000ms_size_down_mean",
+    "early_first1000ms_size_down_std",
+    "early_first1000ms_size_down_min",
+    "early_first1000ms_size_down_max",
+    "early_first1000ms_size_down_q25",
+    "early_first1000ms_size_down_q50",
+    "early_first1000ms_size_down_q75",
+    "early_first1000ms_size_down_q90",
+    "early_first1000ms_size_all_n",
+    "early_first1000ms_size_all_mean",
+    "early_first1000ms_size_all_std",
+    "early_first1000ms_size_all_min",
+    "early_first1000ms_size_all_max",
+    "early_first1000ms_size_all_q25",
+    "early_first1000ms_size_all_q50",
+    "early_first1000ms_size_all_q75",
+    "early_first1000ms_size_all_q90",
+    "early_first1000ms_bursts_count",
+    "early_first1000ms_bursts_mean_pkts",
+    "early_first1000ms_bursts_max_pkts",
+    "early_first1000ms_bursts_mean_bytes",
+    "early_first1000ms_bursts_max_bytes",
+    "early_first1000ms_bursts_idle_count",
+    "early_first1000ms_bursts_max_idle_ms",
+    "early_first1000ms_direction_changes",
+    "early_first1000ms_up_down_byte_ratio",
+    "early_first1000ms_up_down_pkt_ratio",
+    "early_first3000ms_duration_ms",
+    "early_first3000ms_packets",
+    "early_first3000ms_packets_up",
+    "early_first3000ms_packets_down",
+    "early_first3000ms_bytes_up",
+    "early_first3000ms_bytes_down",
+    "early_first3000ms_payload_up",
+    "early_first3000ms_payload_down",
+    "early_first3000ms_size_up_n",
+    "early_first3000ms_size_up_mean",
+    "early_first3000ms_size_up_std",
+    "early_first3000ms_size_up_min",
+    "early_first3000ms_size_up_max",
+    "early_first3000ms_size_up_q25",
+    "early_first3000ms_size_up_q50",
+    "early_first3000ms_size_up_q75",
+    "early_first3000ms_size_up_q90",
+    "early_first3000ms_size_down_n",
+    "early_first3000ms_size_down_mean",
+    "early_first3000ms_size_down_std",
+    "early_first3000ms_size_down_min",
+    "early_first3000ms_size_down_max",
+    "early_first3000ms_size_down_q25",
+    "early_first3000ms_size_down_q50",
+    "early_first3000ms_size_down_q75",
+    "early_first3000ms_size_down_q90",
+    "early_first3000ms_size_all_n",
+    "early_first3000ms_size_all_mean",
+    "early_first3000ms_size_all_std",
+    "early_first3000ms_size_all_min",
+    "early_first3000ms_size_all_max",
+    "early_first3000ms_size_all_q25",
+    "early_first3000ms_size_all_q50",
+    "early_first3000ms_size_all_q75",
+    "early_first3000ms_size_all_q90",
+    "early_first3000ms_bursts_count",
+    "early_first3000ms_bursts_mean_pkts",
+    "early_first3000ms_bursts_max_pkts",
+    "early_first3000ms_bursts_mean_bytes",
+    "early_first3000ms_bursts_max_bytes",
+    "early_first3000ms_bursts_idle_count",
+    "early_first3000ms_bursts_max_idle_ms",
+    "early_first3000ms_direction_changes",
+    "early_first3000ms_up_down_byte_ratio",
+    "early_first3000ms_up_down_pkt_ratio"
+  ],
+  "n_features": 270,
+  "split": {
+    "train": {
+      "n": 72,
+      "positives": 32,
+      "negatives": 40,
+      "sessions": [
+        "20261220-vps-multi-s2-wan10",
+        "20261220-vps-multi-s4-lossy",
+        "20261220-vps-wan"
+      ],
+      "experiments": 6,
+      "by_class": {
+        "https": 40,
+        "reality": 32
+      },
+      "by_workload": {
+        "mixed-get": 72
+      }
+    },
+    "calibration": {
+      "n": 24,
+      "positives": 12,
+      "negatives": 12,
+      "sessions": [
+        "20261220-vps-multi-s1-lan"
+      ],
+      "experiments": 2,
+      "by_class": {
+        "https": 12,
+        "reality": 12
+      },
+      "by_workload": {
+        "mixed-get": 24
+      }
+    },
+    "test": {
+      "n": 24,
+      "positives": 12,
+      "negatives": 12,
+      "sessions": [
+        "20261220-vps-multi-s3-wan30"
+      ],
+      "experiments": 2,
+      "by_class": {
+        "https": 12,
+        "reality": 12
+      },
+      "by_workload": {
+        "mixed-get": 24
+      }
+    }
+  },
+  "leakage_check": {
+    "session_overlap": [],
+    "experiment_overlap_train_test": [],
+    "experiment_overlap_train_cal": [],
+    "exact_flow_duplicates_train_test": 0,
+    "exact_flow_duplicates_train_cal": 0,
+    "cal_test_workload_overlap": [
+      "mixed-get"
+    ],
+    "test_workloads_absent_from_train": []
+  },
+  "environment": {
+    "created_utc": "2026-12-20T11:59:31.932940+00:00",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpu_count": 6,
+    "torch": "2.16.0+cu132",
+    "torch_threads": 6,
+    "cuda_available": false,
+    "cuda_device": null,
+    "mps_available": false,
+    "transformers": "5.27.1",
+    "peft": "0.22.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "accelerate": "1.16.0",
+    "safetensors": "0.8.0",
+    "mem_total_mb": 15770,
+    "cpu_model": "Intel(R) Core(TM) i5-9500T CPU @ 2.20GHz"
+  },
+  "models": {
+    "logreg": {
+      "fit_seconds": 0.19501209259033203,
+      "infer_seconds": 0.009912490844726562,
+      "infer_ms_per_flow": 0.41302045186360675,
+      "calibration_fit": {
+        "method": "platt",
+        "n_cal": 24,
+        "n_pos": 12,
+        "n_neg": 12,
+        "reason": "isotonic rejected: min(n_pos, n_neg)=12 < 20; falling back to Platt scaling on the logit of the score",
+        "platt_coef": 1.1197889300300434,
+        "platt_intercept": 3.2503125655997835
+      },
+      "test": {
+        "uncalibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier": 0.0011407938260985038,
+            "ece": 0.010060495911606564,
+            "ece_note": null,
+            "mean_score": 0.4921377007042788,
+            "score_std": 0.4909363320882622
+          },
+          "at_threshold": {
+            "threshold": 0.00450748309046326,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "specificity": 1.0,
+            "confusion_matrix": {
+              "tn": 12,
+              "fp": 0,
+              "fn": 0,
+              "tp": 12
+            },
+            "predicted_positive_rate": 0.5
+          },
+          "threshold_selection": {
+            "threshold": 0.00450748309046326,
+            "target_fpr": 0.01,
+            "achieved_cal_fpr": 0.0,
+            "n_negatives": 12,
+            "resolution_floor": 0.08333333333333333,
+            "note": "the smallest non-zero FPR resolvable on this calibration set is 1/12 = 0.0833"
+          },
+          "bootstrap_ci": {
+            "note": "too few clusters/classes for a cluster bootstrap",
+            "n_clusters": 2
+          }
+        },
+        "calibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier": 0.00038213073948951655,
+            "ece": 0.013624650117456226,
+            "ece_note": null,
+            "mean_score": 0.5130156292096256,
+            "score_std": 0.48640320107736834
+          },
+          "at_threshold": {
+            "threshold": 0.057663016338811386,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "specificity": 1.0,
+            "confusion_matrix": {
+              "tn": 12,
+              "fp": 0,
+              "fn": 0,
+              "tp": 12
+            },
+            "predicted_positive_rate": 0.5
+          },
+          "threshold_selection": {
+            "threshold": 0.057663016338811386,
+            "target_fpr": 0.01,
+            "achieved_cal_fpr": 0.0,
+            "n_negatives": 12,
+            "resolution_floor": 0.08333333333333333,
+            "note": "the smallest non-zero FPR resolvable on this calibration set is 1/12 = 0.0833"
+          },
+          "bootstrap_ci": {
+            "note": "too few clusters/classes for a cluster bootstrap",
+            "n_clusters": 2
+          }
+        }
+      },
+      "calibration_split": {
+        "uncalibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier": 0.043109288121395174,
+            "ece": 0.11395684813938989,
+            "ece_note": null,
+            "mean_score": 0.3872229938854366,
+            "score_std": 0.40796297242990204
+          }
+        }
+      },
+      "test_client_matched": {
+        "n": 24,
+        "positives": 12,
+        "negatives": 12,
+        "scores": {
+          "n": 24,
+          "positives": 12,
+          "negatives": 12,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 0.0011407938260985038,
+          "ece": 0.010060495911606564,
+          "ece_note": null,
+          "mean_score": 0.4921377007042788,
+          "score_std": 0.4909363320882622
+        },
+        "at_threshold": {
+          "threshold": 0.00450748309046326,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tpr": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0,
+          "specificity": 1.0,
+          "confusion_matrix": {
+            "tn": 12,
+            "fp": 0,
+            "fn": 0,
+            "tp": 12
+          },
+          "predicted_positive_rate": 0.5
+        },
+        "note": "test flows excluding the uTLS client class"
+      }
+    },
+    "random_forest": {
+      "fit_seconds": 1.205674409866333,
+      "infer_seconds": 0.16717767715454102,
+      "infer_ms_per_flow": 6.965736548105876,
+      "calibration_fit": {
+        "method": "platt",
+        "n_cal": 24,
+        "n_pos": 12,
+        "n_neg": 12,
+        "reason": "isotonic rejected: min(n_pos, n_neg)=12 < 20; falling back to Platt scaling on the logit of the score",
+        "platt_coef": 1.2860858910199517,
+        "platt_intercept": 3.109932337105069
+      },
+      "test": {
+        "uncalibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier": 0.0029141811884494905,
+            "ece": 0.04966532704798565,
+            "ece_note": null,
+            "mean_score": 0.48618628910404343,
+            "score_std": 0.4506196129017763
+          },
+          "at_threshold": {
+            "threshold": 0.02865355462143226,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "fnr": 0.0,
+            "specificity": 0.0,
+            "confusion_matrix": {
+              "tn": 0,
+              "fp": 12,
+              "fn": 0,
+              "tp": 12
+            },
+            "predicted_positive_rate": 1.0
+          },
+          "threshold_selection": {
+            "threshold": 0.02865355462143226,
+            "target_fpr": 0.01,
+            "achieved_cal_fpr": 0.0,
+            "n_negatives": 12,
+            "resolution_floor": 0.08333333333333333,
+            "note": "the smallest non-zero FPR resolvable on this calibration set is 1/12 = 0.0833"
+          },
+          "bootstrap_ci": {
+            "note": "too few clusters/classes for a cluster bootstrap",
+            "n_clusters": 2
+          }
+        },
+        "calibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier": 0.030251651407010072,
+            "ece": 0.1232587386821921,
+            "ece_note": null,
+            "mean_score": 0.6218091901999674,
+            "score_std": 0.3770350566030249
+          },
+          "at_threshold": {
+            "threshold": 0.19443122953027495,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "fnr": 0.0,
+            "specificity": 0.0,
+            "confusion_matrix": {
+              "tn": 0,
+              "fp": 12,
+              "fn": 0,
+              "tp": 12
+            },
+            "predicted_positive_rate": 1.0
+          },
+          "threshold_selection": {
+            "threshold": 0.19443122953027495,
+            "target_fpr": 0.01,
+            "achieved_cal_fpr": 0.0,
+            "n_negatives": 12,
+            "resolution_floor": 0.08333333333333333,
+            "note": "the smallest non-zero FPR resolvable on this calibration set is 1/12 = 0.0833"
+          },
+          "bootstrap_ci": {
+            "note": "too few clusters/classes for a cluster bootstrap",
+            "n_clusters": 2
+          }
+        }
+      },
+      "calibration_split": {
+        "uncalibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier": 0.08121362532765507,
+            "ece": 0.19829595153421364,
+            "ece_note": null,
+            "mean_score": 0.3057745125308969,
+            "score_std": 0.30853546605022686
+          }
+        }
+      },
+      "test_client_matched": {
+        "n": 24,
+        "positives": 12,
+        "negatives": 12,
+        "scores": {
+          "n": 24,
+          "positives": 12,
+          "negatives": 12,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 0.0029141811884494905,
+          "ece": 0.04966532704798565,
+          "ece_note": null,
+          "mean_score": 0.48618628910404343,
+          "score_std": 0.4506196129017763
+        },
+        "at_threshold": {
+          "threshold": 0.02865355462143226,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "fnr": 0.0,
+          "specificity": 0.0,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 12,
+            "fn": 0,
+            "tp": 12
+          },
+          "predicted_positive_rate": 1.0
+        },
+        "note": "test flows excluding the uTLS client class"
+      }
+    },
+    "hist_gbdt": {
+      "fit_seconds": 0.3189859390258789,
+      "infer_seconds": 0.7482500076293945,
+      "infer_ms_per_flow": 31.177083651224773,
+      "calibration_fit": {
+        "method": "platt",
+        "n_cal": 24,
+        "n_pos": 12,
+        "n_neg": 12,
+        "reason": "isotonic rejected: min(n_pos, n_neg)=12 < 20; falling back to Platt scaling on the logit of the score",
+        "platt_coef": 1.1869561838247378,
+        "platt_intercept": 2.350510064880373
+      },
+      "test": {
+        "uncalibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier": 1.0480842556633732e-05,
+            "ece": 0.002435087725803785,
+            "ece_note": null,
+            "mean_score": 0.50146872973269,
+            "score_std": 0.4975673180080513
+          },
+          "at_threshold": {
+            "threshold": 0.1319879446122002,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "specificity": 1.0,
+            "confusion_matrix": {
+              "tn": 12,
+              "fp": 0,
+              "fn": 0,
+              "tp": 12
+            },
+            "predicted_positive_rate": 0.5
+          },
+          "threshold_selection": {
+            "threshold": 0.1319879446122002,
+            "target_fpr": 0.01,
+            "achieved_cal_fpr": 0.0,
+            "n_negatives": 12,
+            "resolution_floor": 0.08333333333333333,
+            "note": "the smallest non-zero FPR resolvable on this calibration set is 1/12 = 0.0833"
+          },
+          "bootstrap_ci": {
+            "note": "too few clusters/classes for a cluster bootstrap",
+            "n_clusters": 2
+          }
+        },
+        "calibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier": 0.00015457790466229043,
+            "ece": 0.007394529457657805,
+            "ece_note": null,
+            "mean_score": 0.5073690346390202,
+            "score_std": 0.49265174898247693
+          },
+          "at_threshold": {
+            "threshold": 0.5286894537737825,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "specificity": 1.0,
+            "confusion_matrix": {
+              "tn": 12,
+              "fp": 0,
+              "fn": 0,
+              "tp": 12
+            },
+            "predicted_positive_rate": 0.5
+          },
+          "threshold_selection": {
+            "threshold": 0.5286894537737825,
+            "target_fpr": 0.01,
+            "achieved_cal_fpr": 0.0,
+            "n_negatives": 12,
+            "resolution_floor": 0.08333333333333333,
+            "note": "the smallest non-zero FPR resolvable on this calibration set is 1/12 = 0.0833"
+          },
+          "bootstrap_ci": {
+            "note": "too few clusters/classes for a cluster bootstrap",
+            "n_clusters": 2
+          }
+        }
+      },
+      "calibration_split": {
+        "uncalibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 1.0,
+            "pr_auc": 0.9999999999999999,
+            "brier": 0.056704737063045324,
+            "ece": 0.11545675232917504,
+            "ece_note": null,
+            "mean_score": 0.3878346045613143,
+            "score_std": 0.40947272619667463
+          }
+        }
+      },
+      "test_client_matched": {
+        "n": 24,
+        "positives": 12,
+        "negatives": 12,
+        "scores": {
+          "n": 24,
+          "positives": 12,
+          "negatives": 12,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 1.0480842556633732e-05,
+          "ece": 0.002435087725803785,
+          "ece_note": null,
+          "mean_score": 0.50146872973269,
+          "score_std": 0.4975673180080513
+        },
+        "at_threshold": {
+          "threshold": 0.1319879446122002,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tpr": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0,
+          "specificity": 1.0,
+          "confusion_matrix": {
+            "tn": 12,
+            "fp": 0,
+            "fn": 0,
+            "tp": 12
+          },
+          "predicted_positive_rate": 0.5
+        },
+        "note": "test flows excluding the uTLS client class"
+      }
+    },
+    "mlp": {
+      "fit_seconds": 0.27028703689575195,
+      "infer_seconds": 0.019385337829589844,
+      "infer_ms_per_flow": 0.8077224095662435,
+      "calibration_fit": {
+        "method": "platt",
+        "n_cal": 24,
+        "n_pos": 12,
+        "n_neg": 12,
+        "reason": "isotonic rejected: min(n_pos, n_neg)=12 < 20; falling back to Platt scaling on the logit of the score",
+        "platt_coef": 2.1088922963255254,
+        "platt_intercept": 2.109388904886686
+      },
+      "test": {
+        "uncalibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 0.8263888888888888,
+            "pr_auc": 0.8625435022493846,
+            "brier": 0.47229178960240326,
+            "ece": 0.4826407988134429,
+            "ece_note": null,
+            "mean_score": 0.01735920118655714,
+            "score_std": 0.0743991498703109
+          },
+          "at_threshold": {
+            "threshold": 0.13008088551323735,
+            "accuracy": 0.5416666666666666,
+            "balanced_accuracy": 0.5416666666666666,
+            "precision": 1.0,
+            "recall": 0.08333333333333333,
+            "f1": 0.15384615384615385,
+            "tpr": 0.08333333333333333,
+            "fpr": 0.0,
+            "fnr": 0.9166666666666666,
+            "specificity": 1.0,
+            "confusion_matrix": {
+              "tn": 12,
+              "fp": 0,
+              "fn": 11,
+              "tp": 1
+            },
+            "predicted_positive_rate": 0.041666666666666664
+          },
+          "threshold_selection": {
+            "threshold": 0.13008088551323735,
+            "target_fpr": 0.01,
+            "achieved_cal_fpr": 0.0,
+            "n_negatives": 12,
+            "resolution_floor": 0.08333333333333333,
+            "note": "the smallest non-zero FPR resolvable on this calibration set is 1/12 = 0.0833"
+          },
+          "bootstrap_ci": {
+            "note": "too few clusters/classes for a cluster bootstrap",
+            "n_clusters": 2
+          }
+        },
+        "calibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 0.8263888888888888,
+            "pr_auc": 0.8625435022493846,
+            "brier": 0.4611931284772049,
+            "ece": 0.46931712995007646,
+            "ece_note": null,
+            "mean_score": 0.030682870049923608,
+            "score_std": 0.14700874479013884
+          },
+          "at_threshold": {
+            "threshold": 0.1303326698842501,
+            "accuracy": 0.5416666666666666,
+            "balanced_accuracy": 0.5416666666666666,
+            "precision": 1.0,
+            "recall": 0.08333333333333333,
+            "f1": 0.15384615384615385,
+            "tpr": 0.08333333333333333,
+            "fpr": 0.0,
+            "fnr": 0.9166666666666666,
+            "specificity": 1.0,
+            "confusion_matrix": {
+              "tn": 12,
+              "fp": 0,
+              "fn": 11,
+              "tp": 1
+            },
+            "predicted_positive_rate": 0.041666666666666664
+          },
+          "threshold_selection": {
+            "threshold": 0.1303326698842501,
+            "target_fpr": 0.01,
+            "achieved_cal_fpr": 0.0,
+            "n_negatives": 12,
+            "resolution_floor": 0.08333333333333333,
+            "note": "the smallest non-zero FPR resolvable on this calibration set is 1/12 = 0.0833"
+          },
+          "bootstrap_ci": {
+            "note": "too few clusters/classes for a cluster bootstrap",
+            "n_clusters": 2
+          }
+        }
+      },
+      "calibration_split": {
+        "uncalibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier": 0.10535111233719983,
+            "ece": 0.2702735199409397,
+            "ece_note": null,
+            "mean_score": 0.3394677121489247,
+            "score_std": 0.24353023827352452
+          }
+        }
+      },
+      "test_client_matched": {
+        "n": 24,
+        "positives": 12,
+        "negatives": 12,
+        "scores": {
+          "n": 24,
+          "positives": 12,
+          "negatives": 12,
+          "roc_auc": 0.8263888888888888,
+          "pr_auc": 0.8625435022493846,
+          "brier": 0.47229178960240326,
+          "ece": 0.4826407988134429,
+          "ece_note": null,
+          "mean_score": 0.01735920118655714,
+          "score_std": 0.0743991498703109
+        },
+        "at_threshold": {
+          "threshold": 0.13008088551323735,
+          "accuracy": 0.5416666666666666,
+          "balanced_accuracy": 0.5416666666666666,
+          "precision": 1.0,
+          "recall": 0.08333333333333333,
+          "f1": 0.15384615384615385,
+          "tpr": 0.08333333333333333,
+          "fpr": 0.0,
+          "fnr": 0.9166666666666666,
+          "specificity": 1.0,
+          "confusion_matrix": {
+            "tn": 12,
+            "fp": 0,
+            "fn": 11,
+            "tp": 1
+          },
+          "predicted_positive_rate": 0.041666666666666664
+        },
+        "note": "test flows excluding the uTLS client class"
+      }
+    },
+    "xgboost": {
+      "fit_seconds": 0.20661568641662598,
+      "infer_seconds": 0.010678768157958984,
+      "infer_ms_per_flow": 0.444948673248291,
+      "calibration_fit": {
+        "method": "platt",
+        "n_cal": 24,
+        "n_pos": 12,
+        "n_neg": 12,
+        "reason": "isotonic rejected: min(n_pos, n_neg)=12 < 20; falling back to Platt scaling on the logit of the score",
+        "platt_coef": 1.402248501777649,
+        "platt_intercept": 5.098014831542969
+      },
+      "test": {
+        "uncalibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier": 0.07051455229520798,
+            "ece": 0.1906713992357254,
+            "ece_note": null,
+            "mean_score": 0.6829870343208313,
+            "score_std": 0.31041720509529114
+          },
+          "at_threshold": {
+            "threshold": 0.0028974430856684445,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "fnr": 0.0,
+            "specificity": 0.0,
+            "confusion_matrix": {
+              "tn": 0,
+              "fp": 12,
+              "fn": 0,
+              "tp": 12
+            },
+            "predicted_positive_rate": 1.0
+          },
+          "threshold_selection": {
+            "threshold": 0.0028974430856684445,
+            "target_fpr": 0.01,
+            "achieved_cal_fpr": 0.0,
+            "n_negatives": 12,
+            "resolution_floor": 0.08333333333333333,
+            "note": "the smallest non-zero FPR resolvable on this calibration set is 1/12 = 0.0833"
+          },
+          "bootstrap_ci": {
+            "note": "too few clusters/classes for a cluster bootstrap",
+            "n_clusters": 2
+          }
+        },
+        "calibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier": 0.48731076935250545,
+            "ece": 0.49360955196466894,
+            "ece_note": null,
+            "mean_score": 0.9936095519646689,
+            "score_std": 0.006634238505206141
+          },
+          "at_threshold": {
+            "threshold": 0.04341543585651695,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "fnr": 0.0,
+            "specificity": 0.0,
+            "confusion_matrix": {
+              "tn": 0,
+              "fp": 12,
+              "fn": 0,
+              "tp": 12
+            },
+            "predicted_positive_rate": 1.0
+          },
+          "threshold_selection": {
+            "threshold": 0.04341543585651695,
+            "target_fpr": 0.01,
+            "achieved_cal_fpr": 0.0,
+            "n_negatives": 12,
+            "resolution_floor": 0.08333333333333333,
+            "note": "the smallest non-zero FPR resolvable on this calibration set is 1/12 = 0.0833"
+          },
+          "bootstrap_ci": {
+            "note": "too few clusters/classes for a cluster bootstrap",
+            "n_clusters": 2
+          }
+        }
+      },
+      "calibration_split": {
+        "uncalibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier": 0.14396001398563385,
+            "ece": 0.23098383417042592,
+            "ece_note": null,
+            "mean_score": 0.2690161466598511,
+            "score_std": 0.32775044441223145
+          }
+        }
+      },
+      "test_client_matched": {
+        "n": 24,
+        "positives": 12,
+        "negatives": 12,
+        "scores": {
+          "n": 24,
+          "positives": 12,
+          "negatives": 12,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 0.07051455229520798,
+          "ece": 0.1906713992357254,
+          "ece_note": null,
+          "mean_score": 0.6829870343208313,
+          "score_std": 0.31041720509529114
+        },
+        "at_threshold": {
+          "threshold": 0.0028974430856684445,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "fnr": 0.0,
+          "specificity": 0.0,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 12,
+            "fn": 0,
+            "tp": 12
+          },
+          "predicted_positive_rate": 1.0
+        },
+        "note": "test flows excluding the uTLS client class"
+      }
+    },
+    "lightgbm": {
+      "fit_seconds": 0.14428472518920898,
+      "infer_seconds": 0.010747909545898438,
+      "infer_ms_per_flow": 0.4478295644124349,
+      "calibration_fit": {
+        "method": "platt",
+        "n_cal": 24,
+        "n_pos": 12,
+        "n_neg": 12,
+        "reason": "isotonic rejected: min(n_pos, n_neg)=12 < 20; falling back to Platt scaling on the logit of the score",
+        "platt_coef": 1.196743759486885,
+        "platt_intercept": 3.5861059354588063
+      },
+      "test": {
+        "uncalibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 0.9999999999999999,
+            "pr_auc": 1.0,
+            "brier": 6.999036285455788e-05,
+            "ece": 0.0075029077136323395,
+            "ece_note": null,
+            "mean_score": 0.5028469588442078,
+            "score_std": 0.4925027690019231
+          },
+          "at_threshold": {
+            "threshold": 0.010766041465584271,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "specificity": 1.0,
+            "confusion_matrix": {
+              "tn": 12,
+              "fp": 0,
+              "fn": 0,
+              "tp": 12
+            },
+            "predicted_positive_rate": 0.5
+          },
+          "threshold_selection": {
+            "threshold": 0.010766041465584271,
+            "target_fpr": 0.01,
+            "achieved_cal_fpr": 0.0,
+            "n_negatives": 12,
+            "resolution_floor": 0.08333333333333333,
+            "note": "the smallest non-zero FPR resolvable on this calibration set is 1/12 = 0.0833"
+          },
+          "bootstrap_ci": {
+            "note": "too few clusters/classes for a cluster bootstrap",
+            "n_clusters": 2
+          }
+        },
+        "calibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 0.9999999999999999,
+            "pr_auc": 1.0,
+            "brier": 0.00889477933854011,
+            "ece": 0.06670781300310694,
+            "ece_note": null,
+            "mean_score": 0.5666597142662645,
+            "score_std": 0.4332937211977264
+          },
+          "at_threshold": {
+            "threshold": 0.13897673094325358,
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "specificity": 1.0,
+            "confusion_matrix": {
+              "tn": 12,
+              "fp": 0,
+              "fn": 0,
+              "tp": 12
+            },
+            "predicted_positive_rate": 0.5
+          },
+          "threshold_selection": {
+            "threshold": 0.13897673094325358,
+            "target_fpr": 0.01,
+            "achieved_cal_fpr": 0.0,
+            "n_negatives": 12,
+            "resolution_floor": 0.08333333333333333,
+            "note": "the smallest non-zero FPR resolvable on this calibration set is 1/12 = 0.0833"
+          },
+          "bootstrap_ci": {
+            "note": "too few clusters/classes for a cluster bootstrap",
+            "n_clusters": 2
+          }
+        }
+      },
+      "calibration_split": {
+        "uncalibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 1.0,
+            "pr_auc": 0.9999999999999999,
+            "brier": 0.06747601243624278,
+            "ece": 0.1408534320248922,
+            "ece_note": null,
+            "mean_score": 0.36097559176881583,
+            "score_std": 0.3966040775475204
+          }
+        }
+      },
+      "test_client_matched": {
+        "n": 24,
+        "positives": 12,
+        "negatives": 12,
+        "scores": {
+          "n": 24,
+          "positives": 12,
+          "negatives": 12,
+          "roc_auc": 0.9999999999999999,
+          "pr_auc": 1.0,
+          "brier": 6.999036285455788e-05,
+          "ece": 0.0075029077136323395,
+          "ece_note": null,
+          "mean_score": 0.5028469588442078,
+          "score_std": 0.4925027690019231
+        },
+        "at_threshold": {
+          "threshold": 0.010766041465584271,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tpr": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0,
+          "specificity": 1.0,
+          "confusion_matrix": {
+            "tn": 12,
+            "fp": 0,
+            "fn": 0,
+            "tp": 12
+          },
+          "predicted_positive_rate": 0.5
+        },
+        "note": "test flows excluding the uTLS client class"
+      }
+    },
+    "stump_all": {
+      "fit_seconds": 0.011643171310424805,
+      "infer_seconds": 0.009047269821166992,
+      "infer_ms_per_flow": 0.376969575881958,
+      "calibration_fit": {
+        "method": "platt",
+        "n_cal": 24,
+        "n_pos": 12,
+        "n_neg": 12,
+        "reason": "isotonic rejected: min(n_pos, n_neg)=12 < 20; falling back to Platt scaling on the logit of the score",
+        "platt_coef": 0.6922622524791875,
+        "platt_intercept": 1.14533464883906
+      },
+      "test": {
+        "uncalibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 0.5,
+            "pr_auc": 0.5,
+            "brier": 0.4357907253269917,
+            "ece": 0.43103448275862066,
+            "ece_note": null,
+            "mean_score": 0.9310344827586207,
+            "score_std": 0.0
+          },
+          "at_threshold": {
+            "threshold": 0.11627907076744186,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "fnr": 0.0,
+            "specificity": 0.0,
+            "confusion_matrix": {
+              "tn": 0,
+              "fp": 12,
+              "fn": 0,
+              "tp": 12
+            },
+            "predicted_positive_rate": 1.0
+          },
+          "threshold_selection": {
+            "threshold": 0.11627907076744186,
+            "target_fpr": 0.01,
+            "achieved_cal_fpr": 0.0,
+            "n_negatives": 12,
+            "resolution_floor": 0.08333333333333333,
+            "note": "the smallest non-zero FPR resolvable on this calibration set is 1/12 = 0.0833"
+          },
+          "bootstrap_ci": {
+            "note": "too few clusters/classes for a cluster bootstrap",
+            "n_clusters": 2
+          }
+        },
+        "calibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 0.5,
+            "pr_auc": 0.5,
+            "brier": 0.45261272011013487,
+            "ece": 0.450125227142553,
+            "ece_note": null,
+            "mean_score": 0.950125227142553,
+            "score_std": 0.0
+          },
+          "at_threshold": {
+            "threshold": 0.4356892485099225,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "fnr": 0.0,
+            "specificity": 0.0,
+            "confusion_matrix": {
+              "tn": 0,
+              "fp": 12,
+              "fn": 0,
+              "tp": 12
+            },
+            "predicted_positive_rate": 1.0
+          },
+          "threshold_selection": {
+            "threshold": 0.4356892485099225,
+            "target_fpr": 0.01,
+            "achieved_cal_fpr": 0.0,
+            "n_negatives": 12,
+            "resolution_floor": 0.08333333333333333,
+            "note": "the smallest non-zero FPR resolvable on this calibration set is 1/12 = 0.0833"
+          },
+          "bootstrap_ci": {
+            "note": "too few clusters/classes for a cluster bootstrap",
+            "n_clusters": 2
+          }
+        }
+      },
+      "calibration_split": {
+        "uncalibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 0.625,
+            "pr_auc": 0.625,
+            "brier": 0.3002159473031989,
+            "ece": 0.28187650360866073,
+            "ece_note": null,
+            "mean_score": 0.2181234963913392,
+            "score_std": 0.2694550252647979
+          }
+        }
+      },
+      "test_client_matched": {
+        "n": 24,
+        "positives": 12,
+        "negatives": 12,
+        "scores": {
+          "n": 24,
+          "positives": 12,
+          "negatives": 12,
+          "roc_auc": 0.5,
+          "pr_auc": 0.5,
+          "brier": 0.4357907253269917,
+          "ece": 0.43103448275862066,
+          "ece_note": null,
+          "mean_score": 0.9310344827586207,
+          "score_std": 0.0
+        },
+        "at_threshold": {
+          "threshold": 0.11627907076744186,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "fnr": 0.0,
+          "specificity": 0.0,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 12,
+            "fn": 0,
+            "tp": 12
+          },
+          "predicted_positive_rate": 1.0
+        },
+        "note": "test flows excluding the uTLS client class"
+      }
+    },
+    "tree_depth3": {
+      "fit_seconds": 0.012806892395019531,
+      "infer_seconds": 0.008705377578735352,
+      "infer_ms_per_flow": 0.36272406578063965,
+      "calibration_fit": {
+        "method": "platt",
+        "n_cal": 24,
+        "n_pos": 12,
+        "n_neg": 12,
+        "reason": "isotonic rejected: min(n_pos, n_neg)=12 < 20; falling back to Platt scaling on the logit of the score",
+        "platt_coef": 0.40271685351098313,
+        "platt_intercept": 5.031272456185181
+      },
+      "test": {
+        "uncalibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier": 0.125,
+            "ece": 0.25,
+            "ece_note": null,
+            "mean_score": 0.75,
+            "score_std": 0.25
+          },
+          "at_threshold": {
+            "threshold": 1e-09,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "fnr": 0.0,
+            "specificity": 0.0,
+            "confusion_matrix": {
+              "tn": 0,
+              "fp": 12,
+              "fn": 0,
+              "tp": 12
+            },
+            "predicted_positive_rate": 1.0
+          },
+          "threshold_selection": {
+            "threshold": 1e-09,
+            "target_fpr": 0.01,
+            "achieved_cal_fpr": 0.0,
+            "n_negatives": 12,
+            "resolution_floor": 0.08333333333333333,
+            "note": "the smallest non-zero FPR resolvable on this calibration set is 1/12 = 0.0833"
+          },
+          "bootstrap_ci": {
+            "note": "too few clusters/classes for a cluster bootstrap",
+            "n_clusters": 2
+          }
+        },
+        "calibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "brier": 0.49353292335365245,
+            "ece": 0.49674341757938034,
+            "ece_note": null,
+            "mean_score": 0.9967434175793803,
+            "score_std": 0.003231542421210265
+          },
+          "at_threshold": {
+            "threshold": 0.36994189830215457,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "fnr": 0.0,
+            "specificity": 0.0,
+            "confusion_matrix": {
+              "tn": 0,
+              "fp": 12,
+              "fn": 0,
+              "tp": 12
+            },
+            "predicted_positive_rate": 1.0
+          },
+          "threshold_selection": {
+            "threshold": 0.36994189830215457,
+            "target_fpr": 0.01,
+            "achieved_cal_fpr": 0.0,
+            "n_negatives": 12,
+            "resolution_floor": 0.08333333333333333,
+            "note": "the smallest non-zero FPR resolvable on this calibration set is 1/12 = 0.0833"
+          },
+          "bootstrap_ci": {
+            "note": "too few clusters/classes for a cluster bootstrap",
+            "n_clusters": 2
+          }
+        }
+      },
+      "calibration_split": {
+        "uncalibrated": {
+          "scores": {
+            "n": 24,
+            "positives": 12,
+            "negatives": 12,
+            "roc_auc": 0.7083333333333334,
+            "pr_auc": 0.7083333333333333,
+            "brier": 0.3371913580246913,
+            "ece": 0.38888888888888884,
+            "ece_note": null,
+            "mean_score": 0.11111111111111112,
+            "score_std": 0.21695137988629598
+          }
+        }
+      },
+      "test_client_matched": {
+        "n": 24,
+        "positives": 12,
+        "negatives": 12,
+        "scores": {
+          "n": 24,
+          "positives": 12,
+          "negatives": 12,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 0.125,
+          "ece": 0.25,
+          "ece_note": null,
+          "mean_score": 0.75,
+          "score_std": 0.25
+        },
+        "at_threshold": {
+          "threshold": 1e-09,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "fnr": 0.0,
+          "specificity": 0.0,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 12,
+            "fn": 0,
+            "tp": 12
+          },
+          "predicted_positive_rate": 1.0
+        },
+        "note": "test flows excluding the uTLS client class"
+      }
+    }
+  }
+}
