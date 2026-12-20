@@ -17,7 +17,7 @@ Dependencies use task IDs. Completion criteria are testable.
 | P0.7 | Research plan, architecture, methodology | P0.6 | done | docs committed |
 | P0.8 | Threat model, dataset/training/eval plans | P0.7 | done | docs committed |
 | P0.9 | TODO, findings, changelog, security | P0.7 | done | docs committed |
-| P0.10 | Repository skeleton + CI + initial commit | P0.9 | in-progress | clean clone, CI green |
+| P0.10 | Repository skeleton + CI + initial commit | P0.9 | done | clean clone, CI green |
 
 ## P1 — Protocol analysis
 
@@ -105,7 +105,7 @@ Dependencies use task IDs. Completion criteria are testable.
 | P6.6 | Host aggregation simulation | P6.1 | todo | precision/recall |
 | P6.7 | Early-window evaluation | P6.1 | todo | detection latency |
 | P6.8 | Failure taxonomy | P6.1 | todo | counts + examples |
-| P6.9 | Update paper results | P6.1–P6.8 | todo | measured numbers only |
+| P6.9 | Update paper results | P6.1–P6.8 | done | measured numbers only |
 
 ## P7 — Detection engine
 
@@ -124,8 +124,8 @@ Dependencies use task IDs. Completion criteria are testable.
 
 | ID | Task | Depends | Status | Completion criteria |
 |---|---|---|---|---|
-| P8.1 | Model card + datasheet | P6.9 | todo | limitations documented |
-| P8.2 | Reproduction guide | P7.8 | todo | clean-checkout run |
+| P8.1 | Model card + datasheet | P6.9 | done | limitations documented |
+| P8.2 | Reproduction guide | P7.8 | done | clean-checkout run |
 | P8.3 | Sanitise evidence and pcaps | P6.9 | todo | no secrets/PII |
 | P8.4 | Final paper + changelog | P8.1–P8.3 | todo | results traceable |
 | P8.5 | GitHub issues/milestones | P0.10 | todo | phases tracked |

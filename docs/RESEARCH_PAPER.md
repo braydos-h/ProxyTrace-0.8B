@@ -1,7 +1,9 @@
 # ProxyTrace: Passive Detection of Xray VLESS + REALITY + XTLS Vision with a Calibrated 0.8B System 1 Model
 
-**Status:** working paper, Phase 0/1. Protocol analysis is based on upstream source
-inspection; experimental results marked *pending* have not yet been measured.
+**Status:** working paper. Protocol analysis is based on upstream source
+inspection; the pilot results in §13 are measured and every number there
+traces to a committed artefact. Remaining *pending* items (cross-version,
+base-rate and host-aggregation evaluation) have not yet been measured.
 This document is updated as evidence arrives. It does not present proposed
 methods as proven results.
 
@@ -33,8 +35,10 @@ Evaluation emphasises false-positive rate at realistic base rates, calibration,
 abstention and cross-session generalisation rather than headline accuracy.
 
 The protocol analysis establishes which fields are visible on the wire and which
-are hidden. The empirical sections are intentionally marked pending until the
-pilot dataset and models have been run; the repository records the exact
+are hidden. The pilot empirical results (§13) show that the task is learnable but
+that the current dataset cannot separate a strong detector from a lucky one: every
+model saturates, the adapter's scores are saturated, and a depth-1 stump matches
+the language model at a fraction of the cost. The repository records the exact
 configurations, hashes and commands needed to reproduce them.
 
 ## 1. Introduction
@@ -422,17 +426,38 @@ rate are computed explicitly; accuracy alone is not accepted.
 
 ## 13. Results
 
-**Pending.** This section will report:
+Measured on the pilot dataset (138 flows, 10 sessions) with session-level
+splits. Every number below is reproduced from committed artefacts under
+`experiments/`; the full tables, confound analysis and commands are in
+`docs/RESULTS.md`. Test sessions contain 8-11 flows, so these are observations
+about this laboratory, not deployment performance.
 
-- dataset composition and integrity checks;
-- baseline and Qwen results under session-level splits;
-- ablations by feature group and observation window;
-- calibration and abstention behaviour;
-- latency/resource measurements;
-- failure cases and cross-distribution degradation.
+- **Dataset composition:** 124 labelled captures across 10 sessions, 138
+  reconstructed flows: REALITY 66, HTTPS 19, uTLS 15, API 10, download 8,
+  HTTP/2 3, WebSocket 3, QUIC 2, SSH 2, upload 2. Per-capture SHA-256 hashes
+  and leakage checks are committed with the manifests.
+- **Baseline and Qwen results:** on three held-out sessions, the LoRA adapter
+  reaches ROC-AUC 1.000 and PR-AUC 1.000; the untuned base model reaches
+  0.600-0.900 on the same folds and 0.615 (chance) on the calibration session.
+  Conventional classifiers, including a depth-1 decision stump, also reach
+  1.000 at roughly 1 000-3 000x lower latency. The language model shows no
+  measurable accuracy advantage on this dataset.
+- **Ablations:** restoring the timing fields (`--prompt-variant full`) leaves
+  the fold-3 result unchanged and raises the TLS-benign false-positive rate on
+  the calibration session from 0 % to 13.6 %; `no_timing` remains the default.
+- **Calibration and abstention:** adapter scores are saturated (median margin
+  15-22 nats), so the FPR-1 % threshold is degenerate and isotonic calibration
+  cannot repair it. Abstention/OOD evaluation is not yet implemented.
+- **Latency and resources:** one Qwen forward pass is ~3 200 ms/flow on 6 CPU
+  threads versus 0.9-42 ms/flow for the tabular baselines; 80 LoRA optimiser
+  steps take ~24 min and peak at ~9.4-9.7 GiB RSS.
+- **Failure cases:** in four of five adapters the model learned "no TLS
+  ClientHello => proxy" and flags all held-out SSH/QUIC flows; the rule is not
+  stable across folds. Three confounds are recorded (SYN RTT topology, client
+  mismatch in `matched-*`, shared JA4).
 
-No numbers are asserted until the corresponding experiment has run and its
-artefacts are recorded in `experiments/` and `evidence/`.
+Cross-distribution degradation is measured only in the limited session
+holdouts above; cross-version evaluation needs a second Xray build.
 
 ## 14. Limitations
 
